@@ -1,0 +1,24 @@
+{
+  "name": "@app/artwork",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The pictures of creatures, heroes and items that come with the platform, and what each one looks like.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./heroes": "./src/hero-artwork.ts",
+    "./items": "./src/item-artwork.ts",
+    "./site/*": "./site/*"
+  },
+  "scripts": {
+    "draw": "node drawing/draw.ts",
+    "draw:site": "node drawing/site.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@app/adventures": "workspace:*",
+    "@app/dnd5e": "workspace:*",
+    "sharp": "0.35.6"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "@app/dice",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Dice notation: reads, writes and rolls formulas such as 2d6 + 3. Knows no rule system.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  }
+}

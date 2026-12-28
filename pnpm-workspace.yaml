@@ -1,0 +1,13 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Supply-chain guard: only resolve versions published at least 7 days ago (minutes).
+minimumReleaseAge: 10080
+
+# No dependency install scripts run. Prisma fetches its schema engine when the
+# CLI first needs it (migrations); msgpackr falls back to plain JavaScript.
+allowBuilds:
+  '@prisma/engines': false
+  prisma: false
+  msgpackr-extract: false

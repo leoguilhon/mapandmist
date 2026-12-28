@@ -1,0 +1,361 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id            String           @id @default(uuid()) @db.Uuid
+  /// Shown to the other people of a campaign; not unique.
+  displayName   String           @db.VarChar(40)
+  /// Lowercased. Used to sign in; never shown to other people.
+  email         String           @unique @db.VarChar(254)
+  passwordHash  String
+  /// What this person reads the platform in: "en" or "pt".
+  language      String           @default("en") @db.VarChar(2)
+  /// What they tell about themselves; may be empty.
+  bio           String           @default("") @db.VarChar(400)
+  /// How they say they play: "player", "gm" or "both"; without one, their campaigns tell.
+  playStyle     String?          @db.VarChar(8)
+  /// The color of their profile; the names live in packages/shared.
+  accent        String           @default("cyan") @db.VarChar(12)
+  /// A picture in the uploads folder, which belongs to no campaign.
+  avatarId      String?          @unique @db.Uuid
+  /// Whether the people of their campaigns may open their profile.
+  profileShared Boolean          @default(true)
+  createdAt     DateTime         @default(now())
+  achievements  Achievement[]
+  saved         SavedCharacter[]
+  sessions      Session[]
+  memberships   CampaignMember[]
+  tokens        Token[]
+  characters    Character[]
+  messages      ChatMessage[]
+}
+
+model Session {
+  /// SHA-256 of the cookie's token; the token itself is never stored.
+  tokenHash String   @id @db.VarChar(64)
+  userId    String   @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model Campaign {
+  id            String           @id @default(uuid()) @db.Uuid
+  name          String           @db.VarChar(60)
+  description   String           @db.VarChar(600)
+  /// Rule system, such as "dnd5e"; the values live in packages/shared.
+  system        String           @db.VarChar(16)
+  /// The generated cover map: the same biome and seed always draw the same map.
+  coverBiome    String           @db.VarChar(16)
+  coverSeed     Int
+  /// Whether players may bring characters they keep on their profile.
+  acceptsSaved  Boolean          @default(false)
+  /// The secret part of the invite link; without one nobody can join.
+  inviteCode    String?          @unique @db.VarChar(32)
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+  members       CampaignMember[]
+  scenes        Scene[]
+  images        Image[]
+  pictures      Picture[]
+  characters    Character[]
+  creatures     Creature[]
+  items         Item[]
+  pages         StoryPage[]
+  messages      ChatMessage[]
+  /// The scene the players see.
+  activeSceneId String?          @unique @db.Uuid
+  activeScene   Scene?           @relation("active", fields: [activeSceneId], references: [id], onDelete: SetNull)
+}
+
+enum CampaignRole {
+  gm
+  player
+}
+
+model CampaignMember {
+  campaignId String       @db.Uuid
+  campaign   Campaign     @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  userId     String       @db.Uuid
+  user       User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role       CampaignRole
+  joinedAt   DateTime     @default(now())
+
+  @@id([campaignId, userId])
+  @@index([userId])
+}
+
+/// An uploaded picture; the file is named after the id in the uploads folder.
+model Image {
+  id         String      @id @default(uuid()) @db.Uuid
+  campaignId String      @db.Uuid
+  campaign   Campaign    @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  width      Int
+  height     Int
+  createdAt  DateTime    @default(now())
+  scenes     Scene[]
+  tokens     Token[]
+  pictures   Picture[]
+  portraits  Character[] @relation("portrait")
+  faces      Character[] @relation("face")
+
+  @@index([campaignId])
+}
+
+enum PictureKind {
+  creatures
+  items
+}
+
+/// The picture a campaign has for a creature or an item: one of its own, or one of the
+/// SRD, which has no row anywhere.
+model Picture {
+  campaignId String      @db.Uuid
+  campaign   Campaign    @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  kind       PictureKind
+  /// The id of what it shows.
+  subjectId  String      @db.VarChar(60)
+  imageId    String      @db.Uuid
+  image      Image       @relation(fields: [imageId], references: [id], onDelete: Cascade)
+
+  @@id([campaignId, kind, subjectId])
+  @@index([imageId])
+}
+
+/// A map with a square grid. Grid sizes are in pixels of its image.
+model Scene {
+  id          String      @id @default(uuid()) @db.Uuid
+  campaignId  String      @db.Uuid
+  campaign    Campaign    @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  name        String      @db.VarChar(60)
+  imageId     String      @db.Uuid
+  image       Image       @relation(fields: [imageId], references: [id], onDelete: Cascade)
+  gridSize    Float
+  gridOffsetX Float       @default(0)
+  gridOffsetY Float       @default(0)
+  gridVisible Boolean     @default(true)
+  /// "light" or "dark".
+  gridTone    String      @db.VarChar(8)
+  /// What was revealed and covered in the fog, in order; kept while the fog is off.
+  fogAreas    Json        @default("[]")
+  /// The id players get the map under without what is in the fog. It changes with
+  /// the fog; without one there is no fog.
+  veilId      String?     @unique @db.Uuid
+  /// The fight in this scene: round, turn and the order of its tokens.
+  fight       Json?
+  createdAt   DateTime    @default(now())
+  activeIn    Campaign?   @relation("active")
+  tokens      Token[]
+  pages       StoryPage[]
+
+  @@index([campaignId])
+}
+
+model Token {
+  id              String     @id @default(uuid()) @db.Uuid
+  sceneId         String     @db.Uuid
+  scene           Scene      @relation(fields: [sceneId], references: [id], onDelete: Cascade)
+  name            String     @db.VarChar(40)
+  /// Top left corner and width, in grid squares.
+  x               Float
+  y               Float
+  size            Float
+  color           String     @db.VarChar(7)
+  /// What shows without a picture, such as "dragon"; without one, the initial does.
+  symbol          String?    @db.VarChar(20)
+  /// Only the game master knows about a hidden token.
+  hidden          Boolean    @default(false)
+  /// The player who may move it besides the game master.
+  ownerId         String?    @db.Uuid
+  owner           User?      @relation(fields: [ownerId], references: [id], onDelete: SetNull)
+  imageId         String?    @db.Uuid
+  image           Image?     @relation(fields: [imageId], references: [id], onDelete: SetNull)
+  /// The picture of the platform it shows instead of an uploaded one: the name of a
+  /// creature, or of an item after "items/".
+  artwork         String?    @db.VarChar(60)
+  /// The sheet its initiative comes from; without one, the bonus counts.
+  characterId     String?    @db.Uuid
+  character       Character? @relation(fields: [characterId], references: [id], onDelete: SetNull)
+  initiativeBonus Int        @default(0)
+  /// What creature it is: a monster of the SRD by its id there, or one of the campaign.
+  monsterId       String?    @db.VarChar(60)
+  creatureId      String?    @db.Uuid
+  creature        Creature?  @relation(fields: [creatureId], references: [id], onDelete: SetNull)
+  /// Its own hit points, for tokens without a character.
+  health          Json?
+  /// The item that lies there, in the shape of the campaign's rule system, and whether
+  /// players may take it.
+  item            Json?
+  takeable        Boolean    @default(true)
+  /// The coins that lie with the item.
+  coins           Json?
+  /// Whether an item that holds others is open; without a value it holds nothing.
+  open            Boolean?
+  /// The token it lies in, such as a chest, instead of on the map.
+  insideId        String?    @db.Uuid
+  inside          Token?     @relation("contents", fields: [insideId], references: [id], onDelete: Cascade)
+  contents        Token[]    @relation("contents")
+  createdAt       DateTime   @default(now())
+
+  @@index([sceneId])
+  @@index([ownerId])
+  @@index([characterId])
+  @@index([creatureId])
+  @@index([insideId])
+}
+
+model Character {
+  id         String           @id @default(uuid()) @db.Uuid
+  campaignId String           @db.Uuid
+  campaign   Campaign         @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  /// Whose character it is; without one, only the game master uses it.
+  ownerId    String?          @db.Uuid
+  owner      User?            @relation(fields: [ownerId], references: [id], onDelete: SetNull)
+  name       String           @db.VarChar(60)
+  /// What the character is, in the shape of the campaign's rule system.
+  sheet      Json
+  /// How they are right now and what they carry; it changes apart from the sheet.
+  state      Json
+  /// A picture of them, the square of it that shows on tokens, and where that was cut.
+  portraitId String?          @db.Uuid
+  portrait   Image?           @relation("portrait", fields: [portraitId], references: [id], onDelete: SetNull)
+  faceId     String?          @db.Uuid
+  face       Image?           @relation("face", fields: [faceId], references: [id], onDelete: SetNull)
+  faceCrop   Json?
+  tokens     Token[]
+  saved      SavedCharacter[]
+  createdAt  DateTime         @default(now())
+  updatedAt  DateTime         @updatedAt
+
+  @@index([campaignId])
+  @@index([ownerId])
+  @@index([portraitId])
+  @@index([faceId])
+}
+
+/// A creature the game master made, besides the monsters every campaign has.
+model Creature {
+  id         String   @id @default(uuid()) @db.Uuid
+  campaignId String   @db.Uuid
+  campaign   Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  name       String   @db.VarChar(60)
+  /// What the creature is, in the shape of the campaign's rule system.
+  statBlock  Json
+  /// The name of the picture of the platform it has while it gets no other.
+  artwork    String?  @db.VarChar(60)
+  tokens     Token[]
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([campaignId])
+}
+
+/// An item the game master made, besides those every campaign has. Characters get copies.
+model Item {
+  id         String   @id @default(uuid()) @db.Uuid
+  campaignId String   @db.Uuid
+  campaign   Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  /// The name inside `item`, to list them by.
+  name       String   @db.VarChar(60)
+  /// What the item is, in the shape of the campaign's rule system.
+  item       Json
+  /// The item of the SRD whose picture it shows while it has none of its own.
+  basedOn    String?  @db.VarChar(60)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([campaignId])
+}
+
+/// A page of the story, which only the game master reads.
+model StoryPage {
+  id         String   @id @default(uuid()) @db.Uuid
+  campaignId String   @db.Uuid
+  campaign   Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  /// Groups the pages; may be empty.
+  chapter    String   @db.VarChar(60)
+  title      String   @db.VarChar(80)
+  text       String   @db.Text
+  /// Its place among the pages of the campaign.
+  position   Int
+  /// Where on a map it happens, in grid squares; without a scene it has no place.
+  sceneId    String?  @db.Uuid
+  scene      Scene?   @relation(fields: [sceneId], references: [id], onDelete: SetNull)
+  x          Float    @default(0)
+  y          Float    @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([campaignId])
+  @@index([sceneId])
+}
+
+/// What was written and rolled at a table.
+model ChatMessage {
+  /// Version 7: the order of the ids is the order of the messages.
+  id          String   @id @default(uuid(7)) @db.Uuid
+  campaignId  String   @db.Uuid
+  campaign    Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  authorId    String?  @db.Uuid
+  author      User?    @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  /// As it was then.
+  authorName  String   @db.VarChar(40)
+  /// The character a roll was made for.
+  speaker     String?  @db.VarChar(60)
+  /// Only for the author, the game master and the recipient, if there is one.
+  private     Boolean
+  recipientId String?  @db.Uuid
+  /// Text, a roll with every die or a spell; the shape lives in packages/shared.
+  content     Json
+  createdAt   DateTime @default(now())
+
+  @@index([campaignId, id])
+  @@index([authorId])
+}
+
+/// Something someone achieved. It stays when what it was given for is gone.
+model Achievement {
+  userId String   @db.Uuid
+  user   User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// The names live in packages/shared.
+  code   String   @db.VarChar(20)
+  at     DateTime @default(now())
+
+  @@id([userId, code])
+}
+
+/// A copy of a character that its owner keeps on their profile, with pictures of its own,
+/// so that it outlives the campaign.
+model SavedCharacter {
+  id           String     @id @default(uuid()) @db.Uuid
+  userId       String     @db.Uuid
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// The one it was copied from, while there is one.
+  characterId  String?    @db.Uuid
+  character    Character? @relation(fields: [characterId], references: [id], onDelete: SetNull)
+  campaignName String     @db.VarChar(60)
+  name         String     @db.VarChar(60)
+  sheet        Json
+  /// What they carried and the spells they knew. Its items have pictures of their own in
+  /// the uploads folder.
+  belongings   Json
+  /// Pictures in the uploads folder, which belong to no campaign.
+  portraitId   String?    @unique @db.Uuid
+  faceId       String?    @unique @db.Uuid
+  faceCrop     Json?
+  /// The face the character had, to know when it got another one.
+  faceOriginId String?    @db.Uuid
+  savedAt      DateTime   @default(now())
+
+  @@unique([userId, characterId])
+  @@index([characterId])
+}

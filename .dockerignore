@@ -1,0 +1,14 @@
+# Only what the images need is sent to Docker; secrets and personal uploads never are.
+.git
+.claude
+.github
+docs
+**/node_modules
+**/dist
+**/.env
+**/.env.*
+**/uploads
+**/coverage
+**/*.tsbuildinfo
+**/*.log
+apps/server/src/generated

@@ -1,0 +1,574 @@
+/* A profile takes the light of the color its person chose. */
+
+.profile {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.profile-banner {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem clamp(1.25rem, 3vw, 2.25rem);
+  min-height: 17rem;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  border-radius: 20px;
+  background:
+    linear-gradient(100deg, color-mix(in srgb, var(--accent) 16%, transparent), transparent 55%),
+    #11181b;
+  box-shadow: 0 0 3rem color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.profile-banner-art {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: auto;
+  height: 100%;
+  opacity: 0.85;
+  mask-image: linear-gradient(to left, #000 45%, transparent);
+}
+
+.profile-avatar {
+  position: relative;
+}
+
+.profile-avatar-change {
+  position: absolute;
+  right: -0.1rem;
+  bottom: -0.1rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 3px solid #11181b;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--token-ink);
+  cursor: pointer;
+}
+
+.profile-avatar-change:hover {
+  filter: brightness(1.15);
+}
+
+.profile-person {
+  position: relative;
+  display: grid;
+  flex: 1 1 18rem;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.profile-style {
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.profile-bio {
+  max-width: 52ch;
+  margin: 0.35rem 0;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.profile-actions {
+  margin-top: 0.6rem;
+}
+
+.profile-actions .button {
+  background: rgb(15 20 24 / 75%);
+}
+
+/* The numbers */
+
+.stat-section {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.stat-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.stat-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.35rem;
+  padding: 0.95rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgb(24 31 35 / 80%);
+}
+
+.stat-tile dt {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.stat-tile dt svg {
+  color: var(--accent);
+}
+
+.stat-tile dd {
+  font-family: var(--display);
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.stat-note {
+  font-size: 0.9rem;
+}
+
+.profile-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 21rem;
+  align-items: start;
+  gap: 2rem;
+}
+
+.profile-main {
+  display: grid;
+  gap: 2.75rem;
+  min-width: 0;
+}
+
+.profile-side {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.profile-side h2 {
+  font-size: 1.2rem;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.section-intro {
+  max-width: 60ch;
+  margin: -0.6rem 0 1.1rem;
+}
+
+.section-subtitle {
+  margin: 1.5rem 0 0.75rem;
+  font-size: 1.05rem;
+}
+
+/* How often each face of the d20 came up */
+
+.d20-bars {
+  display: grid;
+  grid-template-columns: repeat(20, minmax(0, 1fr));
+  margin: 0;
+  padding: 1.6rem 0 0;
+  list-style: none;
+}
+
+.d20-bars li {
+  position: relative;
+  display: grid;
+  grid-template-rows: 7rem 1.4rem;
+  text-align: center;
+}
+
+.d20-room {
+  display: flex;
+  align-items: end;
+  padding: 0 1px;
+  border-bottom: 1px solid var(--field-line);
+}
+
+.d20-bar {
+  width: 100%;
+  border-radius: 4px 4px 0 0;
+  background: var(--accent);
+}
+
+.d20-bars:hover li:not(:hover) .d20-bar {
+  opacity: 0.45;
+}
+
+.d20-face {
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.8;
+}
+
+.d20-tip {
+  position: absolute;
+  z-index: 1;
+  bottom: calc(100% + 0.1rem);
+  left: 50%;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--raised);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.d20-bars li:hover .d20-tip {
+  opacity: 1;
+}
+
+.d20-bars li:nth-child(-n + 3) .d20-tip {
+  left: 0;
+  transform: none;
+}
+
+.d20-bars li:nth-child(n + 18) .d20-tip {
+  right: 0;
+  left: auto;
+  transform: none;
+}
+
+/* Achievements */
+
+.achievements {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 0.75rem;
+}
+
+.achievement {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgb(24 31 35 / 55%);
+}
+
+.achievement > div {
+  min-width: 0;
+  font-size: 0.92rem;
+}
+
+.achievement strong {
+  font-family: var(--display);
+  font-size: 1.05rem;
+}
+
+.achievement img {
+  flex: none;
+  width: 4.75rem;
+  height: 4.75rem;
+  /* The black around the hexagon is not part of it. */
+  clip-path: polygon(50% 3%, 94% 27%, 94% 74%, 50% 98%, 6% 74%, 6% 27%);
+}
+
+.achievement:not(.achievement-earned) img {
+  filter: grayscale(1) brightness(0.55);
+}
+
+.achievement-earned {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+}
+
+.achievement-date {
+  color: var(--accent);
+  font-size: 0.85rem;
+}
+
+.achievement-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.achievement-progress progress {
+  flex: 1;
+  width: 100%;
+  min-width: 3rem;
+  height: 0.4rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: 99px;
+  background: var(--line);
+  appearance: none;
+}
+
+.achievement-progress progress::-webkit-progress-bar {
+  background: var(--line);
+}
+
+.achievement-progress progress::-webkit-progress-value {
+  border-radius: 99px;
+  background: var(--accent);
+}
+
+.achievement-progress progress::-moz-progress-bar {
+  background: var(--accent);
+}
+
+/* Characters */
+
+.character-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14.5rem), 1fr));
+  gap: 1rem;
+}
+
+.character-card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.character-card-picture {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: radial-gradient(circle, var(--raised), var(--ink));
+  color: var(--field-line);
+}
+
+.character-card-picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.character-card-picture svg {
+  width: 4rem;
+  height: 4rem;
+}
+
+.character-card-body {
+  display: grid;
+  align-content: start;
+  gap: 0.2rem;
+  padding: 0.9rem 1rem 1rem;
+}
+
+.character-card-note {
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+
+.character-card-take {
+  margin-top: 0.7rem;
+}
+
+.character-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.character-card-actions .icon-button {
+  margin-left: auto;
+}
+
+.unsaved-characters {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.unsaved-characters li {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+}
+
+.unsaved-character {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* What someone tells and prefers */
+
+.style-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  gap: 0.6rem;
+}
+
+.style-choices legend {
+  margin-bottom: 0.5rem;
+}
+
+.style-choices label {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: var(--ink);
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+}
+
+.style-choices input {
+  position: absolute;
+  opacity: 0;
+}
+
+.style-choices img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  opacity: 0.6;
+}
+
+.style-choices span {
+  padding: 0.4rem 0.4rem 0.55rem;
+  font-size: 0.95rem;
+  line-height: 1.25;
+}
+
+.style-choices label:hover img,
+.style-choices :checked + img {
+  opacity: 1;
+}
+
+.style-choices label:has(:checked) {
+  border-color: var(--token);
+  box-shadow: var(--glow) rgb(116 201 203 / 18%);
+}
+
+.style-choices label:has(:focus-visible) {
+  outline: 2px solid var(--token);
+  outline-offset: 3px;
+}
+
+.avatar-now {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.accents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.accents legend {
+  margin-bottom: 0.5rem;
+}
+
+.accents input {
+  display: block;
+  width: 2.3rem;
+  height: 2.3rem;
+  margin: 0;
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+  outline: 2px solid transparent;
+  background: var(--accent);
+  appearance: none;
+  cursor: pointer;
+}
+
+.accents input:checked {
+  outline-color: var(--accent);
+  box-shadow: 0 0 1rem color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+.accents input:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.preference {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.preference-label {
+  font-weight: 600;
+}
+
+.profile-side .check {
+  align-items: start;
+}
+
+.information {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.information dt {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.information dd {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 62rem) {
+  .profile-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 48rem) {
+  .profile-banner {
+    align-content: end;
+    padding-top: 9rem;
+  }
+
+  .profile-banner-art {
+    height: 15rem;
+    mask-image:
+      linear-gradient(to bottom, #000 40%, transparent),
+      linear-gradient(to left, #000 55%, transparent);
+    mask-composite: intersect;
+  }
+
+  .stat-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stat-tile {
+    padding: 0.75rem 0.85rem;
+  }
+
+  .unsaved-characters .button-text {
+    display: none;
+  }
+}

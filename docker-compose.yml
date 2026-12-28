@@ -1,0 +1,79 @@
+# The whole platform on this computer, at http://mapandmist.localhost
+#   docker compose up -d --build --wait
+# These credentials are for this computer only.
+name: mapandmist
+
+x-database-url: &database-url postgresql://tabletop:tabletop-local@db:5432/tabletop
+
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: mapandmist-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: tabletop
+      POSTGRES_PASSWORD: tabletop-local
+      POSTGRES_DB: tabletop
+    ports:
+      # For development and the tests. 5433 so it can run next to another
+      # project's PostgreSQL on 5432.
+      - '127.0.0.1:5433:5432'
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U tabletop -d tabletop']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  # Applies the pending migrations and exits.
+  migrate:
+    build: { context: ., target: migrate }
+    container_name: mapandmist-migrate
+    environment:
+      DATABASE_URL: *database-url
+    depends_on:
+      db: { condition: service_healthy }
+
+  server:
+    build: { context: ., target: server }
+    container_name: mapandmist-server
+    restart: unless-stopped
+    init: true
+    environment:
+      DATABASE_URL: *database-url
+      # This computer uses plain HTTP.
+      SESSION_COOKIE_SECURE: 'false'
+      # The web container.
+      TRUSTED_PROXIES: '1'
+    volumes:
+      # The same folder as in development.
+      - ./apps/server/uploads:/data/uploads
+    depends_on:
+      db: { condition: service_healthy }
+      migrate: { condition: service_completed_successfully }
+    healthcheck:
+      # Any HTTP answer means the server is up.
+      test: ['CMD', 'node', '-e', "fetch('http://127.0.0.1:3100/api').catch(() => process.exit(1))"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  web:
+    build: { context: ., target: web }
+    container_name: mapandmist-web
+    restart: unless-stopped
+    ports:
+      # Only this computer. Browsers may take .localhost to either address.
+      - '127.0.0.1:80:80'
+      - '[::1]:80:80'
+    depends_on:
+      server: { condition: service_healthy }
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1/']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  db:

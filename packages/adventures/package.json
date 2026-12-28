@@ -1,0 +1,22 @@
+{
+  "name": "@app/adventures",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Ready campaigns: original stories with their maps, creatures and characters for D&D 5e.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "draw": "node drawing/draw.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@app/dnd5e": "workspace:*",
+    "@app/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "sharp": "0.35.6"
+  }
+}

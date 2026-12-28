@@ -1,0 +1,45 @@
+{
+  "name": "@app/server",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Accounts, campaigns and live tables (NestJS, Colyseus, PostgreSQL through Prisma).",
+  "type": "module",
+  "scripts": {
+    "dev": "prisma generate && prisma migrate deploy && node scripts/dev.mjs",
+    "build": "prisma generate && vite build",
+    "start": "node --enable-source-maps dist/main.js",
+    "typecheck": "prisma generate && tsc -p tsconfig.json",
+    "test": "prisma generate && vitest run",
+    "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy"
+  },
+  "dependencies": {
+    "@app/adventures": "workspace:*",
+    "@app/artwork": "workspace:*",
+    "@app/dice": "workspace:*",
+    "@app/dnd5e": "workspace:*",
+    "@app/shared": "workspace:*",
+    "@colyseus/core": "0.18.27",
+    "@colyseus/schema": "5.0.45",
+    "@colyseus/ws-transport": "0.18.4",
+    "@nestjs/common": "12.3.2",
+    "@nestjs/core": "12.3.2",
+    "@nestjs/platform-express": "12.3.2",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "cookie-parser": "1.4.7",
+    "pg": "8.23.1",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2",
+    "sharp": "0.35.6",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@colyseus/sdk": "0.18.9",
+    "@types/cookie-parser": "1.4.10",
+    "@types/express": "5.0.6",
+    "@types/pg": "8.23.1",
+    "prisma": "7.10.1",
+    "vite": "8.3.5"
+  }
+}
