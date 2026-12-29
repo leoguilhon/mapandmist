@@ -4,7 +4,7 @@ Leia o `README.md` (como rodar) e o `docs/ROADMAP.md` (decisões e etapas) antes
 
 ## Regras
 
-- **Idioma do projeto:** código, identificadores, comentários e commits em inglês; documentação em português.
+- **Idioma do projeto:** código, identificadores, comentários, commits e o `README.md` em inglês; o resto da documentação em português.
 - **Idiomas da plataforma:** inglês, o padrão, e português. Todo texto da interface fica em `apps/web/src/copy/en.ts` e `copy/pt.ts`; todo conteúdo (SRD e campanhas prontas) existe nos dois. O servidor não manda texto pronto para a tela: manda códigos, e cada pessoa lê no seu idioma. Os dados ficam em pés e quilos; `apps/web/src/characters/format.ts` mostra pés e libras em inglês e metros e quilos em português.
 - **Nome do produto:** Map & Mist. No código, ele só aparece em `packages/shared/src/brand.ts`; na documentação, onde for preciso. Pacotes, banco e cookie usam nomes neutros (`@app/*`, `tabletop`). A exceção é o Docker e o endereço local, que usam `mapandmist`.
 - **O servidor decide:** valide toda entrada com os esquemas de `packages/shared` e confira o papel da pessoa na campanha. O que é só do mestre nunca é enviado aos jogadores, nem escondido no cliente.
