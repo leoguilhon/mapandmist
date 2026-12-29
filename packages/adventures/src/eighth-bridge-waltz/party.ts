@@ -6,7 +6,7 @@ import type { ReadyCharacter } from '../ready-campaign.js';
 /** Four who can take care of themselves in a city at night, made with the SRD. */
 export const PARTY = inEachLanguage<readonly ReadyCharacter[]>((say) => [
   {
-    name: say('Beatrix Latchkey', 'Beatriz Gazua'),
+    name: 'Beatrice Locke',
     look: 'human-rogue',
     color: '#ff8fc4',
     sheet: {
@@ -61,7 +61,7 @@ export const PARTY = inEachLanguage<readonly ReadyCharacter[]>((say) => [
     spells: [],
   },
   {
-    name: say('Magnus Anvil', 'Magno Bigorna'),
+    name: 'Magnus Holt',
     look: 'dwarf-paladin',
     color: '#ffd166',
     sheet: {
@@ -117,7 +117,7 @@ export const PARTY = inEachLanguage<readonly ReadyCharacter[]>((say) => [
     spells: [],
   },
   {
-    name: say('Linnet Rivers', 'Lineu Ribeira'),
+    name: 'Lionel Rivers',
     look: 'elf-bard',
     color: '#5cc8ff',
     sheet: {
@@ -173,7 +173,7 @@ export const PARTY = inEachLanguage<readonly ReadyCharacter[]>((say) => [
     ],
   },
   {
-    name: say('Zuleika Inkwell', 'Zuleica Tinteiro'),
+    name: 'Vivian Thorpe',
     look: 'tiefling-wizard',
     color: '#c79bff',
     sheet: {

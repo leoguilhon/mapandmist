@@ -6,7 +6,7 @@ import type { ReadyCreature } from '../ready-campaign.js';
 export const CREATURES = inEachLanguage<readonly ReadyCreature[]>((say) => [
   {
     id: 'sister-vesna',
-    name: say('Sister Vesna', 'Irmã Vesna'),
+    name: say('Sister Miriam', 'Irmã Miriam'),
     color: '#c79bff',
     statBlock: {
       ...newStatBlock(),
@@ -27,20 +27,20 @@ export const CREATURES = inEachLanguage<readonly ReadyCreature[]>((say) => [
         {
           name: say('Voice from the Other Side', 'Voz do Outro Lado'),
           text: say(
-            'While the door has marks still lit, Vesna has advantage on saving throws against being charmed or frightened. If she stops believing the voice, she loses this trait and stops fighting.',
-            'Enquanto a porta tiver riscos acesos, Vesna tem vantagem nas salvaguardas para não ficar enfeitiçada ou amedrontada. Se ela deixar de acreditar na voz, perde esta característica e para de lutar.',
+            'While the door has marks still lit, Miriam has advantage on saving throws against being charmed or frightened. If she stops believing the voice, she loses this trait and stops fighting.',
+            'Enquanto a porta tiver riscos acesos, Miriam tem vantagem nas salvaguardas para não ficar enfeitiçada ou amedrontada. Se ela deixar de acreditar na voz, perde esta característica e para de lutar.',
           ),
         },
         {
           name: say('Spellcasting', 'Conjuração'),
           text: say(
             prose`
-              Vesna is a 2nd-level spellcaster. Her spellcasting ability is Wisdom (spell save DC 12, +4 to hit with spell attacks). She has the following cleric spells prepared:
+              Miriam is a 2nd-level spellcaster. Her spellcasting ability is Wisdom (spell save DC 12, +4 to hit with spell attacks). She has the following cleric spells prepared:
               Cantrips (at will): light, sacred flame, thaumaturgy
               1st level (3 slots): bless, command, cure wounds, sanctuary
             `,
             prose`
-              Vesna é uma conjuradora de 2º nível. Seu atributo de conjuração é Sabedoria (CD da salvaguarda das magias 12, +4 para acertar com ataques de magia). Ela tem as seguintes magias de clérigo preparadas:
+              Miriam é uma conjuradora de 2º nível. Seu atributo de conjuração é Sabedoria (CD da salvaguarda das magias 12, +4 para acertar com ataques de magia). Ela tem as seguintes magias de clérigo preparadas:
               Truques (à vontade): luz, chama sagrada, taumaturgia
               1º nível (3 espaços): bênção, comando, curar ferimentos, santuário
             `,
@@ -58,8 +58,8 @@ export const CREATURES = inEachLanguage<readonly ReadyCreature[]>((say) => [
         {
           name: say('Sacred Flame', 'Chama Sagrada'),
           text: say(
-            'A creature Vesna can see within 60 feet must succeed on a DC 12 Dexterity saving throw or take 4 (1d8) radiant damage.',
-            'Uma criatura que Vesna consiga ver a até 18 m deve passar em uma salvaguarda de Destreza CD 12 ou sofre 4 (1d8) de dano radiante.',
+            'A creature Miriam can see within 60 feet must succeed on a DC 12 Dexterity saving throw or take 4 (1d8) radiant damage.',
+            'Uma criatura que Miriam consiga ver a até 18 m deve passar em uma salvaguarda de Destreza CD 12 ou sofre 4 (1d8) de dano radiante.',
           ),
         },
         {

@@ -18,16 +18,16 @@ export const PAGES = {
 
       Since then the village beats the **Thaw Drum** every spring. Hardly anyone remembers why. It is a feast, there is cake.
 
-      Last autumn the giant’s grandson, **Skadrun**, dug the **Winter Horn** out of the ice. He blows it every evening. He wants the valley frozen hard, so that his people can walk down it as they did in the old songs. And on the night before the spring feast, somebody broke into the drum house and stole the only thing that could stop him.
+      Last autumn the giant’s grandson, **Hargrave**, dug the **Winter Horn** out of the ice. He blows it every evening. He wants the valley frozen hard, so that his people can walk down it as they did in the old songs. And on the night before the spring feast, somebody broke into the drum house and stole the only thing that could stop him.
 
-      That somebody was paid by **Casimir Cord**, who sells firewood. He knows nothing about giants. He only noticed that a long winter is good for business.
+      That somebody was paid by **Victor Ashworth**, who sells firewood. He knows nothing about giants. He only noticed that a long winter is good for business.
 
       ## The road of the heroes
       - They meet at a midsummer feast in the snow, and find out that the drum was stolen.
       - They take its **ring** back from the bandits of the frozen lake.
       - They bring its **beater** out of Hilda’s barrow.
       - They get a new **skin** from a troll, who can spare it.
-      - They cross the cellars of the glacier and face Skadrun in his hall, with the drum.
+      - They cross the cellars of the glacier and face Hargrave in his hall, with the drum.
     `,
   },
   running: {
@@ -49,8 +49,8 @@ export const PAGES = {
       - when the new drum sounds for the first time (5th).
 
       ## More or fewer people
-      - With three, take one common monster out of each fight, and give Skadrun 100 hit points.
-      - With five, add one, and give Skadrun 150 hit points and a third ice mephit.
+      - With three, take one common monster out of each fight, and give Hargrave 100 hit points.
+      - With five, add one, and give Hargrave 150 hit points and a third ice mephit.
 
       ## Fights that don’t have to happen
       Half of what lives in this snow would rather be warm than right. The bear, the troll, the goats, the gatekeepers, the cook, and the mammoth can all be passed without a sword. Tell the players early that food, fire, and good manners are worth as much here as steel, and let the first try that makes sense work.
@@ -62,7 +62,7 @@ export const PAGES = {
     text: prose`
       ## The cold
       Keep it simple, and keep it on their minds.
-      - On each day of travel, everyone makes a DC 10 Constitution saving throw. Whoever is dressed for the cold, or has a trick against it, has advantage. Olga lends furs to anyone who goes out.
+      - On each day of travel, everyone makes a DC 10 Constitution saving throw. Whoever is dressed for the cold, or has a trick against it, has advantage. Edith lends furs to anyone who goes out.
       - Whoever fails arrives shivering and has disadvantage on their first attack roll or check in the next scene.
       - Whoever falls into water takes 5 (2d4) cold damage at the end of each turn until they are next to a fire or have dry clothes.
       - Nobody gets a long rest without a fire. There is always a place for one, if somebody looks for it.
@@ -70,10 +70,10 @@ export const PAGES = {
       ## The three parts of the drum
       - The **ring**, of ash wood and iron: the bandits have it. See [[6. The barge in the ice]].
       - The **beater**, which Hilda took to her grave: see [[10. The founder]].
-      - The **skin**. The old one was made of troll, which mends itself. That is how it lasted for three hundred years, until somebody used fire: see [[14. At home with Mumble]].
+      - The **skin**. The old one was made of troll, which mends itself. That is how it lasted for three hundred years, until somebody used fire: see [[14. At home with Bertram]].
 
       ## The rhythm
-      **Three strikes, a breath, one strike.** Beat it on the table the first time Signe teaches it, and ask the players to answer. It opens Hilda’s door, it cracks the ice, and it is how the last fight is won. By then they should all know it by heart.
+      **Three strikes, a breath, one strike.** Beat it on the table the first time Sybil teaches it, and ask the players to answer. It opens Hilda’s door, it cracks the ice, and it is how the last fight is won. By then they should all know it by heart.
     `,
   },
   people: {
@@ -81,21 +81,21 @@ export const PAGES = {
     title: 'Who is who',
     text: prose`
       ## In Smokevale
-      - **Olga**, who keeps the Copper Kettle. Long, dry, sixty, two front teeth short. She says little and has counted every log in the village.
-      - **Grandmother Signe**, eighty-eight, keeper of the drum. Almost deaf: she hears with her feet. She has beaten the thaw seventy-one times and is very angry about this year.
-      - **Casimir Cord**, merchant of firewood. Fur coat, warm hands, a kind word for everyone. He gives credit gladly and writes it all down.
-      - **Nils**, the stable boy, seventeen, who believes that he will be blamed for everything. He is usually right.
-      - **Ivo**, the best hunter in the valley. He went up in the spring to see where the snow comes from, with two woodcutters. None of them came back.
+      - **Edith**, who keeps the Copper Kettle. Long, dry, sixty, two front teeth short. She says little and has counted every log in the village.
+      - **Grandmother Sybil**, eighty-eight, keeper of the drum. Almost deaf: she hears with her feet. She has beaten the thaw seventy-one times and is very angry about this year.
+      - **Victor Ashworth**, merchant of firewood. Fur coat, warm hands, a kind word for everyone. He gives credit gladly and writes it all down.
+      - **Neil**, the stable boy, seventeen, who believes that he will be blamed for everything. He is usually right.
+      - **Evan**, the best hunter in the valley. He went up in the spring to see where the snow comes from, with two woodcutters. None of them came back.
 
       ## On the way
-      - **Two-Finger Marta**, chief of the sled bandits. She used to be a bargewoman and knows ice better than people. She keeps her word, when somebody gets it out of her.
+      - **Martha Kane**, chief of the sled bandits. She used to be a bargewoman and knows ice better than people. She keeps her word, when somebody gets it out of her.
       - **Hilda**, dead for two hundred and fifty years and still in charge.
-      - **Mumble**, a troll with a bridge, a bad back, and nobody to talk to.
+      - **Bertram**, a troll with a bridge, a bad back, and nobody to talk to.
 
       ## On the glacier
-      - **Yes and No**, the ettin at the gate. One head says yes to everything. The other one doesn’t.
-      - **Ladle**, the ogre who cooks, and **Drip**, the young white dragon that he keeps in the pantry so that the meat stays fresh.
-      - **Skadrun**, the jarl. Patient, polite, and enormous. He doesn’t hate the village. He speaks of it as one speaks of a path that needs clearing.
+      - **Gareth and Owen**, the ettin at the gate. Gareth, the head on the left, says yes to everything. Owen doesn’t.
+      - **Boyd**, the ogre who cooks, and **Frostwing**, the young white dragon that he keeps in the pantry so that the meat stays fresh.
+      - **Hargrave**, the jarl. Patient, polite, and enormous. He doesn’t hate the village. He speaks of it as one speaks of a path that needs clearing.
     `,
   },
   feast: {
@@ -107,12 +107,12 @@ export const PAGES = {
       The characters got stuck here: the pass closed behind them three days ago. Let each player say where theirs was going and what they have already burned to keep warm.
 
       ## What may happen
-      - Everybody has to wear a [[Paper Flower Crown|crown of paper flowers]]. The one that Nils offers is made of a love poem, and he wants it back. Reveal it.
+      - Everybody has to wear a [[Paper Flower Crown|crown of paper flowers]]. The one that Neil offers is made of a love poem, and he wants it back. Reveal it.
       - There is a contest of who can stand outside the longest in a shirt. It is a Constitution check, three times, DC 10, 12, and 14. The record belongs to a goat.
-      - Casimir Cord buys a round for everyone, asks each stranger’s name, and remembers it. He is the only one in the room who isn’t wearing a coat indoors.
-      - When it is time for the last verse, the one with the drum, nobody sings it. An old woman in the corner, [[Commoner|Signe]], stamps the rhythm with her foot, alone: three times, a breath, one more. Then she stops too.
+      - Victor Ashworth buys a round for everyone, asks each stranger’s name, and remembers it. He is the only one in the room who isn’t wearing a coat indoors.
+      - When it is time for the last verse, the one with the drum, nobody sings it. An old woman in the corner, [[Commoner|Sybil]], stamps the rhythm with her foot, alone: three times, a breath, one more. Then she stops too.
 
-      When someone asks about the drum, or when the talk cools down, the horses start to scream. Nils runs in with one boot: “**Wolves! In the stable! The door won’t close!**”
+      When someone asks about the drum, or when the talk cools down, the horses start to scream. Neil runs in with one boot: “**Wolves! In the stable! The door won’t close!**”
 
       Go on to [[2. The wolves in the stable]].
     `,
@@ -124,13 +124,13 @@ export const PAGES = {
       Whoever asks around, or gives up a seat near the fire, hears one of these.
 
       - “Every evening, just when it gets dark, there is a sound up there. Long and low. My wife says it is the wind. The wind doesn’t take a breath in the middle.”
-      - “Ivo went up to have a look, in spring. Well, in what should have been spring. He took two woodcutters and my good rope.”
+      - “Evan went up to have a look, in spring. Well, in what should have been spring. He took two woodcutters and my good rope.”
       - “The snow is no good for the bandits either, they say. They have moved out onto the lake. With sleds! And always so much wood on them.”
-      - “A cord of wood was two silver pieces last year. Now it is two gold. Casimir is a saint, he lets us pay later.”
+      - “A cord of wood was two silver pieces last year. Now it is two gold. Victor is a saint, he lets us pay later.”
       - “There’s a troll at the old bridge. My grandfather paid him with a joke once. It wasn’t even a good joke.”
-      - “Ask Signe about the drum. Loudly. And stand where she can see your mouth.”
+      - “Ask Sybil about the drum. Loudly. And stand where she can see your mouth.”
 
-      All of it is true, except that Casimir is a saint.
+      All of it is true, except that Victor is a saint.
     `,
   },
   stable: {
@@ -151,7 +151,7 @@ export const PAGES = {
       A ham from the kitchen, or 5 days of rations, thrown out into the snow takes all three of them away. Wisdom (Animal Handling) DC 12 gets the same with less food and more courage. Dorte or anyone who knows animals can tell that wolves never come this close, and that something big has pushed them down the mountain.
 
       ## The door
-      It didn’t break tonight. Someone took out the pins of the hinges weeks ago and put them back badly. Intelligence (Investigation) DC 10: a sled was pulled through here in a hurry, and its tracks, frozen hard under the new snow, lead to the **round house** behind the stable. Nils goes pale. “That’s where the drum is. **Was.** Please don’t say it was me.”
+      It didn’t break tonight. Someone took out the pins of the hinges weeks ago and put them back badly. Intelligence (Investigation) DC 10: a sled was pulled through here in a hurry, and its tracks, frozen hard under the new snow, lead to the **round house** behind the stable. Neil goes pale. “That’s where the drum is. **Was.** Please don’t say it was me.”
 
       Go on to [[3. The empty drum house]].
     `,
@@ -165,25 +165,25 @@ export const PAGES = {
       An [[Ice Mephit|ice mephit]] has made its nest under the roof. It breathes frost at the first person who comes in, calls them names, and flees through the hole at half its hit points. It is alone, and it isn’t brave.
 
       ## What the village kept quiet
-      Nils tells it, or anyone who is asked. The drum disappeared on the night before the spring feast. The elders decided to say that it was being mended, so that nobody would lose heart. That was three months ago.
+      Neil tells it, or anyone who is asked. The drum disappeared on the night before the spring feast. The elders decided to say that it was being mended, so that nobody would lose heart. That was three months ago.
 
       ## What can be found
       - On the stand there is a [[Piece of a Drum Skin|piece of the drum skin]], cut with shears and burned. Whoever did it wanted the drum destroyed, not sold.
       - Wisdom (Survival) DC 10: two sleds, heavy on the way out, going down to the **frozen lake**.
-      - Intelligence (Investigation) DC 13: among the splinters there is a chip of birch bark with a **log** stamped on it. It is the mark of Casimir’s wood. In this village it is on everything, so it proves nothing yet.
+      - Intelligence (Investigation) DC 13: among the splinters there is a chip of birch bark with a **log** stamped on it. It is the mark of Victor’s wood. In this village it is on everything, so it proves nothing yet.
       - If the mephit is caught, it sells what it knows for its life: “The big one blows, we dance! Every evening! He says that the drum is **gone**, and he laughed so much that the roof fell on us.”
 
-      Take the group back to the fire. Someone there has waited three months to be asked. Go on to [[What Signe knows]].
+      Take the group back to the fire. Someone there has waited three months to be asked. Go on to [[What Sybil knows]].
     `,
   },
   council: {
     chapter: KETTLE,
-    title: 'What Signe knows',
+    title: 'What Sybil knows',
     text: prose`
-      > The old woman turns the piece of skin over and over. She doesn’t cry. She takes off one shoe, puts her bare foot flat on the floor, and waits. Far away, so low that the bowls tremble before anyone hears it, something sounds: one long note, a breath, another one. “There,” says Signe, much too loud. “**That** is why we have a drum, you donkeys.”
+      > The old woman turns the piece of skin over and over. She doesn’t cry. She takes off one shoe, puts her bare foot flat on the floor, and waits. Far away, so low that the bowls tremble before anyone hears it, something sounds: one long note, a breath, another one. “There,” says Sybil, much too loud. “**That** is why we have a drum, you donkeys.”
 
       ## What she tells
-      - It isn’t a feast. It never was. A frost giant’s horn made a winter that had no end, and Hilda Firsthammer broke it with that drum.
+      - It isn’t a feast. It never was. A frost giant’s horn made a winter that had no end, and Hilda Hammond broke it with that drum.
       - The drum has three parts: a ring, a skin, a beater. The beater they use at the feast is only a stick. **Hilda took the real one with her.**
       - The skin came from “a neighbour”. She has never known what that means.
       - Someone blows the horn again. As long as he does it every evening, the snow stays.
@@ -191,11 +191,11 @@ export const PAGES = {
       She teaches them the rhythm. She makes everyone at the table beat it until it is right.
 
       ## What the village offers
-      - **Olga** puts four small bottles on the counter, a [[Potion of Healing]] each, and lends furs and two pairs of snowshoes. The bottles are hidden on the counter of the map.
+      - **Edith** puts four small bottles on the counter, a [[Potion of Healing]] each, and lends furs and two pairs of snowshoes. The bottles are hidden on the counter of the map.
       - The village has 80 gp in a jar and gives all of it to whoever brings back the summer.
-      - **Casimir** shakes his head sadly. He says that the lake is certain death, that the drum is surely at its bottom, and that he will gladly pay each of them 10 gp to stay and chop wood where it is safe. Wisdom (Insight) DC 13: he means it. He really wants them to stay.
+      - **Victor** shakes his head sadly. He says that the lake is certain death, that the drum is surely at its bottom, and that he will gladly pay each of them 10 gp to stay and chop wood where it is safe. Wisdom (Insight) DC 13: he means it. He really wants them to stay.
 
-      In the morning Nils has a sled ready, and the mule to pull it. Go on to [[A race on the ice]].
+      In the morning Neil has a sled ready, and the mule to pull it. Go on to [[A race on the ice]].
     `,
   },
   race: {
@@ -216,7 +216,7 @@ export const PAGES = {
       In the last round the ice **sings**: a long crack runs under everyone. The bandits throw themselves flat at once. Whoever copies them learns the first rule of the lake: spread your weight, and crawl.
 
       ## Afterwards
-      Any prisoner tells the same: they work for Two-Finger Marta, who winters in a barge that froze on its way over. They fetch wood “for a gentleman” and sell half of it back. The drum? “Ask Marta. She keeps that ring by her bed. She says that it’s the only thing on this lake that never gets frost on it.”
+      Any prisoner tells the same: they work for Martha Kane, who winters in a barge that froze on its way over. They fetch wood “for a gentleman” and sell half of it back. The drum? “Ask Martha. She keeps that ring by her bed. She says that it’s the only thing on this lake that never gets frost on it.”
 
       **Everyone reaches 2nd level.** Show the map of the lake and go on to [[4. The fishing huts]].
     `,
@@ -227,12 +227,12 @@ export const PAGES = {
     text: prose`
       > Three little huts stand out on the ice, with a crooked chimney between them. They used to belong to fishermen. Now there is firewood stacked against every wall, a loaded sled, and four people around a fire arguing about whether a pike can hold a grudge. Beyond them, dark against the snow, a whole barge leans in the ice.
 
-      Three [[Bandit|bandits]] and a [[Thug|thug]] called Stump. One of the bandits is asleep in the hut to the north.
+      Three [[Bandit|bandits]] and a [[Thug|thug]] called Garth. One of the bandits is asleep in the hut to the north.
 
       ## Ways past
       - **Quietly**: the wind covers steps, but there is nothing to hide behind. Dexterity (Stealth) DC 13, or DC 10 for whoever crawls in the grey snow with something white over them.
       - **As guests**: they have been waiting for a week for the sled with the brandy. Charisma (Deception) DC 12, and they will even help to unload.
-      - **Fighting**: Stump hits, the others shoot from behind the huts. If the fight lasts more than three rounds, the barge raises its gangway, and Marta can’t be surprised.
+      - **Fighting**: Garth hits, the others shoot from behind the huts. If the fight lasts more than three rounds, the barge raises its gangway, and Martha can’t be surprised.
 
       ## The ice
       - The three **dark patches** on the map are thin. Whoever steps on one hears it. Whoever stays for a whole turn, or runs, makes a DC 12 Dexterity saving throw or falls in. To climb out: Strength (Athletics) DC 12, or a friend with a rope.
@@ -251,7 +251,7 @@ export const PAGES = {
 
       A [[Polar Bear|polar bear]] sleeps in the hollow. She has no cubs and no plans. She is only very big and very hungry.
 
-      The voice is **Lasse**, a [[Bandit|bandit]] of nineteen, on his third day in the crack. He wanted to leave the gang and take a sled along.
+      The voice is **Lucas**, a [[Bandit|bandit]] of nineteen, on his third day in the crack. He wanted to leave the gang and take a sled along.
 
       ## Getting him out
       - Silently: Dexterity (Stealth) DC 12 for whoever goes near. He is stuck and needs a pull: Strength DC 12, or some of the fat from the bear’s last meal.
@@ -259,8 +259,8 @@ export const PAGES = {
       - If she wakes up, she stands up first, which takes a full round and is worth describing. She doesn’t leave the hollow for more than 60 feet.
       - She breaks thin ice wherever she steps. A clever group can let the lake win this fight.
 
-      ## What Lasse knows
-      - Marta sleeps badly, since the horn. She would like to stop, and doesn’t know how one stops.
+      ## What Lucas knows
+      - Martha sleeps badly, since the horn. She would like to stop, and doesn’t know how one stops.
       - The back of the barge has a rotten plank, on the northern side, just under the woodpile. One can squeeze through: it leads into the cabin.
       - He was there when they got paid. “A man with warm hands. He shook all of ours. Who does that?”
 
@@ -273,16 +273,16 @@ export const PAGES = {
     text: prose`
       > She was called the Good Intention; you can still read it on the stern. The ice has lifted her a hand’s breadth and holds her there, crooked, like a tooth. Firewood is stacked on deck where the grain used to be. In the lit window of the cabin somebody sits, mending a glove that has only two fingers.
 
-      **Marta** is a [[Bandit Captain|bandit captain]]. Two [[Bandit|bandits]] are on deck with her crew’s only crossbow.
+      **Martha** is a [[Bandit Captain|bandit captain]]. Two [[Bandit|bandits]] are on deck with her crew’s only crossbow.
 
       ## The fight
-      - Marta fights at the narrow door of the cabin, where only one can reach her. When she loses half her hit points, she steps back, lowers the sword, and says a price.
+      - Martha fights at the narrow door of the cabin, where only one can reach her. When she loses half her hit points, she steps back, lowers the sword, and says a price.
       - The deck is icy: whoever runs on it makes a DC 10 Dexterity saving throw or slides into the railing.
       - The barge is held by the ice alone. Four strong blows at the bow, or a big fire, and she drops with a groan. Everyone aboard falls down, and the bandits run for the shore.
 
       ## Without a fight
       She will talk to anyone who comes in through the front with open hands. She has seen the weather get worse with every payment, and she isn’t stupid.
-      - Charisma (Persuasion) DC 14, or DC 10 for whoever brings Lasse back alive or tells her about the horn, and she gives up the drum for nothing.
+      - Charisma (Persuasion) DC 14, or DC 10 for whoever brings Lucas back alive or tells her about the horn, and she gives up the drum for nothing.
       - Otherwise she wants 60 gp, or the mule. She won’t say why the mule.
 
       ## What is here
@@ -297,26 +297,26 @@ export const PAGES = {
     chapter: LAKE,
     title: 'The price of firewood',
     text: prose`
-      > Smokevale is quiet when you come back. In front of the Copper Kettle people stand in line, with coins in their hands, and at the end of the line Casimir Cord writes in his book. He sees the ring on your sled. He puts down his pen very carefully, as one does with something that might go off.
+      > Smokevale is quiet when you come back. In front of the Copper Kettle people stand in line, with coins in their hands, and at the end of the line Victor Ashworth writes in his book. He sees the ring on your sled. He puts down his pen very carefully, as one does with something that might go off.
 
       ## Showing him up
       There is no fight here, unless someone insists: he has no guards, only customers. He has an answer to everything. Let the group take his answers apart.
       - “A forgery.” The letter is written with the same green ink as his book.
-      - “Anyone can use my seal.” Marta, Lasse, or any prisoner knows his hands.
-      - “I kept you all warm!” Olga, who has counted every log, says a number very quietly. It is what the village has paid since the drum disappeared.
+      - “Anyone can use my seal.” Martha, Lucas, or any prisoner knows his hands.
+      - “I kept you all warm!” Edith, who has counted every log, says a number very quietly. It is what the village has paid since the drum disappeared.
 
       When they have two good reasons, or succeed at a DC 13 Charisma check, the whole line turns around and looks at him.
 
       ## What becomes of him
       The village asks the characters, since they found out. Whatever they say is done.
-      - He can open his store, burn his book, and carry wood to every door until the summer. Signe likes this one.
+      - He can open his store, burn his book, and carry wood to every door until the summer. Sybil likes this one.
       - He can be sent away over the lake, on foot. He won’t get far, and everyone knows it.
       - He can come along. He is of no use at all, but he has two sleds and is really ashamed.
 
       He never knew about the giant. When he hears the horn that evening and understands what it is, he sits down in the snow.
 
       ## What comes next
-      Signe puts both hands on the ring and hums. Two parts are missing. The beater lies in the **white hill**, a day to the north, with the woman who made it. **Everyone reaches 3rd level.** Go on to [[The way to the white hill]].
+      Sybil puts both hands on the ring and hums. Two parts are missing. The beater lies in the **white hill**, a day to the north, with the woman who made it. **Everyone reaches 3rd level.** Go on to [[The way to the white hill]].
     `,
   },
   whitehill: {
@@ -328,7 +328,7 @@ export const PAGES = {
       One day of travel, without a map. Use one or two of these.
 
       - **The deer.** Forty of them stand between the trees, white with frost, and don’t move. They are alive. Whoever goes near can walk among them and touch them. If somebody beats Hilda’s rhythm, even softly, they shake off the frost all at once and run. It is the first time that the players see what it does.
-      - **The shelter.** Ivo, the hunter, slept here in spring. He cut a mark for each day into a post, and under the last one there is a drawing: a footprint, with a man lying inside it for scale.
+      - **The shelter.** Evan, the hunter, slept here in spring. He cut a mark for each day into a post, and under the last one there is a drawing: a footprint, with a man lying inside it for scale.
       - **The white-out.** The storm comes without warning. Wisdom (Survival) DC 13 to find shelter in time. Whoever leads the way badly brings everyone in shivering, as described in [[The cold and the drum]].
       - **The horn.** They hear it at dusk, much closer now. The snow, which was falling straight down, turns around and goes **up** for the length of one breath.
 
@@ -344,7 +344,7 @@ export const PAGES = {
     text: prose`
       > The hall is round in the middle and blue all over. A great drum is carved into the floor, with rings like a tree’s. Along the walls stand seven blocks of ice, higher than a man, and in each one there is a shadow with its arms half raised. The last shadow is twice as big as the others. In front of you, to the east, there is a stone door without a handle.
 
-      Six [[Zombie|zombies]] and an [[Ogre Zombie|ogre zombie]]. Skadrun sent them in the autumn to break the beater. The barrow froze them where they stood.
+      Six [[Zombie|zombies]] and an [[Ogre Zombie|ogre zombie]]. Hargrave sent them in the autumn to break the beater. The barrow froze them where they stood.
 
       ## The door that listens
       Above it is written: **“Knock as I knocked.”** It opens to the rhythm: three strikes, a breath, one strike, loud, on the drum in the floor. That is the easy part.
@@ -419,7 +419,7 @@ export const PAGES = {
       If they lie, she sighs and lets them try again, but the liar has to put another log on the fire, with their bare hands: 3 (1d6) fire damage.
 
       ## What she tells
-      - Skadrun’s family wears the winter like armor. **Steel slides off it. Fire doesn’t. And when the drum sounds, it cracks.** One strike isn’t enough: somebody has to keep the beat while the others fight.
+      - Hargrave’s family wears the winter like armor. **Steel slides off it. Fire doesn’t. And when the drum sounds, it cracks.** One strike isn’t enough: somebody has to keep the beat while the others fight.
       - A blue fire burns in the hall and heals him. Cold fire, the opposite of hers. The drum puts that out, too.
       - The skin: “From the troll, of course. At the bridge. He’s a dear. He doesn’t miss it, it grows back! **Bring him something hot.**”
       - The horn isn’t evil. It is for one night in the year, so that the seeds can sleep. Nobody has ever told the giants that part.
@@ -440,7 +440,7 @@ export const PAGES = {
 
       - **The footprint.** It is as long as a bed, and a small pond has frozen in it. Someone has skated on it. There are marks of two blades, small ones, and they stop right in the middle.
       - **The avalanche.** The slope above them groans. Everyone chooses: run, DC 13 Dexterity, or hide behind a rock, DC 13 Strength to hold on. Whoever fails takes 10 (3d6) bludgeoning damage and has to be dug out. Whoever thinks of beating Hilda’s rhythm **before** it falls brings it down on the other side.
-      - **The peddler.** A gnome called Quill sits in a barrel on runners, pulled by six very offended geese. He buys and sells ordinary things for one and a half times their price, and knows Mumble well: “Don’t **fight** him. He grows back and then he’s sad. Ask about his back.”
+      - **The peddler.** A gnome called Quentin sits in a barrel on runners, pulled by six very offended geese. He buys and sells ordinary things for one and a half times their price, and knows Bertram well: “Don’t **fight** him. He grows back and then he’s sad. Ask about his back.”
       - **The supper.** If they know that the troll likes something hot, let them plan it. A kettle, a spice, a stolen goose. Whatever they carry up will matter.
 
       ## The bridge
@@ -461,11 +461,11 @@ export const PAGES = {
       - They let through whoever hands them any piece of paper at all, with a serious face. They stamp it, on both sides, and on the hand.
       - Charisma (Intimidation) DC 12 sends them away: they are cowards, they only look like splinters.
       - In a fight they breathe frost, all at once, and then fly in circles. Each one bursts when it dies: whoever is within 5 feet makes a DC 10 Dexterity saving throw or takes 4 (1d8) slashing damage. It is best not to stand together.
-      - They work for Skadrun, badly. If one escapes, the guards of the glacier know that somebody is coming.
+      - They work for Hargrave, badly. If one escapes, the guards of the glacier know that somebody is coming.
 
       ## What is left of the kingdom
       - The chest of the customs: 55 gp in coins of six countries, a [[Potion of Climbing]], and a [[Potion of Healing]].
-      - A list of tariffs, carved into the wall. “Cart: 2. Horse: 1. Dragon: by arrangement.” In the last line somebody has added, in very large and careful letters: “**A story: free.**” That was Mumble.
+      - A list of tariffs, carved into the wall. “Cart: 2. Horse: 1. Dragon: by arrangement.” In the last line somebody has added, in very large and careful letters: “**A story: free.**” That was Bertram.
       - The view. From here one sees the bridge, the beam across it, and a very big back in a blanket.
     `,
   },
@@ -475,7 +475,7 @@ export const PAGES = {
     text: prose`
       > In the middle of the bridge the wind takes hold of you. At the end of it there is a beam across the way, and beside the beam a bowl with a few coins, and behind the bowl a troll. He is green, and as tall as a door on top of another door. He has a blanket around his shoulders. He clears his throat, looks at his palm, where he has written something down, and reads: “Halt. Who. Goes.”
 
-      **Mumble** is a [[Troll|troll]]. He could tear the whole group apart. He would much rather not, because then there would be nobody again.
+      **Bertram** is a [[Troll|troll]]. He could tear the whole group apart. He would much rather not, because then there would be nobody again.
 
       ## The toll
       One of these from the group, whatever they choose:
@@ -501,7 +501,7 @@ export const PAGES = {
       Three [[Giant Goat|giant goats]]. They have been at it for eleven years. Nobody knows who started it.
 
       ## Why it matters
-      Mumble doesn’t sleep because of them, and a troll who doesn’t sleep doesn’t grow back properly. “If I give you my skin and **they** come…” He would do anything to have peace with them. He has already tried saying sorry. They ate the letter.
+      Bertram doesn’t sleep because of them, and a troll who doesn’t sleep doesn’t grow back properly. “If I give you my skin and **they** come…” He would do anything to have peace with them. He has already tried saying sorry. They ate the letter.
 
       ## Making peace
       - Wisdom (Animal Handling) DC 14, or a spell to talk with animals. They want the grass on the southern slope, which is right behind his cave, and they think that he is guarding it. He thinks that they are guarding the road.
@@ -511,17 +511,17 @@ export const PAGES = {
 
       Dorte, or whoever knows animals, notices that they are thin as well. Up here, too, the winter is taking everything.
 
-      When it is quiet, Mumble stands in his door and listens. “Is it always **this** quiet?” Go on to [[14. At home with Mumble]].
+      When it is quiet, Bertram stands in his door and listens. “Is it always **this** quiet?” Go on to [[14. At home with Bertram]].
     `,
   },
   mumble: {
     chapter: BRIDGE,
-    title: '14. At home with Mumble',
+    title: '14. At home with Bertram',
     text: prose`
       > It is warm, it smells of smoke and wet dog, and everything is much too big or much too small. There are four chairs around the fire, of four different kinds. He has collected them for years, in case somebody came. He dusts one off with his blanket and holds it out to the smallest of you.
 
       ## His back
-      Between his shoulders sits the tip of a lance, black with frost. One of Skadrun’s hunters left it there in spring, when Mumble refused to let them over the bridge. Strength DC 14 or Wisdom (Medicine) DC 13 gets it out. He shouts once, so that snow falls from the ceiling, and then he moves his arm in a circle, very slowly, and laughs for the first time.
+      Between his shoulders sits the tip of a lance, black with frost. One of Hargrave’s hunters left it there in spring, when Bertram refused to let them over the bridge. Strength DC 14 or Wisdom (Medicine) DC 13 gets it out. He shouts once, so that snow falls from the ceiling, and then he moves his arm in a circle, very slowly, and laughs for the first time.
 
       ## The skin
       He knows the drum well: “That’s **Grandpa!**” He is proud of it. He gives his own skin without a second thought, provided that:
@@ -532,7 +532,7 @@ export const PAGES = {
       It takes a sharp knife, a strong stomach, and about as long as a haircut. He talks about the weather in the meantime. Reveal the [[Troll Skin]]. By the morning he has a new one, a little pinker.
 
       ## What he knows about the glacier
-      - The gate is guarded by **Yes and No**, who never agree. Whoever gets them to argue can walk past.
+      - The gate is guarded by **Gareth and Owen**, who never agree. Whoever gets them to argue can walk past.
       - The cook is afraid for his job. The cook’s dragon is just cold and bored.
       - His cousin used to carry stones there. He says that the terrace, where the horn hangs, “is only ice, all the way down”.
 
@@ -555,13 +555,13 @@ export const PAGES = {
 
       > Three. A breath. One. For a moment nothing happens. Then, in the whole gorge, from the top to the bottom, the ice answers. The waterfall groans, a crack runs through it as if somebody had drawn it with a ruler, and a thin thread of water begins to run. It is the first running water that you have heard in months.
 
-      Mumble cries, blows his nose in the blanket, and says that Grandpa sounded deeper.
+      Bertram cries, blows his nose in the blanket, and says that Grandpa sounded deeper.
 
       ## What it does
       - Anyone can beat it with an action. Until the end of that person’s next turn, whatever is made of ice or wears it is weaker. Explain it now, so that they can plan: **somebody beats, the rest fight, and they can take turns**.
-      - Skadrun has heard it too. That evening the horn blows twice.
+      - Hargrave has heard it too. That evening the horn blows twice.
 
-      ## Mumble
+      ## Bertram
       He would like to come. He is also terribly afraid. If they ask him, he stays at the bridge and keeps it open for the way back. If things go badly in the last fight, he can be the one who suddenly stands in the door.
 
       **Everyone reaches 5th level.** Go on to [[The white road]].
@@ -575,32 +575,32 @@ export const PAGES = {
 
       One day, without a map. Use one of these, or two.
 
-      - **The crevasse.** The snow gives way under the third in line. DC 13 Dexterity saving throw, or they hang over a blue nothing. Strength (Athletics) DC 13 for whoever holds the rope. Down there, in the ice, one sees the giant whom Hilda defeated, standing, with his mouth open. He is **bigger** than Skadrun.
+      - **The crevasse.** The snow gives way under the third in line. DC 13 Dexterity saving throw, or they hang over a blue nothing. Strength (Athletics) DC 13 for whoever holds the rope. Down there, in the ice, one sees the giant whom Hilda defeated, standing, with his mouth open. He is **bigger** than Hargrave.
       - **The road of stones.** Someone has moved boulders to the sides, in two neat rows, all the way down to the pass. It is a road, and it is almost finished. It leads to Smokevale.
       - **The patrol.** Two [[Ogre|ogres]] pull a sled loaded with frozen fish. They complain about the food, the cold, and the cook. The group can hide, hold them up, or simply help to push: ogres don’t ask many questions of those who push.
       - **The horn from nearby.** At dusk. This time one feels it in the teeth. DC 12 Constitution saving throw, or no feeling in the fingers until there is a fire: disadvantage on whatever needs them.
 
       ## Two ways in
-      - The **gate** at the foot, where the sleds go in: see [[15. Yes and No]].
+      - The **gate** at the foot, where the sleds go in: see [[15. Gareth and Owen]].
       - Over the top, up the wall of ice. It takes three Strength (Athletics) checks, DC 15, and leads straight to [[21. The terrace]], without the prisoners, the allies, and what they know. Let the group see that people’s smoke is rising from below before they choose.
     `,
   },
   gate: {
     chapter: GLACIER,
-    title: '15. Yes and No',
+    title: '15. Gareth and Owen',
     text: prose`
       > The cave is as high as a church. In front of a gate made of whole trees sits a giant with two heads, warming four feet’s worth of toes at a fire. “Somebody’s coming”, says the left head, pleased. “No”, says the right one, without looking.
 
-      **Yes and No** is an [[Ettin|ettin]]. Yes is friendly and believes everything. No is clever and in a bad mood. They have had one body for forty years, and one blanket.
+      **Gareth and Owen** is an [[Ettin|ettin]]. Gareth, on the left, is friendly and believes everything. Owen is clever and in a bad mood. They have had one body for forty years, and one blanket.
 
       ## Getting past
       - **Setting them against each other.** Every question works, if it needs an answer from both. Charisma (Deception or Persuasion) DC 13, with advantage for a really good question. “Are you two brothers?” has kept them busy for a whole winter once. After three successes they are rolling on the ground, and nobody is looking at the gate.
-      - **Being expected.** Yes lets anyone in who brings something for the kitchen. No wants to know why they are so small. “There was more of us when we set out” is an answer that he respects.
-      - **At night** one head always sleeps. If it is No’s turn, a friendly word is enough.
-      - **Fighting.** It is the hardest fight before the last one. The ettin guards the gate and doesn’t follow anyone outside. Fire makes both heads agree for once: they back away from it. When half its hit points are gone, Yes wants to give up. No doesn’t. It attacks only once in each turn from then on.
+      - **Being expected.** Gareth lets anyone in who brings something for the kitchen. Owen wants to know why they are so small. “There was more of us when we set out” is an answer that he respects.
+      - **At night** one head always sleeps. If it is Owen’s turn, a friendly word is enough.
+      - **Fighting.** It is the hardest fight before the last one. The ettin guards the gate and doesn’t follow anyone outside. Fire makes both heads agree for once: they back away from it. When half its hit points are gone, Gareth wants to give up. Owen doesn’t. The ettin attacks only once in each turn from then on.
 
       ## If there is an alarm
-      The gate slams shut, and the berserkers from the cells come. The wolves start to howl. Skadrun hears it, puts his feet up, and waits: he has all the time in the world.
+      The gate slams shut, and the berserkers from the cells come. The wolves start to howl. Hargrave hears it, puts his feet up, and waits: he has all the time in the world.
 
       The gate leads into a long tunnel. The doors along it are only openings, made for giants, with plenty of shadow at their feet.
     `,
@@ -614,10 +614,10 @@ export const PAGES = {
       Two [[Winter Wolf|winter wolves]]. They speak, they think, and they are bored to death. There is a chain on the wall, but nobody has dared to put it on them for a long time.
 
       ## Talking
-      They serve Skadrun because he promised them the valley: deer, sheep, and no more hunters. They don’t trust him. Nobody has seen a deer for months.
+      They serve Hargrave because he promised them the valley: deer, sheep, and no more hunters. They don’t trust him. Nobody has seen a deer for months.
       - Tell them that the deer are **frozen** in the forest, all of them, and they look at each other for a long time. Without a check they leave for the night, “to look”. If it is true, and it is, they don’t come back.
       - Charisma (Persuasion) DC 15 for any other good reason. They like honesty and despise flattery.
-      - They want something in return: that no hunter of Smokevale raises a bow against them in the first year. Ivo can promise it, if he is there.
+      - They want something in return: that no hunter of Smokevale raises a bow against them in the first year. Evan can promise it, if he is there.
 
       ## Fighting
       They breathe frost in a cone, both on the same round, and then bite whoever fell. They are quick, they work together, and fire is all that they are afraid of. The narrow passage to the south is the best place to receive them, one at a time. The noise brings the ice mephit from the tunnel, which only watches and shrieks.
@@ -632,19 +632,19 @@ export const PAGES = {
     text: prose`
       > A pot stands over a sad little fire, and one could bathe in it. An ogre in an apron stirs it, tastes it, and groans. On a chain beside him sits a young white dragon, no bigger than a big dog, blowing on a side of beef with half-closed eyes. “**More**,” says the ogre. The dragon rolls its eyes and blows.
 
-      **Ladle** is an [[Ogre|ogre]], and **Drip** is a [[White Dragon Wyrmling|white dragon wyrmling]].
+      **Boyd** is an [[Ogre|ogre]], and **Frostwing** is a [[White Dragon Wyrmling|white dragon wyrmling]].
 
       ## The cook
-      Skadrun has sent back the soup three days in a row. The last cook ended up in the soup. Ladle needs help much more than he needs a fight.
+      Hargrave has sent back the soup three days in a row. The last cook ended up in the soup. Boyd needs help much more than he needs a fight.
       - Whoever makes the soup better has a friend. Wisdom or Intelligence DC 13, with advantage for a cook, and with any spice at all it works without a roll: he has only ever used salt, and he thought that it was snow.
       - Grateful, he tells them about the hall: where the blue fire burns, where the pillars are cracked, and that the jarl hates it when somebody walks **under** the tables.
-      - The soup goes up to Skadrun. What goes into it is up to the group. A strong sleeping draught, or half the spice sack, gives him disadvantage on attack rolls in the first round of the last fight.
+      - The soup goes up to Hargrave. What goes into it is up to the group. A strong sleeping draught, or half the spice sack, gives him disadvantage on attack rolls in the first round of the last fight.
 
       ## The dragon
       It has been on the chain since it hatched and has never flown. The key hangs on the ogre’s belt; Dexterity (Sleight of Hand) DC 13, or Strength DC 17 for the chain. Free, it looks at them for a moment, breathes snow into somebody’s face, which is a compliment, and shoots out through the smoke hole. At the worst moment of the last fight a small white shadow may bite a giant in the ear.
 
       ## If they fight
-      Ladle throws the pot over: a DC 13 Dexterity saving throw for everyone within 10 feet, or 7 (2d6) fire damage. Drip breathes at whoever the cook points at, but without enthusiasm.
+      Boyd throws the pot over: a DC 13 Dexterity saving throw for everyone within 10 feet, or 7 (2d6) fire damage. Frostwing breathes at whoever the cook points at, but without enthusiasm.
 
       ## What is here
       A [[Giant’s Soup Spoon]], a [[Potion of Resistance|potion of cold resistance]] that he takes for vinegar, and two leather gloves with which he takes the pot off the fire, although it weighs as much as an ox. They are [[Gauntlets of Ogre Power]]. They hang on the table as “oven gloves”.
@@ -656,7 +656,7 @@ export const PAGES = {
     text: prose`
       > Someone is telling a story behind the bars, the one about the goat that won the contest, and tells it badly on purpose so that the others correct him. Two big men in bear hides sit in front of it at a small table and pretend not to listen. One of them already has a smile in his beard.
 
-      Two [[Berserker|berserkers]] from the far north, sworn to Skadrun. Behind the bars are **Ivo**, the hunter, and two woodcutters, Tilda and Jon. They cut steps into the ice for him, down toward the valley.
+      Two [[Berserker|berserkers]] from the far north, sworn to Hargrave. Behind the bars are **Evan**, the hunter, and two woodcutters, Tilda and John. They cut steps into the ice for him, down toward the valley.
 
       ## The guards
       - They swore an oath to serve “until the winter ends”. They took it for a way of saying “forever”. When they hear or see the [[Thaw Drum]], they become thoughtful.
@@ -665,10 +665,10 @@ export const PAGES = {
       - On their table there are two potions of healing, which they use as weights for the dice cup.
 
       ## The prisoners
-      - They are thin, tired, and can walk. If somebody shows them the way out, they get to the bridge by themselves. Mumble has chairs.
-      - **Ivo** saw how the horn is blown: always from the terrace, always at dusk, and it takes the giant a deep breath to do it. “In that moment he sees nothing and hears nothing.”
+      - They are thin, tired, and can walk. If somebody shows them the way out, they get to the bridge by themselves. Bertram has chairs.
+      - **Evan** saw how the horn is blown: always from the terrace, always at dusk, and it takes the giant a deep breath to do it. “In that moment he sees nothing and hears nothing.”
       - **Tilda** has cut ice for months and knows it. The pillars of the hall stand on nothing. “If that drum does what you say, don’t stand next to one. **Let him stand next to one.**”
-      - They ask about the village. Whoever has the love poem from Nils’s crown can finally give it to the right person: it is for Jon.
+      - They ask about the village. Whoever has the love poem from Neil’s crown can finally give it to the right person: it is for John.
     `,
   },
   mammoth: {
@@ -677,7 +677,7 @@ export const PAGES = {
     text: prose`
       > At first you think that it is a hill, with snow on it. Then the hill breathes out. One eye opens, small and brown between the wrinkles, and looks at you without any hope. Someone has painted a road on its side, in blue, and a village at the end of it.
 
-      A young [[Mammoth|mammoth]]. Skadrun wants to ride it down into the valley when the road is finished.
+      A young [[Mammoth|mammoth]]. Hargrave wants to ride it down into the valley when the road is finished.
 
       ## Making friends
       - It hates the smell of giants, loud voices, and the color blue. It loves hay, warm hands, and, as it turns out, **drums**. When someone beats the rhythm, very softly, it sways along.
@@ -688,7 +688,7 @@ export const PAGES = {
       ## What a mammoth is good for
       Once it trusts them, let them decide on **one** thing:
       - it breaks through the great gate, scatters the guards, and takes the prisoners home on its back;
-      - it goes up the giants’ stairs with them and breaks down the door of the hall. In the first round Skadrun has to deal with it, and doesn’t attack anyone else. Then it is hurt and runs, and nobody can blame it.
+      - it goes up the giants’ stairs with them and breaks down the door of the hall. In the first round Hargrave has to deal with it, and doesn’t attack anyone else. Then it is hurt and runs, and nobody can blame it.
 
       ## The stairs
       Behind the last bend there are steps, each as high as a table. Up there it is bright, blue, and completely silent. The group can still take a short rest here, in the mammoth’s straw: it is the warmest place in the glacier, and nobody comes in here gladly.
@@ -700,9 +700,9 @@ export const PAGES = {
     chapter: HALL,
     title: '20. The jarl’s hall',
     text: prose`
-      > Everything here was made for somebody else. The tables are as high as roofs, the plates are as big as shields, and between pillars of clear ice a blue carpet runs so far that its end is lost in the light. There he sits. He is mending a strap on his boot, like anybody would in the evening. “Come in”, says Skadrun. “Close the door, would you? You’re letting the warm in.”
+      > Everything here was made for somebody else. The tables are as high as roofs, the plates are as big as shields, and between pillars of clear ice a blue carpet runs so far that its end is lost in the light. There he sits. He is mending a strap on his boot, like anybody would in the evening. “Come in”, says Hargrave. “Close the door, would you? You’re letting the warm in.”
 
-      [[Skadrun]] and two [[Ice Mephit|ice mephits]], who fan his beard.
+      [[Hargrave]] and two [[Ice Mephit|ice mephits]], who fan his beard.
 
       ## What he says
       He is polite and in no hurry. He will talk for as long as it amuses him: it isn’t dusk yet.
@@ -715,10 +715,10 @@ export const PAGES = {
       ## The place
       - **The tables** are 10 feet high. A person walks upright under them, and he has to bend down. Whoever is under one has three-quarters cover from him.
       - **The pillars** give cover too, and are full of cracks.
-      - **The blue fire** gives light, not warmth. It heals Skadrun, and whoever touches it takes 11 (2d10) cold damage. A bucket of water doesn’t help. The drum does, and Hilda’s spark as well.
+      - **The blue fire** gives light, not warmth. It heals Hargrave, and whoever touches it takes 11 (2d10) cold damage. A bucket of water doesn’t help. The drum does, and Hilda’s spark as well.
       - **The high seat** stands in front of the open side of the hall. Behind it are the snow, the drop, and [[21. The terrace]].
 
-      When someone attacks, takes something from his chests, or beats the drum, go on to [[The fight with Skadrun]].
+      When someone attacks, takes something from his chests, or beats the drum, go on to [[The fight with Hargrave]].
     `,
   },
   terrace: {
@@ -727,25 +727,25 @@ export const PAGES = {
     text: prose`
       > You step out from between two pillars and the whole valley lies at your feet. Somewhere down there, tiny, is one thread of smoke next to another. On a frame of old wood hangs a horn, longer than you are, yellow like an old tooth, and it hums very softly, as if someone had only just put it down.
 
-      The [[Winter Horn]] hangs here. There is nobody to guard it. Skadrun thinks that nobody small could ever get this far.
+      The [[Winter Horn]] hangs here. There is nobody to guard it. Hargrave thinks that nobody small could ever get this far.
 
       ## If they come here first
       - The horn is heavy, 8 pounds that feel like 80 to whoever wants it for themselves. Whoever only wants to get rid of it lifts it with one hand.
       - It doesn’t break. Not with an axe, not with fire. If it falls into the drop, it lies down there and waits, and one day somebody finds it.
-      - If they take it away, Skadrun notices it at once, stands up, and the fight begins here. He can’t use the horn without its frame, but he will do anything to get it back: he has disadvantage on attacks against everyone but the one who carries it.
+      - If they take it away, Hargrave notices it at once, stands up, and the fight begins here. He can’t use the horn without its frame, but he will do anything to get it back: he has disadvantage on attacks against everyone but the one who carries it.
 
       ## The edge
-      The terrace is only ice, all the way down. The outer 10 feet break off at the sixth strike of the drum: see [[The fight with Skadrun]]. Whoever is standing there makes a DC 13 Dexterity saving throw, or hangs from the edge by their hands.
+      The terrace is only ice, all the way down. The outer 10 feet break off at the sixth strike of the drum: see [[The fight with Hargrave]]. Whoever is standing there makes a DC 13 Dexterity saving throw, or hangs from the edge by their hands.
 
       ## If they come over the wall
-      From here one looks into the hall from behind the high seat. Skadrun sits with his back to them. They have a whole round before anyone notices, and that is what the climb is worth.
+      From here one looks into the hall from behind the high seat. Hargrave sits with his back to them. They have a whole round before anyone notices, and that is what the climb is worth.
     `,
   },
   fight: {
     chapter: HALL,
-    title: 'The fight with Skadrun',
+    title: 'The fight with Hargrave',
     text: prose`
-      Open the sheet of [[Skadrun]] and keep this page beside it. Steel slides off him until the drum sounds: say so when the first blow lands. “It is like hitting the lake.”
+      Open the sheet of [[Hargrave]] and keep this page beside it. Steel slides off him until the drum sounds: say so when the first blow lands. “It is like hitting the lake.”
 
       ## How he fights
       - In the first round he stands up, which takes him a while, and kicks away whoever is closest. He is still smiling.
@@ -755,7 +755,7 @@ export const PAGES = {
 
       ## The ice counts the strikes
       Count aloud each time that someone beats the rhythm in this hall.
-      - **At the 2nd** the blue fire goes out with a hiss. Skadrun no longer regains hit points. He stops smiling.
+      - **At the 2nd** the blue fire goes out with a hiss. Hargrave no longer regains hit points. He stops smiling.
       - **At the 4th** two pillars break, of your choice. Everyone within 10 feet makes a DC 13 Dexterity saving throw or takes 14 (4d6) bludgeoning damage. A giant next to a pillar doesn’t get a saving throw.
       - **At the 6th** the outer edge of the terrace falls into the valley. If he is standing there, he goes with it and holds on with one hand. What happens next is up to the group.
 
@@ -767,7 +767,7 @@ export const PAGES = {
       - Otherwise he fights to the end, without a plan and with both hands.
 
       ## If it all goes wrong
-      - Skadrun doesn’t kill whoever falls. He has them put in the ice, “for later”. Ivo, the dragon, or Mumble can get them out again, and then it is one evening later and the road is finished.
+      - Hargrave doesn’t kill whoever falls. He has them put in the ice, “for later”. Evan, the dragon, or Bertram can get them out again, and then it is one evening later and the road is finished.
       - The drum can be dropped, kicked away, and picked up by anyone. It doesn’t break: it is a troll.
 
       When it is over, go on to [[The thaw]].
@@ -781,9 +781,9 @@ export const PAGES = {
 
       ## The horn
       Someone has to decide what becomes of it. “One night in the year. No more.”
-      - It can hang in the drum house, across from the drum. Signe thinks that they should get used to each other.
-      - Mumble would look after it. He never forgets anything, and nobody gets past him.
-      - If Skadrun is alive and ashamed, he may keep it, for the one night. It is a risk. It is also the only thing that has never been tried.
+      - It can hang in the drum house, across from the drum. Sybil thinks that they should get used to each other.
+      - Bertram would look after it. He never forgets anything, and nobody gets past him.
+      - If Hargrave is alive and ashamed, he may keep it, for the one night. It is a risk. It is also the only thing that has never been tried.
 
       ## The treasure
       - 3,000 gp in two chests, most of it from places that no longer exist.
@@ -792,10 +792,10 @@ export const PAGES = {
       ## In the village
       > You hear Smokevale before you see it: the gutters, the stream, the dogs. The road is one single puddle. In front of the Copper Kettle everyone stands without a coat, looking at the ground, and nobody dares to step on it. Something is growing there. It is small, green, and quite ordinary.
 
-      - **Signe** beats the thaw, for the seventy-second time, and hands the beater to one of the characters before the last strike.
-      - **Olga** lets the fire under the kettle go out. It has been burning for eleven months. She looks at the ashes and says: “Good.”
-      - **Nils** gets his poem back, or doesn’t need it anymore.
-      - If **Casimir** is still there, he has planted a tree. It is very small. He waters it every day, and lets nobody help.
+      - **Sybil** beats the thaw, for the seventy-second time, and hands the beater to one of the characters before the last strike.
+      - **Edith** lets the fire under the kettle go out. It has been burning for eleven months. She looks at the ashes and says: “Good.”
+      - **Neil** gets his poem back, or doesn’t need it anymore.
+      - If **Victor** is still there, he has planted a tree. It is very small. He waters it every day, and lets nobody help.
       - They celebrate midsummer again, two weeks late, with real flowers. The goat wins.
 
       Give each person a moment to tell what their character does on the first warm evening.
@@ -810,7 +810,7 @@ export const PAGES = {
       - **What was under the snow.** A tower stands in the lake, where nobody has ever seen a tower. The water is falling by one step each day, and on the first of them there is a light.
       - **The older giant.** The one whom Hilda froze is standing in the crevasse, and the ice around him is getting thinner. He has had three hundred years to think about her.
       - **The first letter.** Theo still has eleven that couldn’t be delivered. One of them is addressed to “the drummer of Smokevale” and was posted a hundred years ago. It smells of the sea.
-      - **Someone who bought the winter.** Casimir only paid for the drum. But somebody told Skadrun where to dig for the horn, and paid with coins that bear a face nobody knows. The same one as in Hilda’s pouch.
+      - **Someone who bought the winter.** Victor only paid for the drum. But somebody told Hargrave where to dig for the horn, and paid with coins that bear a face nobody knows. The same one as in Hilda’s pouch.
       - **A dry mountain.** Over the pass, ten days to the south, smoke rises above **Mount Ash**. That is the beginning of “The Dragon of Mount Ash”, another ready campaign. It is made for 1st level, so double the number of enemies.
     `,
   },

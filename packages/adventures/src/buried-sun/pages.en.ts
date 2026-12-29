@@ -14,9 +14,9 @@ export const PAGES = {
     chapter: BEFORE,
     title: 'The story on one page',
     text: prose`
-      Nine hundred years ago the Hollow Sands were green, and **Tessaru** was their city. Its last king, **Ozmereth**, was loved until he got old. Then he swore that he, alone of all things under the sky, would not set. He had himself buried alive on an island in the lake that fed the city, with a promise: the water would keep him, and he would come back.
+      Nine hundred years ago the Hollow Sands were green, and **Tessaru** was their city. Its last king, **Osmund**, was loved until he got old. Then he swore that he, alone of all things under the sky, would not set. He had himself buried alive on an island in the lake that fed the city, with a promise: the water would keep him, and he would come back.
 
-      It worked, which was the problem. His astronomer, **Ilvane**, saw the lake go down a little every night. She couldn’t kill him. So she hung a great golden disc over his bed and brought the sun down to it with mirrors. The **Sun Disc** isn’t an honor. It is a **lid**. Under its light, the king sleeps.
+      It worked, which was the problem. His astronomer, **Evelyn**, saw the lake go down a little every night. She couldn’t kill him. So she hung a great golden disc over his bed and brought the sun down to it with mirrors. The **Sun Disc** isn’t an honor. It is a **lid**. Under its light, the king sleeps.
 
       Four months ago, tomb robbers paid by a water merchant from **Sevenwells** found the pyramid. The disc was too heavy, so they pried off its golden rim, in **three arcs**, and ran. The disc went dark. The king opened his eyes, and he was thirsty.
 
@@ -27,7 +27,7 @@ export const PAGES = {
       - They get the three arcs back: from a merchant, from a bandit captain, and from a dead man.
       - In an old observatory they learn how to lead the light, and make the rim whole.
       - They open the pyramid and bring the sun down, one mirror at a time.
-      - They face Ozmereth on his island, and make him set.
+      - They face Osmund on his island, and make him set.
     `,
   },
   running: {
@@ -51,8 +51,8 @@ export const PAGES = {
       - when the rim is whole again (5th).
 
       ## Fewer or more people
-      - With three, take one ordinary monster out of each fight, and give the Cupbearer 55 hit points and Ozmereth 100.
-      - With five, add one, and give the Cupbearer 95 hit points and Ozmereth 150.
+      - With three, take one ordinary monster out of each fight, and give the Cupbearer 55 hit points and Osmund 100.
+      - With five, add one, and give the Cupbearer 95 hit points and Osmund 150.
 
       ## Rest
       One long rest between chapters, and a short one in the middle of each. The desert is crossed in the early morning and at the end of the afternoon. At noon, whoever is wise is under something.
@@ -66,21 +66,21 @@ export const PAGES = {
     title: 'Who is who',
     text: prose`
       ## In Sevenwells
-      - **Gaspar Halfcup**, innkeeper of the Last Shade. Fills every cup exactly halfway and calls it a philosophy. Generous with everything else.
-      - **Talia Rope**, warden of the wells, like her mother and her grandmother. She knows the depth of each one by heart. She sleeps badly, and lately not at all.
-      - **Cosmo Tun**, water merchant. Rich, polite, and sick with guilt. He paid for the disc, wanted a wall ornament, and got this.
-      - **Joss Thimble**, the last of the tomb robbers. He drank one mouthful from the king’s lake. Since then he drinks all day, and it isn’t him who swallows.
+      - **Jasper Holbrook**, innkeeper of the Last Shade. Fills every cup exactly halfway and calls it a philosophy. Generous with everything else.
+      - **Talia Rowe**, warden of the wells, like her mother and her grandmother. She knows the depth of each one by heart. She sleeps badly, and lately not at all.
+      - **Conrad Tate**, water merchant. Rich, polite, and sick with guilt. He paid for the disc, wanted a wall ornament, and got this.
+      - **Joseph Sinclair**, the last of the tomb robbers. He drank one mouthful from the king’s lake. Since then he drinks all day, and it isn’t him who swallows.
       - **Duchess**, a camel. Rents by the day. She has opinions, and they are correct.
 
       ## In the desert
-      - **Captain Rhea Two-Moons**, who robs caravans of their water and nothing else. Her people are what was left of three villages whose wells died first.
-      - **Nod**, a bandit who can sleep anywhere and does.
-      - **Old Farthing**, a shopkeeper in Tessaru. Died nine hundred years ago and hasn’t closed.
-      - **Ninth Hour**, a sphinx. She guards the observatory, and she has read everything in it. Twice.
+      - **Captain Rhea Calder**, who robs caravans of their water and nothing else. Her people are what was left of three villages whose wells died first.
+      - **Noah**, a bandit who can sleep anywhere and does.
+      - **Old Farrow**, a shopkeeper in Tessaru. Died nine hundred years ago and hasn’t closed.
+      - **Minerva**, a sphinx. She guards the observatory, and she has read everything in it. Twice.
 
       ## Under it
       - **The Cupbearer**, who served the king in life and never got permission to stop.
-      - **King Ozmereth**, who doesn’t think he is doing anything wrong. All of it was his: the lake, the wells, the people. He is only having what is his.
+      - **King Osmund**, who doesn’t think he is doing anything wrong. All of it was his: the lake, the wells, the people. He is only having what is his.
     `,
   },
   wells: {
@@ -113,9 +113,9 @@ export const PAGES = {
       Keep this page close. Everything the group learns ends up here.
 
       ## The three arcs
-      - **Dawn** is under the bed of Cosmo Tun, at the inn: [[5. What Cosmo bought]].
+      - **Dawn** is under the bed of Conrad Tate, at the inn: [[5. What Conrad bought]].
       - **Noon** is in the chest of Captain Rhea, in the canyon: [[10. The captain’s roof]].
-      - **Dusk** is on the body of Vesk, who led the robbers, in the buried city: [[15. The dry baths]].
+      - **Dusk** is on the body of Vance, who led the robbers, in the buried city: [[15. The dry baths]].
 
       Each is an [[Arc of the Sun Disc]]. In [[20. The eye of the tower]] the light of the first hour joins them into the [[Rim of the Sun Disc]].
 
@@ -127,7 +127,7 @@ export const PAGES = {
       - Down there, the last two mirrors are turned in the middle of a fight.
 
       ## If an arc is missing
-      Nothing stops. If they left one behind, its owner turns up at the tower: Cosmo out of shame, Rhea out of curiosity, or a very proud camel with something golden in her saddlebag.
+      Nothing stops. If they left one behind, its owner turns up at the tower: Conrad out of shame, Rhea out of curiosity, or a very proud camel with something golden in her saddlebag.
     `,
   },
   inn: {
@@ -139,7 +139,7 @@ export const PAGES = {
       The characters came with the same caravan, or arrive from different roads at the same moment. The only free table is a low one, with four cushions. Let each person say what their character looks like, and what they are doing on this side of the world.
 
       ## What may happen
-      - **Gaspar** gives one [[Clay Water Token]] to each guest, stamped with a cup. Reveal them when he puts them on the table. After that they cost 5 cp, and tomorrow they will cost more. He hates every coin of it.
+      - **Jasper** gives one [[Clay Water Token]] to each guest, stamped with a cup. Reveal them when he puts them on the table. After that they cost 5 cp, and tomorrow they will cost more. He hates every coin of it.
       - A salt trader plays dice for tokens instead of money. DC 11 Wisdom (Insight) is enough to see that he is losing on purpose, to a boy who looks thirsty.
       - [[Camel|Duchess]] is in the stable. She spits at one character, chosen by you, and from then on obeys only that one.
       - A woman with a coil of rope on her shoulder crosses the yard every hour, drops a stone in the well, counts under her breath, and leaves with a worse face than before. That is **Talia**.
@@ -156,7 +156,7 @@ export const PAGES = {
       - “Three wells in three weeks. And it isn’t the heat. In a drought the water gets low, gets dirty, gets old. This one was fine at dinner and gone at breakfast.”
       - “There are bandits in the red canyon who take only water. They left me my silver, my silks, and my dignity. I have never been so insulted.”
       - “My cousin saw a city out there after the last storm. Just the roofs. She went back with a shovel, and it had been covered again.”
-      - “Cosmo Tun has been giving away water to children. **Cosmo.** Either he is dying or he has done something.”
+      - “Conrad Tate has been giving away water to children. **Conrad.** Either he is dying or he has done something.”
       - “The old tower on the peak? There is somebody up there who pays for stories. No, not in gold. In letting you leave.”
       - “That thin man by the well arrived two months ago. He drank my whole week in one evening, and paid for it. I asked if he wanted food. He cried.”
 
@@ -169,12 +169,12 @@ export const PAGES = {
     text: prose`
       > He is sitting on the ground with his back against the well, thin as a rake, with a row of empty cups lined up in front of him. He drinks one more, closes his eyes, and waits. Nothing happens. He puts the cup in line with the others. “It doesn’t stay,” he says, to nobody. “It goes in, and it doesn’t stay.”
 
-      **Joss Thimble** spent all he had on water. He isn’t dangerous. He is terrified.
+      **Joseph Sinclair** spent all he had on water. He isn’t dangerous. He is terrified.
 
       ## If they help him
       - Wisdom (Medicine) DC 12: no fever, no wound. His lips are cracked like a lake bed. If somebody puts an ear to his chest, they hear water running, far away.
       - [[Detect Magic]] shows a thread of necromancy, thin as a hair, going from his throat down into the well.
-      - A kind word, or a cup of their own, and he talks. There were five of them. They took something from under the sand. One of them, **Vesk**, said it was like stealing a door. He, Joss, was thirsty, and there was a lake down there.
+      - A kind word, or a cup of their own, and he talks. There were five of them. They took something from under the sand. One of them, **Vance**, said it was like stealing a door. He, Joseph, was thirsty, and there was a lake down there.
       - He won’t say who paid. He looks at the lamp in the east room when he doesn’t say it.
 
       ## What breaks the evening
@@ -182,7 +182,7 @@ export const PAGES = {
 
       Talia drops a stone. She counts to four. There is no splash. “The Talker,” she says. “That is number four.”
 
-      Out in the dark, something laughs. Joss gets up like a man who has been called by name. Go to [[3. The night of the jackals]].
+      Out in the dark, something laughs. Joseph gets up like a man who has been called by name. Go to [[3. The night of the jackals]].
     `,
   },
   jackals: {
@@ -199,12 +199,12 @@ export const PAGES = {
       - Every jar that breaks is a day of water for a family. There are three. Say it out loud when the first one goes.
 
       ## Other ways
-      - Fire at the gate keeps them out for a round. The awnings burn very well, and Gaspar will mention it.
+      - Fire at the gate keeps them out for a round. The awnings burn very well, and Jasper will mention it.
       - A bowl of water put down **outside** the wall draws all the animals that aren’t hurt. It costs four tokens, and it is what Talia would have done.
       - Duchess, if somebody lets her out, kicks one enemy per round: +5 to hit, 5 (1d6 + 2) damage.
 
       ## The one from the well
-      The mephit goes for Joss, whispers “the king is thirsty,” and tries to drag him in. If it dies near him, it bursts: remember its death cloud.
+      The mephit goes for Joseph, whispers “the king is thirsty,” and tries to drag him in. If it dies near him, it bursts: remember its death cloud.
 
       If the group falls, the town wakes up and drives the animals out with pans. All the jars are lost, and Talia climbs down alone. Somebody will have to go after her.
     `,
@@ -231,21 +231,21 @@ export const PAGES = {
       ## The seal
       Under each sun the same mark is cut: a crowned head, drinking. Talia knows it from an old paper, the [[Plan of the Old Channels]]. It is the seal of Tessaru, a city that doesn’t exist. All seven lines on that paper go to it.
 
-      Up above, a man in a silk robe is waiting by the well, very pale. Go to [[5. What Cosmo bought]].
+      Up above, a man in a silk robe is waiting by the well, very pale. Go to [[5. What Conrad bought]].
     `,
   },
   confession: {
     chapter: INN,
-    title: '5. What Cosmo bought',
+    title: '5. What Conrad bought',
     text: prose`
       > The water merchant closes the door of his room, turns the key, and then can’t think of what to do with his hands. “I have a house with eleven walls,” he says at last. “I wanted something for the twelfth.” He kneels and pulls a bundle from under the bed. It is gold, it is curved, and when the lamplight touches it, it hums.
 
       If the group doesn’t go to him, he comes to them. If they suspect him, the [[Contract without Questions]] on his table says it all.
 
       ## What he tells
-      - He paid Vesk’s band for a **golden disc** from a tomb. They brought him one piece and wanted three times the price for the others. He refused. He felt very clever.
+      - He paid Vance’s band for a **golden disc** from a tomb. They brought him one piece and wanted three times the price for the others. He refused. He felt very clever.
       - The first well dried a week later. He did the sums that same night. He is good at sums.
-      - The band split up. One arc paid the toll of **Captain Rhea**, in the red canyon. **Vesk** kept the last one, and went back to the buried city to hide. Nobody has seen him since.
+      - The band split up. One arc paid the toll of **Captain Rhea**, in the red canyon. **Vance** kept the last one, and went back to the buried city to hide. Nobody has seen him since.
 
       ## What he gives
       The **Arc of Dawn**, an [[Arc of the Sun Disc]], and **150 gp** for the road. He will pay for camels, food, and a stone with his name on it, facing down. Whether the town hears about it tonight is up to the group. If they keep his secret, he tells it himself in chapter 4, in front of everyone, and that is better.
@@ -266,8 +266,8 @@ export const PAGES = {
 
       ## On the way
       - **The dry village.** Eleven houses, doors closed with care, and a well with a cloth over it, as if it had died. On a wall, in chalk: “Gone to Rhea.” They understand something about bandits here.
-      - **The honest trader.** A man sells water at 5 gp the skin. DC 12 Wisdom (Insight): he fills them from Cosmo’s stolen barrels. He folds if somebody says so, and throws in directions.
-      - **The cold night.** Something walks around the camp and never comes into the light. In the morning, a circle of bare footprints, very dry, all pointing west. One set steps out of the circle and goes to where Joss would have slept, if they brought him.
+      - **The honest trader.** A man sells water at 5 gp the skin. DC 12 Wisdom (Insight): he fills them from Conrad’s stolen barrels. He folds if somebody says so, and throws in directions.
+      - **The cold night.** Something walks around the camp and never comes into the light. In the morning, a circle of bare footprints, very dry, all pointing west. One set steps out of the circle and goes to where Joseph would have slept, if they brought him.
       - **Duchess stops.** She doesn’t take one more step. If they insist, the crust breaks: DC 12 Dexterity saving throw or 7 (2d6) damage and an hour of digging. If they trust her, they find the ring of an old cistern under the sand, with two skins of water in it.
 
       ## If they lose the way
@@ -286,7 +286,7 @@ export const PAGES = {
 
       ## Ways to cross
       - **Announcing themselves.** Somebody hits the gong once, puts their water on the ground in plain sight, and waits. That is how neighbors do it, and Rhea’s people respect it. They are led over the north bridge to [[7. The rope market]].
-      - **In silence.** The south bridge is older and nobody likes it. DC 12 Dexterity (Stealth) from rock to rock, and the bridge leads to [[8. Nod’s watch]].
+      - **In silence.** The south bridge is older and nobody likes it. DC 12 Dexterity (Stealth) from rock to rock, and the bridge leads to [[8. Noah’s watch]].
       - **With a story.** Bandits always need a cook, a healer, or someone who can fix a pulley. DC 13 Charisma (Deception), with advantage if it is true.
       - **By force.** The gong rings in the first round, and in the third there are six people on the other side of the bridge, with a knife on the rope. They would rather talk. So should the group.
 
@@ -303,28 +303,28 @@ export const PAGES = {
     text: prose`
       > The first pillar is the size of a village square, and it is one. Under two striped awnings people mend sandals, argue about onions, and hang out laundry above eighty feet of nothing. A big man with a flat nose is turning a skewer. A little girl walks past on the handrail.
 
-      Two [[Bandit|bandits]] and a [[Thug|thug]] called **Brick**, who is the champion of the plank and tells everyone so. Nobody attacks a guest who came by the gong.
+      Two [[Bandit|bandits]] and a [[Thug|thug]] called **Duncan**, who is the champion of the plank and tells everyone so. Nobody attacks a guest who came by the gong.
 
       ## What there is to do
       - **Eat.** It is goat with dates, and it is free. Water isn’t offered. Whoever offers some of theirs has made friends with everybody on this pillar.
       - **Trade.** They sell rope, sandals, awnings, and an honest map of the bridges. They buy anything that holds water.
       - **Listen.** DC 12 Charisma (Persuasion), or a shared cup: the captain has a pool in the cave, and it is **going down**. She says it isn’t. She measures it at night, when she thinks they sleep.
-      - **Look.** On the table there is a coil of silk rope that moves a little by itself. It is a [[Rope of Climbing]], and it goes to whoever beats Brick at [[9. The plank]].
+      - **Look.** On the table there is a coil of silk rope that moves a little by itself. It is a [[Rope of Climbing]], and it goes to whoever beats Duncan at [[9. The plank]].
 
       ## How to see the captain
-      She sees whoever has a reason, and a robber’s gold is a very good one. But the rule of the canyon is that strangers cross the last bridge only after somebody falls off it, “so that everyone is calm.” Brick is already taking off his shirt.
+      She sees whoever has a reason, and a robber’s gold is a very good one. But the rule of the canyon is that strangers cross the last bridge only after somebody falls off it, “so that everyone is calm.” Duncan is already taking off his shirt.
 
       ## If a fight starts here
-      They fight in pairs and shove people toward the edge: Strength (Athletics) against Strength (Athletics) or Dexterity (Acrobatics). When Brick goes down, the others put out the fire, cut the north bridge, and run east to their captain.
+      They fight in pairs and shove people toward the edge: Strength (Athletics) against Strength (Athletics) or Dexterity (Acrobatics). When Duncan goes down, the others put out the fire, cut the north bridge, and run east to their captain.
     `,
   },
   larder: {
     chapter: CANYON,
-    title: '8. Nod’s watch',
+    title: '8. Noah’s watch',
     text: prose`
       > The second pillar is a storeroom with a view: crates, sacks, barrels with the marks of a dozen merchants. In the middle, a young man with a spear across his knees guards all of it. He is fast asleep. He is smiling.
 
-      **Nod**, a [[Bandit|bandit]], has the south watch because there he bothers nobody. Passing him takes a DC 10 Dexterity (Stealth) check. If somebody fails, he mumbles “five more minutes” and rolls over. It takes two failures, or something falling, to wake him up.
+      **Noah**, a [[Bandit|bandit]], has the south watch because there he bothers nobody. Passing him takes a DC 10 Dexterity (Stealth) check. If somebody fails, he mumbles “five more minutes” and rolls over. It takes two failures, or something falling, to wake him up.
 
       ## If he wakes up
       He doesn’t shout, because then he would have to explain. He asks them, very quietly, to please have come by the other bridge. For a promise not to tell, he answers three questions.
@@ -345,25 +345,25 @@ export const PAGES = {
     chapter: CANYON,
     title: '9. The plank',
     text: prose`
-      > In the middle of the longest bridge they take out the handrails and leave you a long pole wrapped in wool. The whole canyon has come to watch. Somebody passes around roasted seeds. “First one to sit down loses,” says Brick. “First one to **fall** also loses, but there is a net.” He looks down. “There was a net.”
+      > In the middle of the longest bridge they take out the handrails and leave you a long pole wrapped in wool. The whole canyon has come to watch. Somebody passes around roasted seeds. “First one to sit down loses,” says Duncan. “First one to **fall** also loses, but there is a net.” He looks down. “There was a net.”
 
       There is a net. It is forty feet below, and it smells of fish.
 
       ## The duel
-      One person from the group against **Brick**. Each round both choose in secret, then show at the same time:
+      One person from the group against **Duncan**. Each round both choose in secret, then show at the same time:
       - **Push** beats **stand**.
       - **Stand** beats **dodge**.
       - **Dodge** beats **push**.
 
-      Then both roll: Strength (Athletics) or Dexterity (Acrobatics), Brick with +4. Whoever chose better has advantage. The one who loses the roll loses their balance. At the third loss, they go into the net.
+      Then both roll: Strength (Athletics) or Dexterity (Acrobatics), Duncan with +4. Whoever chose better has advantage. The one who loses the roll loses their balance. At the third loss, they go into the net.
 
-      ## Brick has habits
-      DC 12 Wisdom (Insight), or a chat at the market: he always pushes after losing a round, and he always looks at the feet of the other before he dodges. A friend on the bank may shout advice. The echo makes sure that Brick hears it too.
+      ## Duncan has habits
+      DC 12 Wisdom (Insight), or a chat at the market: he always pushes after losing a round, and he always looks at the feet of the other before he dodges. A friend on the bank may shout advice. The echo makes sure that Duncan hears it too.
 
       ## Afterward
-      - **If they win**, the canyon goes mad, Brick kisses them on the forehead, and the [[Rope of Climbing]] is theirs. The captain has watched it all, and she is in a good mood.
+      - **If they win**, the canyon goes mad, Duncan kisses them on the forehead, and the [[Rope of Climbing]] is theirs. The captain has watched it all, and she is in a good mood.
       - **If they lose**, they climb out of the net covered in scales, and everybody pats them on the back. They cross all the same. The captain is in an excellent mood, and that is worse for bargaining: DC +2.
-      - **If they cheat**, Brick doesn’t notice. The captain does. She says so, quietly, and likes them more.
+      - **If they cheat**, Duncan doesn’t notice. The captain does. She says so, quietly, and likes them more.
 
       Go to [[10. The captain’s roof]].
     `,
@@ -374,13 +374,13 @@ export const PAGES = {
     text: prose`
       > A carpet over the bare rock, a low table, a chair that came out of some palace. The woman in it has grey in her braids, two crescent moons tattooed under one eye, and one boot on a locked chest. “You came for the gold,” says Captain Rhea. “Everyone who comes for the gold brings a sword. You also brought a camel. Sit. Tell me about the camel.”
 
-      **Rhea Two-Moons** ([[Bandit Captain]]) and two [[Thug|thugs]]. The **Arc of Noon** is in the chest under her boot. She took it as toll from a robber who was drinking his own horse’s water. She doesn’t know what it does. Lately she dreams of it.
+      **Rhea Calder** ([[Bandit Captain]]) and two [[Thug|thugs]]. The **Arc of Noon** is in the chest under her boot. She took it as toll from a robber who was drinking his own horse’s water. She doesn’t know what it does. Lately she dreams of it.
 
       ## What she wants
       Not gold. Water for sixty people, and to know why her pool is dying. The group is the first to have an answer.
 
       - **The truth.** Whoever tells her about the wells and shows the plan of the channels makes her stand up and go look at the pool. DC 12 Charisma (Persuasion), without a roll if they gave water to her people.
-      - **A deal.** Cosmo has barrels and shame. Offering his water in his name is brave, and he will honor it.
+      - **A deal.** Conrad has barrels and shame. Offering his water in his name is brave, and he will honor it.
       - **A trade.** She accepts a magic item, a captured secret, or a serious promise, in writing, in the book called “To pay back.”
 
       ## If they steal it
@@ -412,7 +412,7 @@ export const PAGES = {
       For each round without a good idea or a passed check, one family is left hanging, and saving it costs somebody 7 (2d6) damage. Nobody has to die for this to be serious.
 
       ## On the other bank
-      They count heads. Rhea counts twice. Then she takes the arc out of her own shirt, if it is still there, and gives it to them. “Find who said **mine**,” she says. “I have some questions about property.” She takes her people to Sevenwells, to knock on Cosmo’s door. **Everyone reaches 3rd level.** Go to [[The road that isn’t there]].
+      They count heads. Rhea counts twice. Then she takes the arc out of her own shirt, if it is still there, and gives it to them. “Find who said **mine**,” she says. “I have some questions about property.” She takes her people to Sevenwells, to knock on Conrad’s door. **Everyone reaches 3rd level.** Go to [[The road that isn’t there]].
     `,
   },
   road: {
@@ -421,7 +421,7 @@ export const PAGES = {
     text: prose`
       > West of the canyon there are no tracks, no bushes, and no birds. At noon a lake appears on the horizon, blue, with palm trees and white towers, upside down. Duchess looks at it with contempt and turns left.
 
-      Vesk’s last camp is easy to follow: he threw away everything he couldn’t drink. Two days of travel, without a map.
+      Vance’s last camp is easy to follow: he threw away everything he couldn’t drink. Two days of travel, without a map.
 
       ## The lake in the air
       It is a mirage, but a stubborn one. It shows **Tessaru** as it was: boats, bridges, people waving. Whoever stares for too long makes a DC 12 Wisdom saving throw or walks off toward it, happy, until somebody pulls them by the sleeve. What they saw is true. Give them one advantage in the city: they remember where a street was.
@@ -429,8 +429,8 @@ export const PAGES = {
       ## Wings
       Two [[Giant Vulture|giant vultures]] follow the group for a day, and land when somebody looks weak. They would rather have the food bag than a fight. Loud noise, fire, or one of them hurt, and the other gives up.
 
-      ## Vesk’s camp
-      A torn tent, a dead fire, and a circle of cups. In the ashes, a page that didn’t burn: “He calls Joss at night. He calls me too. Joss goes to the water. I will go where there isn’t any.” Wisdom (Survival) DC 11: one man, limping, went on toward the ruins. Something with **eight legs** went after him, later, without hurry.
+      ## Vance’s camp
+      A torn tent, a dead fire, and a circle of cups. In the ashes, a page that didn’t burn: “He calls Joseph at night. He calls me too. Joseph goes to the water. I will go where there isn’t any.” Wisdom (Survival) DC 11: one man, limping, went on toward the ruins. Something with **eight legs** went after him, later, without hurry.
 
       ## The city
       In the evening the wind drops, and they see it: flat roofs in a row, columns, the tip of an obelisk, all at the height of their feet, and a street between them that the sand has left open. Smoke rises from the middle. Somebody lives there. Somebody is laughing. Go to [[12. The street of rooftops]].
@@ -448,7 +448,7 @@ export const PAGES = {
       They are planks nine hundred years old with sand on top. Up to 100 pounds nothing happens. With more than that: DC 13 Dexterity saving throw, or fall 10 feet into the house, 3 (1d6) damage, with a noise that carries.
 
       ## Duchess goes shopping
-      Somebody left a bag of dates on the biggest roof. Vesk, probably. Before anyone can say anything, the camel is on it. Then she isn’t. A very offended sound comes out of the hole.
+      Somebody left a bag of dates on the biggest roof. Vance, probably. Before anyone can say anything, the camel is on it. Then she isn’t. A very offended sound comes out of the hole.
 
       She is fine. She is in a dining room. Getting out a camel that weighs as much as four people is a problem for the whole table:
       - Digging out the door from inside: two hours, and a DC 13 Strength (Athletics) check to not bring down the wall.
@@ -459,17 +459,17 @@ export const PAGES = {
       The table is still laid. In a drawer are 40 gp in coins with a crowned head on them, and scratched into the plaster, by a child: a big circle on top of a small king, and rays all around. The child drew it as a **lid on a pot**.
 
       ## Ways on
-      - North, a shop with its lamps lit: [[13. Old Farthing’s shop]].
+      - North, a shop with its lamps lit: [[13. Old Farrow’s shop]].
       - East, the smoke and the laughing: [[14. The fallen needle]].
     `,
   },
   shop: {
     chapter: CITY,
-    title: '13. Old Farthing’s shop',
+    title: '13. Old Farrow’s shop',
     text: prose`
       > The bell over the door rings, although there is no bell and hardly any door. Inside, not a grain of dust. Jars in a row, books in order of size, two candles. Behind the counter a small old man straightens his apron, and you can see the shelf through him. “Customers!” he says, with tears in his eyes. “Come in, come in. Mind the step. There used to be a step.”
 
-      **Old Farthing** is a [[Ghost]], and the politest one there is. He died at his counter, on an ordinary day, with the books open. That day he had served ninety-nine customers. He always closed at **a hundred**.
+      **Old Farrow** is a [[Ghost]], and the politest one there is. He died at his counter, on an ordinary day, with the books open. That day he had served ninety-nine customers. He always closed at **a hundred**.
 
       ## The goods
       They are real, and they have prices. He takes coins of Tessaru, a fair trade, or something he has never seen before. He refuses gifts, pity, and discounts.
@@ -526,8 +526,8 @@ export const PAGES = {
       - The steps are the only way out of the pool in a hurry. The edge takes a DC 10 Strength (Athletics) check.
       - At a third of its hit points it digs itself in and doesn’t come back.
 
-      ## Vesk
-      He came to the driest place he knew, so that the king couldn’t find him. It worked. On him are the **Arc of Dusk**, an [[Arc of the Sun Disc]], and [[Vesk’s Notebook]]. Under a bench, from somebody much older: [[Boots of Striding and Springing]].
+      ## Vance
+      He came to the driest place he knew, so that the king couldn’t find him. It worked. On him are the **Arc of Dusk**, an [[Arc of the Sun Disc]], and [[Vance’s Notebook]]. Under a bench, from somebody much older: [[Boots of Striding and Springing]].
 
       The notebook says where the robbers read about the disc: on the walls of [[16. The hall of the kings]].
     `,
@@ -538,19 +538,19 @@ export const PAGES = {
     text: prose`
       > The sand hasn’t come in much here. Six columns, two stone judges, and at the end a golden disc on the wall, only painted plaster when you get close. The walls are covered in pictures, all by the same patient hand. In one corner somebody left a lantern, a rope, and two bedrolls. Nobody slept in them.
 
-      Two of Vesk’s band stayed here. They are [[Specter|specters]] now, hidden on the map, and they come out of the walls when somebody reads the last picture, or at sunset.
+      Two of Vance’s band stayed here. They are [[Specter|specters]] now, hidden on the map, and they come out of the walls when somebody reads the last picture, or at sunset.
 
       ## The three walls
       - **North.** A young king opens channels, and seven villages drink. Everyone smiles. He was good at it.
       - **South.** The king is old. He forbids mirrors, then sunsets. Boats carry him, alive, to an island under the ground. The lake in the picture gets smaller from one panel to the next.
       - **East.** A woman on a tower catches the sun with a mirror and sends it to another, and another, down a stair, to a disc over a bed. The king sleeps. Around the disc there are three figures: dawn, noon, dusk.
 
-      Below it: “**While it shines, he sleeps. I am sorry. — Ilvane.**” Any character can work it out from there. If nobody does, a DC 11 Intelligence (History or Religion) check says it plainly: the disc was a lock. Light is the key.
+      Below it: “**While it shines, he sleeps. I am sorry. — Evelyn.**” Any character can work it out from there. If nobody does, a DC 11 Intelligence (History or Religion) check says it plainly: the disc was a lock. Light is the key.
 
       ## The fight
       The specters want the ones who are awake to stop being. They pass through columns and never stay in a line. **Sunlight hurts them**: near the west door, or in front of a mirror that catches the last sun, they have disadvantage. Let the group discover it here, because it is worth a kingdom later.
 
-      If somebody says the names of the two, which are in [[Vesk’s Notebook|the notebook]], Mira and Tuck, they hesitate and lose a turn.
+      If somebody says the names of the two, which are in [[Vance’s Notebook|the notebook]], Myra and Tucker, they hesitate and lose a turn.
 
       In the statue’s hand are 50 gp that nobody dared to take. On the last picture, a tower on a peak, with a star over it. It is still there: you can see it from the door. **Everyone reaches 4th level.** Go to [[A thousand and one steps]].
     `,
@@ -581,9 +581,9 @@ export const PAGES = {
     text: prose`
       > She lies between the pillars with her paws crossed, the body of a lion, folded wings, and the face of a woman who has just finished a book and didn’t like the end. “Visitors,” says the sphinx. “It has been a hundred and forty years. The last one wanted to know if I was real. Please be better than that.”
 
-      **Ninth Hour** is a [[Gynosphinx]]. She isn’t a fight. If somebody attacks her, she sighs, holds them down with one paw until they apologize, and asks for two stories instead of one.
+      **Minerva** is a [[Gynosphinx]]. She isn’t a fight. If somebody attacks her, she sighs, holds them down with one paw until they apologize, and asks for two stories instead of one.
 
-      Ilvane asked her to let in only those who would know what to do with the light. She pays herself in stories, and she is very hungry.
+      Evelyn asked her to let in only those who would know what to do with the light. She pays herself in stories, and she is very hungry.
 
       ## The price
       They choose one:
@@ -592,7 +592,7 @@ export const PAGES = {
       - **A truth.** One of them says something they have never told the others. She keeps it. It is the only price she calls expensive.
 
       ## One question back
-      She answers one, honestly. She knows who Ozmereth is, that he bleeds only when the disc is lit, and that Ilvane died here, very old, looking west to check that the light was still on.
+      She answers one, honestly. She knows who Osmund is, that he bleeds only when the disc is lit, and that Evelyn died here, very old, looking west to check that the light was still on.
 
       ## Before they go in
       “The mirrors have two guards. They were told that nobody should touch the mirrors. **Nobody** is a very wide word. Oh, and the lamp in the library isn’t a lamp.” She closes her eyes. “I would have told you more if you had brought tea.”
@@ -617,7 +617,7 @@ export const PAGES = {
       When the second mirror moves, the statues in the northwest and the southeast open their eyes. They are two [[Gargoyle|gargoyles]], hidden on the map, and they obey an old order.
       - They attack whoever touched a mirror last. They don’t leave the hall.
       - **Light turns them back to stone.** A gargoyle in the beam can’t move or act until the start of its next turn. Somebody turning mirrors is worth more here than two swords.
-      - With both of them held in the light at once, or when somebody says “Ilvane is asleep, you can rest,” they go back to their places.
+      - With both of them held in the light at once, or when somebody says “Evelyn is asleep, you can rest,” they go back to their places.
 
       It is the lesson of the last fight, with softer consequences. If they are enjoying it, let it go on. When the light reaches the middle, go to [[20. The eye of the tower]].
     `,
@@ -638,7 +638,7 @@ export const PAGES = {
 
       ## What there is to find
       In this order, one for each success:
-      - [[Ilvane’s Diary]], open on the table. It says how to join the rim in the eye of the tower, and that the pyramid opens “**when the needle has nothing to hide**.”
+      - [[Evelyn’s Diary]], open on the table. It says how to join the rim in the eye of the tower, and that the pyramid opens “**when the needle has nothing to hide**.”
       - A [[Gem of Brightness]], used as a bookmark.
       - A [[Pearl of Power]], in the pocket of a coat that hangs behind the door.
       - A greater [[Potion of Healing]], with the label “for the knees.”
@@ -658,7 +658,7 @@ export const PAGES = {
 
       It isn’t a ghost. It is a message, and it doesn’t answer. It is nine hundred years old, and she practiced it.
 
-      ## What Ilvane says
+      ## What Evelyn says
       - The king isn’t dead, and he isn’t alive. He is a man who refuses to finish. While the disc shines, he sleeps, and grows weaker. **In the dark, no wound will hold him.**
       - The light has to go in by the door, pass through his house in a straight line, and reach the bed. Three mirrors above. On the lake, others. “I put in more than I needed. I didn’t trust the floor.”
       - “He will offer you something. It will be something good. He was a good king, before.”
@@ -678,14 +678,14 @@ export const PAGES = {
     chapter: TOWER,
     title: 'The caravan of mirrors',
     text: prose`
-      > Half of Sevenwells is down there, and all of the canyon. Tents, camels, children, a pot the size of a bath. Talia Rope walks up to meet you with a face you haven’t seen on her before. She has slept. “The Grandmother is down to nine feet,” she says. “We could sit there and count. We thought we would rather come and be in the way.”
+      > Half of Sevenwells is down there, and all of the canyon. Tents, camels, children, a pot the size of a bath. Talia Rowe walks up to meet you with a face you haven’t seen on her before. She has slept. “The Grandmother is down to nine feet,” she says. “We could sit there and count. We thought we would rather come and be in the way.”
 
       ## The council
       Everybody talks, and the group decides. Let them say what they learned, and see who takes it badly.
-      - **Cosmo Tun** gets up on a crate and tells the whole truth, if nobody has done it for him. There is a long silence. Then **Captain Rhea** says that she once stole forty barrels from him, and that she takes back the apology she had prepared.
-      - **Gaspar** has brought every tray, pan, and basin of the Last Shade, polished. He cries a little over the big one.
-      - **Joss** can hardly stand. He can hear the king swallowing. He can tell them when he is awake, and where he looks.
-      - **Nod** volunteers to hold a mirror. It is a job where one stands still.
+      - **Conrad Tate** gets up on a crate and tells the whole truth, if nobody has done it for him. There is a long silence. Then **Captain Rhea** says that she once stole forty barrels from him, and that she takes back the apology she had prepared.
+      - **Jasper** has brought every tray, pan, and basin of the Last Shade, polished. He cries a little over the big one.
+      - **Joseph** can hardly stand. He can hear the king swallowing. He can tell them when he is awake, and where he looks.
+      - **Noah** volunteers to hold a mirror. It is a job where one stands still.
 
       ## The plan
       At noon the sun falls on the door of the pyramid, for a few minutes only. With sixty people on the dunes, passing the light from one to another, the door has sun **until the evening**. It is what makes everything else possible.
@@ -715,7 +715,7 @@ export const PAGES = {
       Show the map. A stair comes down into a square room with two stone judges, and the first **mirror of the house** stands in the line of the light. It is whole. It looks at the floor, politely.
 
       - Lifting it takes an action and no check. The beam crosses the room and hits the first door. It is made of wood, and it smells of cedar.
-      - Behind the judge on the right, small and in chalk, is Vesk’s mark, and an arrow. The robbers came by here. Below it: “4th tile. Ask Tuck.” He can’t be asked anymore.
+      - Behind the judge on the right, small and in chalk, is Vance’s mark, and an arrow. The robbers came by here. Below it: “4th tile. Ask Tucker.” He can’t be asked anymore.
 
       ## The rule of this house
       The light runs along the golden line in the floor. **Every door on that line has to stay open**, and every mirror has to look the right way. Doors here close by themselves, slowly, like someone listening. What keeps them open is in [[24. The sand clock]].
@@ -761,7 +761,7 @@ export const PAGES = {
       - Beaten, they don’t get up again. In the light of the mirror, they even look relieved.
 
       ## The rot
-      It can be cured with a [[Remove Curse]] or another spell that ends curses. Without that: rainwater from step 777, or an hour lying in the beam at the entry. Ilvane thought of the people who would come.
+      It can be cured with a [[Remove Curse]] or another spell that ends curses. Without that: rainwater from step 777, or an hour lying in the beam at the entry. Evelyn thought of the people who would come.
 
       ## The second mirror
       The neck is bent. Strength DC 14 puts it right by force. Tinker’s tools, DC 12, do it without the noise. If it breaks, the polished lid of a box works, with somebody to prop it up.
@@ -818,7 +818,7 @@ export const PAGES = {
       - It attacks when touched. If somebody throws it food first, it eats, thinks about it, and lets them pass. It can even be led. Nobody recommends it.
 
       ## High Noon
-      The blade catches light like the bronze mirrors do. Whoever holds it can use an action to **take the place of a mirror** for one round, in the beam. In [[The fight with Ozmereth]] that may be worth more than the edge.
+      The blade catches light like the bronze mirrors do. Whoever holds it can use an action to **take the place of a mirror** for one round, in the beam. In [[The fight with Osmund]] that may be worth more than the edge.
 
       Somebody should read the notes on the presents. It makes the king more of a man, and it will be harder to hate him, and that is right.
     `,
@@ -876,7 +876,7 @@ export const PAGES = {
     chapter: KING,
     title: '28. The king’s offer',
     text: prose`
-      > He is thin, and tall, and almost alive. There is skin on his hands, new as a child’s, and gold where there isn’t skin yet. He scoops up some water, drinks, and holds out the cup to you across the dark. “Forgive the state of the house,” says King Ozmereth. “I am told I have been unwell.”
+      > He is thin, and tall, and almost alive. There is skin on his hands, new as a child’s, and gold where there isn’t skin yet. He scoops up some water, drinks, and holds out the cup to you across the dark. “Forgive the state of the house,” says King Osmund. “I am told I have been unwell.”
 
       He doesn’t attack first. He has manners, and he hasn’t talked to anyone in nine hundred years. As long as he talks, the group can **walk**: each good answer gives them time to move one person to a mirror. If they do it openly, he smiles and lets them. He doesn’t remember what the mirrors do. He will.
 
@@ -887,20 +887,20 @@ export const PAGES = {
 
       ## Answers that hurt
       - The notes on the presents he never opened. He asks to hear them again.
-      - Ilvane’s name. “She was fond of me,” he says, and for the first time looks up at the disc.
+      - Evelyn’s name. “She was fond of me,” he says, and for the first time looks up at the disc.
       - A cup of the rainwater. He drinks it, and closes his eyes. **His first turn in the fight is lost.**
 
       ## No bargain
       If somebody accepts, let the others hear it, and let them have time to say something. The king doesn’t cheat. He simply doesn’t know how to stop drinking, and any well he promises will be dry in a year.
 
-      When they refuse, or when somebody touches a mirror, he puts the cup down with care. “Then I will have to have you too.” Go to [[The fight with Ozmereth]].
+      When they refuse, or when somebody touches a mirror, he puts the cup down with care. “Then I will have to have you too.” Go to [[The fight with Osmund]].
     `,
   },
   fight: {
     chapter: KING,
-    title: 'The fight with Ozmereth',
+    title: 'The fight with Osmund',
     text: prose`
-      [[King Ozmereth]] on his island. Two [[Zombie|zombies]] get up from the mud in the second round, and two more in the fourth. In the dark, he gets back everything he loses. It isn’t meant to be won with swords alone. It is meant to be won with the sun.
+      [[King Osmund]] on his island. Two [[Zombie|zombies]] get up from the mud in the second round, and two more in the fourth. In the dark, he gets back everything he loses. It isn’t meant to be won with swords alone. It is meant to be won with the sun.
 
       ## Lighting the disc
       Three things, in any order:
@@ -919,8 +919,8 @@ export const PAGES = {
 
       ## Help from above
       Once each, when things go badly:
-      - Rhea and Brick come running down the stairs and take on two zombies.
-      - Joss, at the top of the stairs, shouts where the king is about to look: advantage on one saving throw.
+      - Rhea and Duncan come running down the stairs and take on two zombies.
+      - Joseph, at the top of the stairs, shouts where the king is about to look: advantage on one saving throw.
       - The beam trembles, almost dies, and holds. Up there, somebody fell asleep on his feet with a tray in his hands, in exactly the right place.
 
       ## Winning and losing
@@ -938,14 +938,14 @@ export const PAGES = {
       In the king’s jar there is a [[Decanter of Endless Water]]. It was what he drank from as a young man, when he dug. In the stranded boat, a chest with 600 gp, a greater [[Potion of Healing]], and a [[Ring of Water Walking]] that would have been useful yesterday.
 
       ## Outside
-      It is evening. Sixty people are standing on the dunes with pans on their arms, and nobody wants to be the first to put theirs down. **Nod** is woken up, congratulated, and never finds out what for.
+      It is evening. Sixty people are standing on the dunes with pans on their arms, and nobody wants to be the first to put theirs down. **Noah** is woken up, congratulated, and never finds out what for.
 
-      **Joss Thimble** asks for a cup of water. He takes one sip. He waits. Then he puts it on the ground, still half full, and laughs until he has to sit down.
+      **Joseph Sinclair** asks for a cup of water. He takes one sip. He waits. Then he puts it on the ground, still half full, and laughs until he has to sit down.
 
       ## In Sevenwells
       - The Grandmother is the first to fill. The Talker is the last, and it has a lot to say.
-      - **Gaspar** fills a cup to the brim for each of them. His hand shakes. He has never done it before. He won’t do it again.
-      - **Cosmo Tun** opens the twelfth wall of his house and makes a door in it. His barrels belong to the town now. He keeps the books, and he is happy.
+      - **Jasper** fills a cup to the brim for each of them. His hand shakes. He has never done it before. He won’t do it again.
+      - **Conrad Tate** opens the twelfth wall of his house and makes a door in it. His barrels belong to the town now. He keeps the books, and he is happy.
       - **Rhea’s** people stay. She crosses out the last line in the book called “To pay back,” and doesn’t know what to do with her hands. Talia needs a deputy.
 
       ## The eighth
@@ -961,10 +961,10 @@ export const PAGES = {
       The desert is large, and now it has water. Some threads to pull:
 
       - **A country wakes up.** With the lake full, grass grows on the roofs of Tessaru. Three towns say that it is theirs. The only one with a deed is a shopkeeper who has been dead for nine hundred years, if he hasn’t closed yet.
-      - **The other customers.** Cosmo wasn’t the only one to order from Vesk. In his notebook there are four more names, four more tombs, and four things that were hanging over somebody like a lid.
-      - **The sphinx on holiday.** Ninth Hour has read everything twice. She turns up at the Last Shade, takes up the whole yard, and wants to see the sea. She needs an escort, or rather, the sea does.
+      - **The other customers.** Conrad wasn’t the only one to order from Vance. In his notebook there are four more names, four more tombs, and four things that were hanging over somebody like a lid.
+      - **The sphinx on holiday.** Minerva has read everything twice. She turns up at the Last Shade, takes up the whole yard, and wants to see the sea. She needs an escort, or rather, the sea does.
       - **The night teacher.** The lamp from the library has moved into the school. The children have never read so well. One of them never seems to be at home at night.
-      - **Whoever taught him.** Ozmereth learned how not to die from someone. On the back of the disc, where only the bed could see it, there is a name. It isn’t in the language of Tessaru, and it was written last.
+      - **Whoever taught him.** Osmund learned how not to die from someone. On the back of the disc, where only the bed could see it, there is a name. It isn’t in the language of Tessaru, and it was written last.
 
       ## Sun and shade
       Whoever carries [[High Noon]] notices that it is never completely dark around them. Whoever held the rim when it closed sometimes knows, without looking, where the sun is. At midnight it is under their feet, and going the right way.

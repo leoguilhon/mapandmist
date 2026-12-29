@@ -85,7 +85,7 @@ export const ITEMS = inEachLanguage<readonly ReadyOwnItem[]>((say, language) => 
       language,
       'dragon-slayer',
       'longsword',
-      say('Sir Aldric’s Sword', 'Espada de Dom Aldric'),
+      say('Sir Aldric’s Sword', 'Espada de Sir Aldric'),
     ),
   },
   {

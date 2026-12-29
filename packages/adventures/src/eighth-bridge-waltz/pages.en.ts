@@ -29,7 +29,7 @@ export const PAGES = {
     title: 'How to play alone',
     text: prose`
       ## Get ready
-      - Choose who you are when the map opens: one of the four characters, or your own of 1st level. You can change later in **Characters**. Magnus has the easiest time, Beatrix and Linnet have to think, and Zuleika has to think fast.
+      - Choose who you are when the map opens: one of the four characters, or your own of 1st level. You can change later in **Characters**. Magnus has the easiest time, Beatrice and Lionel have to think, and Vivian has to think fast.
       - Keep **See as a player** on, among the tools of the table: “Play alone” turned it on for you. The fog hides what you have not found yet.
       - The blurred passages give surprises away. Click one only after making that choice or going through that.
 
@@ -123,15 +123,15 @@ export const PAGES = {
 
       > The cook waltzes past with his eyes closed, cheek to cheek with a cheese. All over the table and the shelf something is having the best night of its life: a rat as big as a dog. In a corner, on top of a flour sack, stands a white goose with her neck stretched out, holding the line alone.
 
-      It is one [[Giant rat|giant rat]], and it does not want to leave. The goose is [[Madame]], for whom the inn is named, and animals do not care for waltzes.
+      It is one [[Giant rat|giant rat]], and it does not want to leave. The goose is [[Augusta]], for whom the inn is named, and animals do not care for waltzes.
 
       ## The rat
       - **Fight.** It fights in earnest, but runs into its hole with 2 hit points or fewer.
       - **Bargain.** Wisdom (Animal Handling) DC 12, with a whole cheese in hand: ||it accepts the cheese, and takes it away with dignity.||
-      - **Leave.** ||The cook loses his cheese, and Madame loses her respect for you. She is not coming along.||
+      - **Leave.** ||The cook loses his cheese, and Augusta loses her respect for you. She is not coming along.||
 
       ## Afterwards
-      - Give Madame a piece of bread. ||From now on she is with you. She moves right after you do and is no good at fighting, but once per fight she can honk: it is on her sheet. If somebody knocks her down, she sulks until the next night.||
+      - Give Augusta a piece of bread. ||From now on she is with you. She moves right after you do and is no good at fighting, but once per fight she can honk: it is on her sheet. If somebody knocks her down, she sulks until the next night.||
       - Look over the shelf and the table. Intelligence (Investigation) DC 11: ||**Reveal** a flat tin. It is [[Silver Polish]], for the good cutlery. Read the item.||
 
       Go on to [[3. The square]].
@@ -164,7 +164,7 @@ export const PAGES = {
 
       ## Who dances in the square
       - **Sergeant Pike**, of the city watch, beside the fountain, at attention. A [[Guard|guard]] with a shield and a loud voice. ||Once per fight, when an attack hits you and he is next to you, it hits him instead.||
-      - **Juniper**, in the arms of the flower seller, with her hand in his pocket. She fights like a [[Bandit|bandit]]. ||While she is with you, you have advantage on Dexterity (Stealth) checks, and she opens any ordinary lock without a roll. She will also open a few you did not ask for.||
+      - **Judith**, in the arms of the flower seller, with her hand in his pocket. She fights like a [[Bandit|bandit]]. ||While she is with you, you have advantage on Dexterity (Stealth) checks, and she opens any ordinary lock without a roll. She will also open a few you did not ask for.||
       - **Sister Clemence**, at the little shrine, with a candle for a partner. An [[Acolyte|acolyte]], sixty years old, curious about everything. ||She can cast [[Cure Wounds]] three times each night. She talks the whole time.||
 
       ## For whoever plays alone
@@ -187,7 +187,7 @@ export const PAGES = {
 
       ## Looking around
       - Two flasks of lamp oil beside the barrels. Take them, if you are in the mood for fire.
-      - On the table, under the plate. Intelligence (Investigation) DC 10: ||**Reveal** the [[Receipt for Bronze]] and **read the item**. Somebody named Hush has ordered a new drum for an orchestra, out of bronze from the bottom of the river. And whoever signs I. C. knew what the nails were for.||
+      - On the table, under the plate. Intelligence (Investigation) DC 10: ||**Reveal** the [[Receipt for Bronze]] and **read the item**. Somebody named Blackwood has ordered a new drum for an orchestra, out of bronze from the bottom of the river. And whoever signs I. M. knew what the nails were for.||
       - Under the bed. Wisdom (Perception) DC 13: ||**Reveal** a small bottle, a [[Potion of Healing]], wrapped in a letter from the city physician that says “for emergencies, not for Mondays”.||
       - The bed is made, the door closes, and here you can take a short rest. You know what it costs.
 
@@ -292,7 +292,7 @@ export const PAGES = {
 
       ## The umbrellas
       A woman sells umbrellas, hats, and single shoes. She finds them every morning on the quay, right under the place where there is no bridge.
-      - Intelligence (Investigation) DC 11: ||one of the umbrellas has a name on the handle, “E. Cogg”, and it is not old. If you read the receipt at Crispin’s, the letters I. C. could be from the same family. She gives it to you: nobody wants one with a name on it.||
+      - Intelligence (Investigation) DC 11: ||one of the umbrellas has a name on the handle, “E. Marlowe”, and it is not old. If you read the receipt at Crispin’s, the letters I. M. could be from the same family. She gives it to you: nobody wants one with a name on it.||
 
       ## The keys
       A man sells keys without locks. “Every one of them opens something,” he says. “I just don’t know what.”
@@ -300,7 +300,7 @@ export const PAGES = {
 
       ## The secrets
       An old man with a pair of scales sells secrets by weight. He accepts only secrets. Each one you tell him buys one of his, up to two. Choose without looking:
-      - The first one. ||“The city’s secretary, Hush, has bought more violet ink this summer than in the ten years before. He writes letters for people who are not there to write them.”||
+      - The first one. ||“The city’s secretary, Blackwood, has bought more violet ink this summer than in the ten years before. He writes letters for people who are not there to write them.”||
       - The second one. ||“What comes over the river at night can’t go over the river by itself. That’s why it sends a carriage. Wheels don’t count.”||
       - The third one. ||“In the closed theater a woman winds something up every night, and cries. Her husband went on a sudden journey.”||
 
@@ -350,7 +350,7 @@ export const PAGES = {
       Something shines at the edge of the pool, among the bones. ||**Reveal** a tin of [[Silver Polish]]. To get it, Dexterity (Sleight of Hand) DC 12, or 1d4 cold damage and you have it anyway.||
 
       ## The box
-      - It is an iron strongbox. Open it here: thieves’ tools DC 12, Strength DC 14 with something to pry with, or Juniper and a hairpin.
+      - It is an iron strongbox. Open it here: thieves’ tools DC 12, Strength DC 14 with something to pry with, or Judith and a hairpin.
       - Or carry it to Mabel, who has a key for everything. It is heavy, but it is not far.
       - ||Inside there are 40 gp in coins that nobody has seen for a hundred years, a [[Potion of Healing]], the [[Charter of the Eighth Bridge]], and in an envelope marked “lost property” a [[Piece of the Last Page]]. **Read both items.** Every line of the charter still counts, and one of them may save your life.||
 
@@ -390,7 +390,7 @@ export const PAGES = {
       ## What she gives you
       - The [[Patchwork Cloak]], if you brought the box. **Reveal** it beside the chair.
       - The boat, when you need it, if you brought the box. She writes it down on her sleeve.
-      - A name, box or no box: ||**Isolde Cogg**, who builds the machines at the Painted Moon, the old theater. She made the thing that plays, and her husband made the nails.||
+      - A name, box or no box: ||**Isolde Marlowe**, who builds the machines at the Painted Moon, the old theater. She made the thing that plays, and her husband made the nails.||
 
       ## Before you sleep
       - The carriage, or whoever drives it, had other streets. **Add one.**
@@ -406,7 +406,7 @@ export const PAGES = {
     text: prose`
       The theater is closed during the day, and nobody answers the door. But there is somebody else worth seeing, and he receives the public from two to four. If you prefer not to go, skip to [[11. The stage door]].
 
-      > The office of the city’s secretary has a hundred drawers, and each one has a label. Mr. Hush is a thin man in grey, with very clean hands and one violet fingertip. He offers you a chair, tea, and a form.
+      > The office of the city’s secretary has a hundred drawers, and each one has a label. Mr. Blackwood is a thin man in grey, with very clean hands and one violet fingertip. He offers you a chair, tea, and a form.
 
       > “Sore feet? Half of the city has them. I would call it the cobblestones.” He straightens a pen that was already straight. “But do tell me. I collect the details.”
 
@@ -433,7 +433,7 @@ export const PAGES = {
 
       ## Getting in
       - **Knock, and say what is on the receipt.** ||“Bronze for three nails.” The winding stops. A bolt slides back, and by the time you look in there is nobody there. She has run back to wherever she was, fast.||
-      - **Pick the lock.** Thieves’ tools DC 13, or Juniper: ||it works in the end. If you fail, it also works, but now it is midnight and somebody in there knows you are coming.||
+      - **Pick the lock.** Thieves’ tools DC 13, or Judith: ||it works in the end. If you fail, it also works, but now it is midnight and somebody in there knows you are coming.||
       - **Climb in through the window.** Strength (Athletics) or Dexterity (Acrobatics) DC 13: ||you get in, over a painted sea, and the wardrobe is next door. If you fail, 1d6 bludgeoning damage: the first window was painted on the wall. The second one was real.||
 
       Then midnight comes, and the orchestra begins, so close that the floor joins in. Go on to [[12. The wardrobe]].
@@ -448,7 +448,7 @@ export const PAGES = {
       > Kings, beggars, and both halves of a horse, all on hangers. On one rack hang violet coats, with white gloves in the pockets, and a sign: FOOTMEN, 12. You count four. The other eight hangers are empty.
 
       ## The cobbler’s corner
-      On the table there is a shoe that somebody has left half finished, a pair of glasses, and a little box of bronze filings. ||This is where Edgar Cogg works, who makes the shoes for every prince in the house. Out of the bronze that was left over he made three nails, tried one, and saw the whole theater dance. He gave all three to a friend who works at night. That is why he had none left when they came for him.||
+      On the table there is a shoe that somebody has left half finished, a pair of glasses, and a little box of bronze filings. ||This is where Edgar Marlowe works, who makes the shoes for every prince in the house. Out of the bronze that was left over he made three nails, tried one, and saw the whole theater dance. He gave all three to a friend who works at night. That is why he had none left when they came for him.||
 
       ## Looking around
       - On the table. Wisdom (Perception) DC 11: ||**Reveal** a small bottle, a [[Potion of Healing]], beside the glue. The two bottles look the same. Smell it before you drink.||
@@ -466,7 +466,7 @@ export const PAGES = {
 
       > Half a ship. A dragon’s head, waiting for its body. Wheels, pulleys, and a table with little screws, sorted by size. Behind a door of iron the orchestra is playing, so loud that the screws hop on the table: one, two, three.
 
-      The iron door has no lock and no handle. Beside it four ropes come out of the wall, each with a painted knob: a **sun**, a **wave**, a **tree**, and a **moon**. Above them, in chalk: **“It opens the way the play does. — I. C.”**
+      The iron door has no lock and no handle. Beside it four ropes come out of the wall, each with a painted knob: a **sun**, a **wave**, a **tree**, and a **moon**. Above them, in chalk: **“It opens the way the play does. — I. M.”**
 
       ## The door
       Think about it, choose an order, and only then read on.
@@ -490,11 +490,11 @@ export const PAGES = {
 
       > “If I stop, he keeps Edgar,” she says, far too loud, when she sees you. “If I break it, he keeps Edgar forever. So please put that down.”
 
-      She is **Isolde Cogg**, who builds everything in this theater that moves. There is a hammer beside her. She is not going to use it.
+      She is **Isolde Marlowe**, who builds everything in this theater that moves. There is a hammer beside her. She is not going to use it.
 
       ## Talking to her
       Show her a nail, the umbrella with her husband’s name, or simply take over the crank for a while. No roll is needed: ||nobody has asked her anything in three months.||
-      - ||Hush brought the old score, and the bronze. She made the drum that the orchestra follows. At the first rehearsal everybody in the house stood up and danced in their sleep, except for her, because she had wax in her ears from the hammering. She wanted to break it. Then a letter came from Edgar, about a sudden journey, with Edgar’s name spelled wrong.||
+      - ||Blackwood brought the old score, and the bronze. She made the drum that the orchestra follows. At the first rehearsal everybody in the house stood up and danced in their sleep, except for her, because she had wax in her ears from the hammering. She wanted to break it. Then a letter came from Edgar, about a sudden journey, with Edgar’s name spelled wrong.||
       - ||While the orchestra plays, the eighth bridge is there again, and in the house on it somebody plays the same waltz. Edgar is in there, dancing. If the orchestra breaks, the bridge never comes back, with everyone who is on it. So first the people have to come out.||
       - ||And the waltz does not end. It runs down, and the next night it begins again. The last page of the score was missing.||
 
@@ -536,7 +536,7 @@ export const PAGES = {
     text: prose`
       > At the back of the house a door opens. Somebody comes down the aisle, wipes a seat with a handkerchief, and sits down to listen. He has a leather folder on his lap, and a little violet wax in each ear.
 
-      **Reveal** the rows of seats, and [[Secretary Hush]] among them. ||He comes every week, to see that the orchestra is well oiled, and to bring Isolde a letter from Edgar. He writes them himself.||
+      **Reveal** the rows of seats, and [[Secretary Blackwood]] among them. ||He comes every week, to see that the orchestra is well oiled, and to bring Isolde a letter from Edgar. He writes them himself.||
 
       ## What to do
       - **Hide and listen.** Dexterity (Stealth) DC 12: ||he leaves the letter, talks to himself, much louder than he thinks (“nine, ten, and then the Goose, they have a full house at the Goose”), and goes away. He forgets the folder. If you fail, he sees you: talk or fight.||
@@ -545,8 +545,8 @@ export const PAGES = {
 
       ## Afterwards
       - What he leaves behind, out of his folder or out of his hand. ||**Reveal** a [[Blank Invitation]] on the floor. There were more, but they are already in the post. Read the item: **there is room for one name**. It is enough for you and whoever goes with you.||
-      - If he told you anything: ||the master of the house is called Lord Gloam. When thirteen are dancing in his ballroom, their feet keep the time by themselves, and the music never has to stop. In a night without end nobody grows old. Hush is sixty-one. He has a bad knee. That is all it took.||
-      - Write down whether Hush got away, or is **out of the story**: ||tied up in one of his own cupboards, on a ship, or worse.||
+      - If he told you anything: ||the master of the house is called Lord Ravenshaw. When thirteen are dancing in his ballroom, their feet keep the time by themselves, and the music never has to stop. In a night without end nobody grows old. Blackwood is sixty-one. He has a bad knee. That is all it took.||
+      - Write down whether Blackwood got away, or is **out of the story**: ||tied up in one of his own cupboards, on a ship, or worse.||
 
       Then read [[A small change of plans]].
     `,
@@ -589,7 +589,7 @@ export const PAGES = {
       - **Nobody’s.** ||Leave it blank and keep it: a card like that can be good for something else. There is another way across, if you have read the [[Charter of the Eighth Bridge]].||
 
       ## Who goes with you
-      Whoever has a nail, dressed up. Sergeant Pike looks like a cupboard with a bow. Juniper looks better than you do. Sister Clemence is going as herself, and nobody will notice.
+      Whoever has a nail, dressed up. Sergeant Pike looks like a cupboard with a bow. Judith looks better than you do. Sister Clemence is going as herself, and nobody will notice.
 
       ## The rule of the house: looks
       Tonight you are among people who must not notice you. Keep a second number, the **looks**. It starts at zero. When a page tells you to, add one. When it gets to **three**, stop whatever you were doing: ||somebody taps you on the shoulder. Read [[The last dance]].||
@@ -645,7 +645,7 @@ export const PAGES = {
 
       > They dance beautifully, and all of them have their eyes closed. The baker’s apprentice in his apron, a judge in his nightshirt, a woman with one shoe. In the tall mirrors you can see every one of them, turning. In the middle a man in black turns alone, holding nobody, with his head to one side. In the mirrors, there is nothing in that place at all.
 
-      It is [[Lord Gloam]]. ||He nods to you, as one does to a guest one does not know yet, and goes on dancing. He never interrupts a waltz.||
+      It is [[Lord Ravenshaw]]. ||He nods to you, as one does to a guest one does not know yet, and goes on dancing. He never interrupts a waltz.||
 
       ## Waking a guest
       You can get **three** people out tonight, at the most. More would be noticed.
@@ -724,7 +724,7 @@ export const PAGES = {
 
       ## The table
       - **Eat something.** ||It tastes of the best supper of your life, the exact one. You sit there for a moment with your eyes closed. Wisdom saving throw, DC 12: if you fail, it was a long moment, and **one look**.||
-      - **Take a spoon.** ||It is silver, and it is cold. Six of them are worth 12 gp, and if Juniper is with you, she already has the other seven.||
+      - **Take a spoon.** ||It is silver, and it is cold. Six of them are worth 12 gp, and if Judith is with you, she already has the other seven.||
       - **Read the little cards.** ||Thirteen places, each with a name. Those of the empty chairs are already written too. One of them is yours, spelled correctly, whatever you wrote on the invitation.||
 
       ## The kitchen
@@ -742,18 +742,18 @@ export const PAGES = {
     chapter: FOURTH,
     title: '23. The study',
     text: prose`
-      Thieves’ tools DC 13, or Juniper, or walk in as if the room were yours: Charisma (Deception) DC 13. ||If you fail, the door opens anyway, and creaks: **one look**.|| **Reveal** the study, and the salon if you came that way.
+      Thieves’ tools DC 13, or Judith, or walk in as if the room were yours: Charisma (Deception) DC 13. ||If you fail, the door opens anyway, and creaks: **one look**.|| **Reveal** the study, and the salon if you came that way.
 
       > A desk, a lamp, and shelves full of albums: menus, dance cards, pressed flowers, a hundred years of them, each with a date and a list of guests. There is a column for when they came. There is a column for when they left, and nobody has ever written anything in it.
 
-      ||If Hush got away from you in the theater, he is here: **reveal** him behind the desk. He is not armed for a fight, only for an argument. He will let you look at the book for a promise: that you will say he helped. If you refuse, he calls out, and it is **two looks**.||
+      ||If Blackwood got away from you in the theater, he is here: **reveal** him behind the desk. He is not armed for a fight, only for an argument. He will let you look at the book for a promise: that you will say he helped. If you refuse, he calls out, and it is **two looks**.||
 
       ## The book on the desk
-      It is [[The Guest Book]]. **Read the item.** ||With thirteen names the music never has to stop. Lord Gloam does not want your death, nor the city. He wants the party not to be over.||
+      It is [[The Guest Book]]. **Read the item.** ||With thirteen names the music never has to stop. Lord Ravenshaw does not want your death, nor the city. He wants the party not to be over.||
       - **Cross out a name.** ||You can, once: the ink is still wet. Choose anyone on the last page. In the ballroom somebody stops in the middle of a turn, and goes to look for their coat. **Take one off**, and **one look**.||
 
       ## The chest
-      It is locked. The small key with the violet ribbon opens it, if you bought it. Otherwise, thieves’ tools DC 15, or Juniper.
+      It is locked. The small key with the violet ribbon opens it, if you bought it. Otherwise, thieves’ tools DC 15, or Judith.
       - ||Inside there are 60 gp, a [[Potion of Healing]], one more [[Blank Invitation]], and a [[Cloak of Protection]], which is the cloak that a guest forgot in the year in which your grandmother was born.||
 
       The invitation is blank. ||Is there anybody in the ballroom who is expected somewhere else?||
@@ -785,7 +785,7 @@ export const PAGES = {
     chapter: FOURTH,
     title: 'The last dance',
     text: prose`
-      > “May I?” Lord Gloam is standing in front of you, with one hand held out, as if he had always been there. Close up he is neither young nor old. He smells of violets and of river. “Open eyes, at last. You can’t imagine how dull it is, to be a host among sleepers.”
+      > “May I?” Lord Ravenshaw is standing in front of you, with one hand held out, as if he had always been there. Close up he is neither young nor old. He smells of violets and of river. “Open eyes, at last. You can’t imagine how dull it is, to be a host among sleepers.”
 
       Dance with him. It is only a waltz, and it is rude to say no. If you want to do it well, Dexterity (Acrobatics) or Charisma (Performance) DC 13: ||he laughs, out loud, surprised at himself, and in return answers one more question.||
 
@@ -885,7 +885,7 @@ export const PAGES = {
       - **Fight.** ||They fight back to back, behind the counter. Push over the rack of coats (an action, no roll) and for one round they do not attack: they pick everything up. They can’t help it.||
       - **Walk through as one of them.** Charisma (Deception) or Dexterity (Stealth) DC 13: ||a wet coat over your arm, a nod, and on you go. If you fail, fight.||
 
-      ||If Hush got away and you did not make him a promise in the study, **reveal** him too, at the end of the first round. He comes over the boards with his shoes in his hand, sees how things are, and sits down on the chest until it is over. Then he asks who won.||
+      ||If Blackwood got away and you did not make him a promise in the study, **reveal** him too, at the end of the first round. He comes over the boards with his shoes in his hand, sees how things are, and sits down on the chest until it is over. Then he asks who won.||
 
       ## The chest
       It stands behind the counter, open to anyone who can lift the lid: 75 gp, two [[Potion of Healing|potions of healing]], and the coppers of a hundred years. ||Take **one** of those. You will see why.||
@@ -905,7 +905,7 @@ export const PAGES = {
 
       ## Tying them together
       Each pair takes a moment, and it kicks.
-      - The first **two** are easy. ||For each one, **take one off** the count, and [[Lord Gloam]] starts with 3 hit points fewer.||
+      - The first **two** are easy. ||For each one, **take one off** the count, and [[Lord Ravenshaw]] starts with 3 hit points fewer.||
       - After that, as many as you dare. For each one roll 1d6. ||From 3 to 6 it works, just like the first two. With 1 or 2 the lace snaps: stop there. Whoever it belonged to has lost that evening for good, and the pair runs off over the boards to tell on you. **Reveal** one more footman among the coats, if you have not been there yet.||
 
       ## Your own
@@ -943,7 +943,7 @@ export const PAGES = {
     text: prose`
       **Reveal** the biggest piece, to the east.
 
-      > The floor has four holes in it, and the chandelier has come down and is still burning. And they dance. They go around with their eyes closed, past the holes, past the lights, and nobody ever takes a wrong step. In the middle stands Lord Gloam with his arms spread, as if he could hold the walls together that way. There are hardly any walls.
+      > The floor has four holes in it, and the chandelier has come down and is still burning. And they dance. They go around with their eyes closed, past the holes, past the lights, and nobody ever takes a wrong step. In the middle stands Lord Ravenshaw with his arms spread, as if he could hold the walls together that way. There are hardly any walls.
 
       > “You are late,” he says. “No. What am I saying? You are early. It isn’t over yet.”
 
@@ -972,7 +972,7 @@ export const PAGES = {
 
       ||You hold up what you have, so that Cordelia can see it. She looks at it for exactly three beats.||
 
-      > ||“No,” says Lord Gloam. And then, because he has been well brought up: “Please.” You hold out your hand to him. “May I?” you say.||
+      > ||“No,” says Lord Ravenshaw. And then, because he has been well brought up: “Please.” You hold out your hand to him. “May I?” you say.||
 
       ||The fourth line of the charter: when the music is over, everybody goes home, the host included. He signed it himself. In a hundred years nobody has asked him for the last dance.||
 
@@ -1023,7 +1023,7 @@ export const PAGES = {
 
       ## The others
       - **Crispin** lights the lamps again. ||All of them, and since that night one more: at the end of the quay, where there is no bridge, “in case somebody wants to come home”.||
-      - **Hush**, ||if he got away, sends in his resignation, in triplicate and with no mistakes. If he is in a cupboard, somebody ought to let him out.||
+      - **Blackwood**, ||if he got away, sends in his resignation, in triplicate and with no mistakes. If he is in a cupboard, somebody ought to let him out.||
       - **The Coachman**: ||Mabel has a new coat. She says that it is very warm, and that it sometimes holds the door open for her.||
 
       Finally, read [[What you take with you]].
@@ -1038,7 +1038,7 @@ export const PAGES = {
       ## What is yours
       - What you found on the way. The [[Bronze Nail|nails]] no longer tick, but your heel has never held so well.
       - The city finds **100 gp** for you in one of the secretary’s drawers. It had a label: “Unforeseen”.
-      - Madame, if you fed her, ||who has decided that you belong to her. Until you reach the edge of the city. She has an inn to run.||
+      - Augusta, if you fed her, ||who has decided that you belong to her. Until you reach the edge of the city. She has an inn to run.||
       - Whoever lived through this reaches 5th level: open the sheet and choose **Go up to level 5**.
       - To play this character in other stories, choose **Keep among my characters** on the sheet.
 
@@ -1055,11 +1055,11 @@ export const PAGES = {
     text: prose`
       If you are playing alone, stop here: this page tells everything.
 
-      ||A hundred years ago Sevenbridge had **eight** bridges, and in the middle of the eighth stood the house of **Lord Gloam**, who gave the best balls in the city. He was a vampire, and a rather singular one: what he drinks is not blood, but **evenings**. People came out of his house older, and could not say what had been so nice.||
+      ||A hundred years ago Sevenbridge had **eight** bridges, and in the middle of the eighth stood the house of **Lord Ravenshaw**, who gave the best balls in the city. He was a vampire, and a rather singular one: what he drinks is not blood, but **evenings**. People came out of his house older, and could not say what had been so nice.||
 
       ||What he could not bear was the moment when the first guest looks for their coat. So he ordered a waltz from the musician **Cordelia** that nobody would want to leave. She wrote it, and gave it an ending. He tore that page out, in three pieces, and she had to begin again, and again, for three days. On the third day, at noon, the city brought the bridge down with the house on it. Running water has kept him at the bottom ever since, in the hour he had not finished.||
 
-      ||This summer the secretary, **Hush**, who reads old papers and is afraid of growing old, found the score. He gave it to the mechanical orchestra of the theater, together with bronze from the old bridge. Since then it plays at midnight, until it has run down. For that hour whoever hears it dances in their sleep, the house answers with the same waltz, and the bridge is there.||
+      ||This summer the secretary, **Blackwood**, who reads old papers and is afraid of growing old, found the score. He gave it to the mechanical orchestra of the theater, together with bronze from the old bridge. Since then it plays at midnight, until it has run down. For that hour whoever hears it dances in their sleep, the house answers with the same waltz, and the bridge is there.||
 
       ||He sends for guests: hardly any in the first weeks, and now one or more each night. With **thirteen** in the ballroom, their steps keep the time by themselves: he no longer needs the orchestra, and the hour does not end. That is the number the players keep.||
 
@@ -1077,20 +1077,20 @@ export const PAGES = {
       If you are playing alone, stop here: you will meet all of them.
 
       ## Awake
-      - ||**Crispin Taper**, the lamplighter, sixty. He apologizes to every lamp he puts out, and dances better asleep than awake.||
+      - ||**Crispin Ward**, the lamplighter, sixty. He apologizes to every lamp he puts out, and dances better asleep than awake.||
       - ||**Mabel**, Queen of Rags, seventy. She steals from everyone and lets nobody go hungry. Her grandmother held one of the hammers.||
-      - ||**Isolde Cogg**, who builds the machines of the theater, forty-five. She can make a storm out of three planks, and has not slept in three months.||
+      - ||**Isolde Marlowe**, who builds the machines of the theater, forty-five. She can make a storm out of three planks, and has not slept in three months.||
       - ||**Edgar**, her husband, the cobbler. He forgets faces and never forgets a foot.||
-      - ||[[Madame]], a goose. She is right.||
+      - ||[[Augusta]], a goose. She is right.||
 
       ## The three in the square
       - ||**Sergeant Pike** follows the rules and is happy when there are any. He whispers louder than others shout.||
-      - ||**Juniper** robs only people who would not notice, and is offended when they do.||
+      - ||**Judith** robs only people who would not notice, and is offended when they do.||
       - ||**Sister Clemence** has waited forty years for something to happen on her night shift.||
 
       ## The house
-      - ||[[Lord Gloam]]. The most attentive host in the world, and afraid of an empty room. He never raises his voice and he never lies. He simply does not hear when somebody says good night.||
-      - ||[[Secretary Hush]]. Not cruel, only thorough. He has made a form for the end of the world.||
+      - ||[[Lord Ravenshaw]]. The most attentive host in the world, and afraid of an empty room. He never raises his voice and he never lies. He simply does not hear when somebody says good night.||
+      - ||[[Secretary Blackwood]]. Not cruel, only thorough. He has made a form for the end of the world.||
       - ||**Cordelia**, the musician. A ghost with perfect posture. She has had a hundred years to think about four bars.||
       - ||[[The Coachman]] and the footmen. They carry people as one carries soup.||
     `,
@@ -1137,10 +1137,10 @@ export const PAGES = {
       - ||The old pier: one [[Zombie|zombie]], and up to two more. Each wants a copper.||
       - ||The quay: [[The Coachman]], and up to two footmen.||
       - ||The stage: the Conductor, an [[Animated armor|animated armor]], and up to two [[Flying sword|flying swords]], which are violin bows.||
-      - ||The stalls: [[Secretary Hush]], and up to two footmen.||
+      - ||The stalls: [[Secretary Blackwood]], and up to two footmen.||
       - ||The gallery: one [[Shadow|shadow]], and up to two more. Light stops all of them.||
       - ||The cloakroom, adrift: two footmen, and up to two more.||
-      - ||The last waltz: [[Lord Gloam]], and up to two empty coats, each a [[The Coachman|Coachman]]. His sheet says how many attacks and hit points he has.||
+      - ||The last waltz: [[Lord Ravenshaw]], and up to two empty coats, each a [[The Coachman|Coachman]]. His sheet says how many attacks and hit points he has.||
 
       ## With one player
       Use the rules under “A hero alone” in [[How to play alone]], and let the player command whoever has the nail. With two or three players leave those rules out.

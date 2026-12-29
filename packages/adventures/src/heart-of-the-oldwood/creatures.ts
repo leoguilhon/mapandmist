@@ -41,7 +41,7 @@ export const CREATURES = inEachLanguage<readonly ReadyCreature[]>((say) => [
           name: say('No Will of Its Own', 'Sem Vontade Própria'),
           text: say(
             'When Mother Briar is defeated or the thorn leaves the heart, every briar root goes limp and stops fighting.',
-            'Quando Mãe Espinheira é derrotada ou o espinho sai do coração, todas as raízes espinheiras amolecem e param de lutar.',
+            'Quando Mãe Briar é derrotada ou o espinho sai do coração, todas as raízes espinheiras amolecem e param de lutar.',
           ),
         },
       ],
@@ -58,7 +58,7 @@ export const CREATURES = inEachLanguage<readonly ReadyCreature[]>((say) => [
   },
   {
     id: 'mother-briar',
-    name: say('Mother Briar', 'Mãe Espinheira'),
+    name: say('Mother Briar', 'Mãe Briar'),
     color: '#c79bff',
     statBlock: {
       ...newStatBlock(),
@@ -85,7 +85,7 @@ export const CREATURES = inEachLanguage<readonly ReadyCreature[]>((say) => [
           name: say('Fed by the Thorn', 'Alimentada pelo Espinho'),
           text: say(
             'While the black thorn is firm in the heart of the Grandfather, Mother Briar regains 10 hit points at the start of each of her turns if she has at least 1. She loses this trait with the first pull that loosens the thorn.',
-            'Enquanto o espinho negro estiver firme no coração do Avô, Mãe Espinheira recupera 10 pontos de vida no começo de cada um dos seus turnos, se tiver pelo menos 1. Ela perde esta característica no primeiro puxão que afrouxar o espinho.',
+            'Enquanto o espinho negro estiver firme no coração do Avô, Mãe Briar recupera 10 pontos de vida no começo de cada um dos seus turnos, se tiver pelo menos 1. Ela perde esta característica no primeiro puxão que afrouxar o espinho.',
           ),
         },
         {
@@ -115,7 +115,7 @@ export const CREATURES = inEachLanguage<readonly ReadyCreature[]>((say) => [
           name: say('Multiattack', 'Ataques Múltiplos'),
           text: say(
             'Mother Briar makes two attacks: two with her claws, or one with her claws and one with Snare.',
-            'Mãe Espinheira faz dois ataques: dois com as garras, ou um com as garras e um com Laço de Sarça.',
+            'Mãe Briar faz dois ataques: dois com as garras, ou um com as garras e um com Laço de Sarça.',
           ),
         },
         {

@@ -63,20 +63,20 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
 
       > Alguma coisa arranha a porta. Um cachorro grande entra, encharcado, com uma corda roída no pescoço. Passa pelo fogo, passa pela sopa, senta diante da única pessoa armada dali e espera.
 
-      A taverneira, **Inês**, conhece o cachorro: é o **Trovão**, e ele nunca sai de perto de **Benedita**, a guardiã do farol.
+      A taverneira, **Agnes**, conhece o cachorro: é o **Thunder**, e ele nunca sai de perto de **Eleanor**, a guardiã do farol.
 
-      ## O que Inês pede
-      As carroças do sal cruzam a serra hoje, e a filha dela, Lis, conduz a primeira. Sem a luz, vão errar a estrada, e ao lado da estrada há um precipício. Alguém precisa acender o farol **antes da meia-noite**. Ela oferece **30 po**, que é tudo o que há no pote.
+      ## O que Agnes pede
+      As carroças do sal cruzam a serra hoje, e a filha dela, Lily, conduz a primeira. Sem a luz, vão errar a estrada, e ao lado da estrada há um precipício. Alguém precisa acender o farol **antes da meia-noite**. Ela oferece **30 po**, que é tudo o que há no pote.
 
-      ## O que Inês sabe
-      - Benedita tem setenta anos e é dura como uma bota. Se a luz apagou, alguém apagou.
+      ## O que Agnes sabe
+      - Eleanor tem setenta anos e é dura como uma bota. Se a luz apagou, alguém apagou.
       - Três estranhos passaram ontem e compraram corda. A chefe, uma mulher de lenço vermelho, pagou e disse obrigada.
-      - A torre é mais velha que a vila. Benedita diz que os primeiros guardiões ainda estão lá embaixo, e que são boa companhia.
+      - A torre é mais velha que a vila. Eleanor diz que os primeiros guardiões ainda estão lá embaixo, e que são boa companhia.
 
       ## Antes de subir
-      Inês prepara uma **mochila**. Ela está no mapa, ao lado do caminho: abra e pegue o que há dentro. O [[Amuleto da Vigia]] era da avó dela.
+      Agnes prepara uma **mochila**. Ela está no mapa, ao lado do caminho: abra e pegue o que há dentro. O [[Amuleto da Vigia]] era da avó dela.
 
-      Trovão já está na porta. Siga para [[1. O pátio]].
+      Thunder já está na porta. Siga para [[1. O pátio]].
     `,
   },
   yard: {
@@ -85,7 +85,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     text: prose`
       > O caminho termina diante de uma torre redonda, preta contra a névoa. Nenhuma luz no alto. A porta está fechada, e um fio de fumaça sai da chaminé. À esquerda há um pequeno estábulo, e de lá vem um som que ou é um serrote, ou é alguém roncando.
 
-      Trovão rosna para a torre, não para o estábulo.
+      Thunder rosna para a torre, não para o estábulo.
 
       ## Olhar em volta
       Sabedoria (Percepção) CD 10: ||três pares de botas entraram, e o menor deles saiu para olhar o precipício e voltou. Entre as pedras da parede há palavras antigas, gastas pelo vento: **“Eu guardo a noite.”**||
@@ -103,7 +103,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
 
       > Um rapaz dorme no feno de boca aberta, abraçado a uma besta como se fosse uma boneca. Puseram ele aqui para vigiar.
 
-      É **Pio**, [[Bandido|bandido]] há exatos nove dias.
+      É **Peter**, [[Bandido|bandido]] há exatos nove dias.
 
       ## O que fazer
       - **Deixar ele em paz.** Destreza (Furtividade) CD 8 para sair como entrou.
@@ -113,8 +113,8 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
 
       ||Se o silêncio falhar, ele acorda assustado. Carisma (Persuasão ou Intimidação) CD 10 o acalma; se não der certo, ele luta.||
 
-      ## O que Pio sabe
-      - ||Há mais dois na torre: Bruno, embaixo, no salão, e a chefe, **Gralha**, lá em cima, junto da lâmpada.||
+      ## O que Peter sabe
+      - ||Há mais dois na torre: Bernard, embaixo, no salão, e a chefe, **Diana**, lá em cima, junto da lâmpada.||
       - ||Quem bate na porta e diz **“sal e sombra”** entra sem briga.||
       - ||Eles só queriam que as carroças parassem. Ninguém falou a ele do precipício. Quando ouve, fica branco.||
       - ||A velha está trancada no porão, e há outra coisa lá embaixo. Anda de noite, desde que a luz apagou.||
@@ -130,11 +130,11 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
 
       > Um fogo, uma mesa, um ensopado que outra pessoa fez. Um homem grande joga dados contra si mesmo, e está perdendo. Ele levanta os olhos.
 
-      É **Bruno**, um [[Bandido|bandido]].
+      É **Bernard**, um [[Bandido|bandido]].
 
-      ## Passar por Bruno
+      ## Passar por Bernard
       - **Com a senha.** ||Ele acha que é gente nova no bando e volta aos dados. Dá para olhar tudo com calma.||
-      - **Conversando.** Carisma (Enganação ou Persuasão) CD 13. ||Falar do precipício ou de Lis baixa a CD para 10. Convencido, ele pega o casaco e desce para a vila sem olhar para trás.||
+      - **Conversando.** Carisma (Enganação ou Persuasão) CD 13. ||Falar do precipício ou de Lily baixa a CD para 10. Convencido, ele pega o casaco e desce para a vila sem olhar para trás.||
       - **Lutando.** ||Ele luta com uma cimitarra e se rende com 3 pontos de vida ou menos.||
 
       ## O que há aqui
@@ -157,7 +157,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
 
       De trás dos sacos sai um [[Rato gigante|rato gigante]], gordo e ofendido. Ele ataca quem chegar mais perto das maçãs. Uma maçã jogada bem longe também resolve: Destreza CD 10.
 
-      ## Benedita
+      ## Eleanor
       A chave do salão abre as grades. Sem ela, Destreza com ferramentas de ladrão CD 12 ou Força CD 15; falhar custa uma **marca**, e aí abre mesmo assim.
 
       - ||“Jogaram água na lâmpada, os tontos. Água! Agora ela só pega com a **Primeira Chama**, a que fica lá na cripta.”||
@@ -179,7 +179,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
 
       > Duas tumbas de pedra, o chão limpo, flores frescas. No fundo, uma lanterna antiga arde sozinha, com uma chama pequena e firme. No meio do caminho, alguém está de pé. Não sobrou nada além dos ossos, e eles seguram a espada como quem ocupa um posto.
 
-      É um [[Esqueleto|esqueleto]], o primeiro guardião. Trovão se deita e abana o rabo.
+      É um [[Esqueleto|esqueleto]], o primeiro guardião. Thunder se deita e abana o rabo.
 
       ## O que fazer
       - **Dizer as palavras.** ||Quem diz “Eu guardo a noite” em voz alta não precisa de teste. O guardião baixa a espada, abre caminho e fica ali olhando, quase com orgulho.||
@@ -202,14 +202,14 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
 
       > “Não chegue mais perto”, ela diz, e puxa a espada. “Daqui a uma hora eles param, a gente pega o sal, e ninguém se machuca.”
 
-      É [[Gralha]]. ||Ela não sabe do precipício.||
+      É [[Diana]]. ||Ela não sabe do precipício.||
 
       ## Conversar
       - **Com o [[Livro da Vigia]]**: ||mostre a ela a página de vinte anos atrás. Não precisa de teste. Ela lê duas vezes e guarda a espada.||
       - **Sem ele**: ||Carisma (Persuasão) CD 14, ou 11 para quem fala do precipício. Só uma tentativa. Se falhar, ela ataca.||
 
       ## Acender a lâmpada
-      Quem tem a [[Lanterna da Primeira Chama]] acende a lâmpada com uma ação, estando ao lado dela. Dá para fazer isso no meio da luta. ||Com a lâmpada acesa, Gralha vê as carroças, vê o precipício e solta a espada.||
+      Quem tem a [[Lanterna da Primeira Chama]] acende a lâmpada com uma ação, estando ao lado dela. Dá para fazer isso no meio da luta. ||Com a lâmpada acesa, Diana vê as carroças, vê o precipício e solta a espada.||
 
       Sem a lanterna, a lâmpada não pega. Ela está na [[5. A cripta|cripta]], e descer para buscar agora custa uma **marca**.
 
@@ -225,13 +225,13 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     text: prose`
       > Primeiro, o escuro. Depois um focinho gelado, uma língua muito molhada e alguém resmungando.
 
-      Quem decide é a névoa, e hoje ela está paciente. Some **duas marcas** e acorde com metade dos seus pontos de vida, arredondada para cima. Trovão está ao lado, mesmo que também tenha caído.
+      Quem decide é a névoa, e hoje ela está paciente. Some **duas marcas** e acorde com metade dos seus pontos de vida, arredondada para cima. Thunder está ao lado, mesmo que também tenha caído.
 
       ## Onde você acorda
-      - **Quem derrubou foi um dos bandidos.** ||Você está no porão, e Benedita faz um curativo com um pedaço do próprio casaco. As suas coisas estão em um canto: ninguém ali queria matar. Continue em [[4. O porão]]. Quem derrubou você está com os pontos de vida que tinham sobrado.||
+      - **Quem derrubou foi um dos bandidos.** ||Você está no porão, e Eleanor faz um curativo com um pedaço do próprio casaco. As suas coisas estão em um canto: ninguém ali queria matar. Continue em [[4. O porão]]. Quem derrubou você está com os pontos de vida que tinham sobrado.||
       - **Foi o rato ou o guardião.** ||Você está ao pé da escada do porão. O rato sumiu. O guardião voltou ao lugar, como se nada tivesse acontecido.||
 
-      Se for a terceira vez, a noite acabou: ||leia [[Quando a luz voltar]] como se tivesse seis marcas. Trovão subiu por conta própria, com a lanterna entre os dentes.||
+      Se for a terceira vez, a noite acabou: ||leia [[Quando a luz voltar]] como se tivesse seis marcas. Thunder subiu por conta própria, com a lanterna entre os dentes.||
     `,
   },
   light: {
@@ -241,14 +241,14 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       > A chama hesita, pega e sobe. A luz passa sobre a névoa como a mão sobre uma toalha, e a névoa se deita. Lá embaixo, uma por uma, as lanternas pequenas param, viram e encontram a estrada.
 
       ## Conte as marcas
-      - **Até duas.** ||Todas as carroças chegam. Lis sobe a torre correndo, ainda com as rédeas na mão, e abraça primeiro o cachorro.||
+      - **Até duas.** ||Todas as carroças chegam. Lily sobe a torre correndo, ainda com as rédeas na mão, e abraça primeiro o cachorro.||
       - **Três ou quatro.** ||A última carroça perdeu uma roda na beirada. Ninguém se feriu, mas metade do sal caiu no precipício. A vila vai ter um inverno difícil, e vai falar bem de você do mesmo jeito.||
-      - **Cinco ou mais.** ||A primeira carroça já estava pendurada quando a luz veio. Lis pulou a tempo. Ela manca, ri alto demais e hoje não quer falar disso.||
+      - **Cinco ou mais.** ||A primeira carroça já estava pendurada quando a luz veio. Lily pulou a tempo. Ela manca, ri alto demais e hoje não quer falar disso.||
 
-      ## Gralha
+      ## Diana
       Se ela está viva, o que acontece com ela é uma escolha sua.
-      - **Deixar que fique.** ||Benedita precisa de dois joelhos bons aqui em cima. Gralha pergunta se a cama ainda é a mesma.||
-      - **Entregar à vila.** ||Ela desce sem corda e sem uma palavra. Pio, se estiver por perto, leva o lenço dela.||
+      - **Deixar que fique.** ||Eleanor precisa de dois joelhos bons aqui em cima. Diana pergunta se a cama ainda é a mesma.||
+      - **Entregar à vila.** ||Ela desce sem corda e sem uma palavra. Peter, se estiver por perto, leva o lenço dela.||
       - **Deixar ir.** ||De manhã há uma moeda pequena no parapeito, e antes ela não estava ali.||
 
       Agora leia [[A descida]].
@@ -261,12 +261,12 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       > É manhã em Vau da Névoa. A sopa é a mesma, a janela é a mesma, e ninguém está olhando por ela.
 
       ## O que você leva
-      - As **30 po** do pote de Inês. Com cinco marcas ou mais, ela ainda quer pagar. Aceite metade, se ajudar.
+      - As **30 po** do pote de Agnes. Com cinco marcas ou mais, ela ainda quer pagar. Aceite metade, se ajudar.
       - O [[Amuleto da Vigia]], que agora é seu.
       - A [[Lanterna da Primeira Chama]] volta para a cripta. O guardião estava esperando por ela.
       - Quem passou por isso chega ao 2º nível: abra a ficha e escolha **Subir para o nível 2**.
       - Para jogar com este personagem em outras histórias, escolha **Guardar nos meus personagens** na ficha.
-      - Trovão fica com Benedita. Mas acompanha você até a ponte e fica sentado ali até você sumir na curva.
+      - Thunder fica com Eleanor. Mas acompanha você até a ponte e fica sentado ali até você sumir na curva.
 
       ## Outra noite
       A história muda com as escolhas. ||Você descobriu o que estava escrito no livro? Ouviu a senha? O primeiro guardião baixou a espada? Se alguma resposta é não, ainda há o que achar lá em cima.||
@@ -283,15 +283,15 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
 
       ||A névoa da serra é mais velha que a estrada e gosta de fazer as pessoas se perderem. Há cem anos, os primeiros guardiões acenderam uma chama que ela não consegue engolir e juraram cuidar dela. Ainda cuidam: quando o farol se apaga, eles se levantam das tumbas.||
 
-      ||**Gralha** lidera um bando de três. Ela quer parar as carroças do sal no escuro, levar a carga e pagar o que deve. Apagou a lâmpada com um balde de água e trancou a guardiã. Não faz ideia de que, sem a luz, a estrada acaba no precipício.||
+      ||**Diana** lidera um bando de três. Ela quer parar as carroças do sal no escuro, levar a carga e pagar o que deve. Apagou a lâmpada com um balde de água e trancou a guardiã. Não faz ideia de que, sem a luz, a estrada acaba no precipício.||
 
-      ||Ela já esteve aqui. **Há vinte anos**, uma menina perdida na névoa seguiu a luz até a porta. Benedita lhe deu sopa, uma cama e um lenço vermelho, e anotou tudo no [[Livro da Vigia]]. Gralha se lembra da sopa e da luz, mas achava que era outra torre.||
+      ||Ela já esteve aqui. **Há vinte anos**, uma menina perdida na névoa seguiu a luz até a porta. Eleanor lhe deu sopa, uma cama e um lenço vermelho, e anotou tudo no [[Livro da Vigia]]. Diana se lembra da sopa e da luz, mas achava que era outra torre.||
 
       ## Quem é quem
-      - ||**Benedita**, a guardiã, setenta anos. Fala com o cachorro como se quem mandasse fosse ele.||
-      - ||**Gralha**, trinta anos. Educada, cansada, rápida com a espada. Nunca quis ferir ninguém.||
-      - ||**Bruno e Pio**, o bando dela. Um joga dados mal, o outro dorme em serviço.||
-      - ||**Trovão**, um [[Mastim|mastim]]. É mais corajoso do que esperto, e é muito esperto.||
+      - ||**Eleanor**, a guardiã, setenta anos. Fala com o cachorro como se quem mandasse fosse ele.||
+      - ||**Diana**, trinta anos. Educada, cansada, rápida com a espada. Nunca quis ferir ninguém.||
+      - ||**Bernard e Peter**, o bando dela. Um joga dados mal, o outro dorme em serviço.||
+      - ||**Thunder**, um [[Mastim|mastim]]. É mais corajoso do que esperto, e é muito esperto.||
 
       ## Como conduzir
       As páginas a partir de [[Na taverna]] também servem para você: leia os trechos em voz alta e deixe os jogadores escolherem. As saídas em negrito são só as mais prováveis.
@@ -309,10 +309,10 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       - ||O salão: um [[Bandido|bandido]], e até mais dois.||
       - ||O porão: um [[Rato gigante|rato]], e até mais dois.||
       - ||A cripta: um [[Esqueleto|esqueleto]], e até mais dois. As palavras da parede param todos eles.||
-      - ||A sala da lâmpada: [[Gralha]], e até dois [[Bandido|bandidos]]. Se ela guarda a espada, eles também guardam.||
+      - ||A sala da lâmpada: [[Diana]], e até dois [[Bandido|bandidos]]. Se ela guarda a espada, eles também guardam.||
 
       ## Com um jogador só
-      Use as regras de “Um herói só”, em [[Como jogar sozinho(a)]], e deixe o jogador comandar Trovão. Com dois ou três, deixe essas regras de fora. Trovão vai junto do mesmo jeito, mas só luta para proteger quem caiu.
+      Use as regras de “Um herói só”, em [[Como jogar sozinho(a)]], e deixe o jogador comandar Thunder. Com dois ou três, deixe essas regras de fora. Thunder vai junto do mesmo jeito, mas só luta para proteger quem caiu.
 
       ## Os personagens
       Há quatro prontos. Cada jogador escolhe o seu ao entrar na mesa. Tire do mapa os tokens dos que sobrarem.

@@ -5,7 +5,7 @@ import type { ReadyCreature } from '../ready-campaign.js';
 export const CREATURES = inEachLanguage<readonly ReadyCreature[]>((say) => [
   {
     id: 'magpie',
-    name: say('Magpie', 'Gralha'),
+    name: 'Diana',
     color: '#ff7d5c',
     statBlock: {
       ...newStatBlock(),
@@ -25,8 +25,8 @@ export const CREATURES = inEachLanguage<readonly ReadyCreature[]>((say) => [
         {
           name: say('Not Worth Dying For', 'Não Vale a Vida'),
           text: say(
-            'Magpie gives up with 7 hit points or less, or as soon as the lamp is lit.',
-            'Gralha se rende com 7 pontos de vida ou menos, ou assim que a lâmpada é acesa.',
+            'Diana gives up with 7 hit points or less, or as soon as the lamp is lit.',
+            'Diana se rende com 7 pontos de vida ou menos, ou assim que a lâmpada é acesa.',
           ),
         },
       ],
@@ -50,8 +50,8 @@ export const CREATURES = inEachLanguage<readonly ReadyCreature[]>((say) => [
         {
           name: say('Parry', 'Aparar'),
           text: say(
-            'Magpie adds 2 to her AC against one melee attack that would hit her. To do so, she must see the attacker and be holding her rapier.',
-            'Gralha soma 2 à CA contra um ataque corpo a corpo que a acertaria. Para isso, precisa ver quem ataca e estar com a rapieira na mão.',
+            'Diana adds 2 to her AC against one melee attack that would hit her. To do so, she must see the attacker and be holding her rapier.',
+            'Diana soma 2 à CA contra um ataque corpo a corpo que a acertaria. Para isso, precisa ver quem ataca e estar com a rapieira na mão.',
           ),
         },
       ],

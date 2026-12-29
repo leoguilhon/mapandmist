@@ -62,15 +62,15 @@ export const PAGES = {
 
       > Something scratches at the door. A big dog walks in, soaked, with a chewed rope around its neck. It passes by the fire and by the soup, sits down in front of the one person carrying a weapon, and waits.
 
-      The innkeeper, **Agnes**, knows the dog: it is **Thunder**, and he never leaves **Benedicta**, the keeper of the beacon.
+      The innkeeper, **Agnes**, knows the dog: it is **Thunder**, and he never leaves **Eleanor**, the keeper of the beacon.
 
       ## What Agnes asks
       The salt wagons cross the pass tonight, and her daughter Lily is driving the first one. Without the light they will miss the road, and beside the road there is a cliff. Somebody has to light the beacon **before midnight**. She offers **30 gp**, which is all there is in the jar.
 
       ## What Agnes knows
-      - Benedicta is seventy and as tough as a boot. If the light is out, somebody put it out.
+      - Eleanor is seventy and as tough as a boot. If the light is out, somebody put it out.
       - Three strangers came through yesterday and bought rope. Their leader, a woman with a red scarf, paid and said thank you.
-      - The tower is older than the village. Benedicta says that the first keepers are still down there, and that they are good company.
+      - The tower is older than the village. Eleanor says that the first keepers are still down there, and that they are good company.
 
       ## Before going up
       Agnes packs a **backpack**. It is on the map, beside the path: open it and take what is inside. The [[Watcher’s Charm]] was her grandmother’s.
@@ -102,7 +102,7 @@ export const PAGES = {
 
       > A young man sleeps on the hay with his mouth open, a crossbow in his arms like a doll. He was put here to keep watch.
 
-      It is **Pip**, a [[Bandit|bandit]] for exactly nine days.
+      It is **Peter**, a [[Bandit|bandit]] for exactly nine days.
 
       ## What to do
       - **Leave him alone.** Dexterity (Stealth) DC 8 to go out as you came in.
@@ -112,8 +112,8 @@ export const PAGES = {
 
       ||If you fail to be quiet, he wakes up scared. Charisma (Persuasion or Intimidation) DC 10 calms him down; if not, he fights.||
 
-      ## What Pip knows
-      - ||There are two more in the tower: Bruno, down in the hall, and the boss, **Magpie**, up by the lamp.||
+      ## What Peter knows
+      - ||There are two more in the tower: Bernard, down in the hall, and the boss, **Diana**, up by the lamp.||
       - ||Whoever knocks and says **“salt and shadow”** gets in without a fight.||
       - ||They only wanted the wagons to stop. Nobody told him about the cliff. When he hears of it, he turns pale.||
       - ||The old woman is locked in the cellar, and something else is down there. It walks at night, since the light went out.||
@@ -129,9 +129,9 @@ export const PAGES = {
 
       > A fire, a table, a stew somebody else made. A large man plays dice against himself, and he is losing. He looks up.
 
-      It is **Bruno**, a [[Bandit|bandit]].
+      It is **Bernard**, a [[Bandit|bandit]].
 
-      ## Getting past Bruno
+      ## Getting past Bernard
       - **With the password.** ||He thinks you are the new one and goes back to his dice. You can look around in peace.||
       - **Talking.** Charisma (Deception or Persuasion) DC 13. ||Tell him about the cliff or about Lily, and the DC is 10. Convinced, he takes his coat and goes down to the village without looking back.||
       - **Fighting.** ||He fights with a scimitar and gives up with 3 hit points or less.||
@@ -156,7 +156,7 @@ export const PAGES = {
 
       From behind the sacks comes a [[Giant rat|giant rat]], fat and offended. It attacks whoever comes closest to the apples. An apple thrown far away also solves it: Dexterity DC 10.
 
-      ## Benedicta
+      ## Eleanor
       The key from the hall opens the bars. Without it, Dexterity with thieves’ tools DC 12 or Strength DC 15; failing costs a **mark**, and then it opens anyway.
 
       - ||“They threw water on the lamp, the fools. Water! Now it only takes the **First Flame**, the one that is down in the crypt.”||
@@ -201,14 +201,14 @@ export const PAGES = {
 
       > “Do not come any closer,” she says, and draws her sword. “In an hour they stop, we take the salt, and nobody gets hurt.”
 
-      It is [[Magpie]]. ||She does not know about the cliff.||
+      It is [[Diana]]. ||She does not know about the cliff.||
 
       ## Talking
       - **With the [[Book of the Watch]]**: ||show her the page from twenty years ago. No roll is needed. She reads it twice, and puts the sword away.||
       - **Without it**: ||Charisma (Persuasion) DC 14, or 11 if you tell her about the cliff. One try only. If you fail, she attacks.||
 
       ## Lighting the lamp
-      Whoever has the [[Lantern of the First Flame]] lights the lamp with one action, standing next to it. It can be done in the middle of the fight. ||With the lamp lit, Magpie sees the wagons, sees the cliff, and lets go of the sword.||
+      Whoever has the [[Lantern of the First Flame]] lights the lamp with one action, standing next to it. It can be done in the middle of the fight. ||With the lamp lit, Diana sees the wagons, sees the cliff, and lets go of the sword.||
 
       Without the lantern the lamp does not catch. It is down in [[5. The crypt]], and going to get it now costs a **mark**.
 
@@ -227,7 +227,7 @@ export const PAGES = {
       The mist decides, and tonight it is patient. Add **two marks** and wake up with half of your hit points, rounded up. Thunder is with you, even if he had fallen too.
 
       ## Where you wake up
-      - **You fell to one of the bandits.** ||You are in the cellar, and Benedicta is bandaging you with a piece of her own coat. Your things are in a corner: nobody there wanted to be a murderer. Go on from [[4. The cellar]]. Whoever knocked you down has the hit points they had left.||
+      - **You fell to one of the bandits.** ||You are in the cellar, and Eleanor is bandaging you with a piece of her own coat. Your things are in a corner: nobody there wanted to be a murderer. Go on from [[4. The cellar]]. Whoever knocked you down has the hit points they had left.||
       - **You fell to the rat or to the keeper.** ||You are at the foot of the cellar stairs. The rat is gone. The keeper is back in place, as if nothing had happened.||
 
       If this is the third time, the night is over: ||read [[When the light comes back]] as if you had six marks. Thunder went up on his own, with the lantern between his teeth.||
@@ -244,10 +244,10 @@ export const PAGES = {
       - **Three or four.** ||The last wagon lost a wheel at the edge. Nobody is hurt, but half of the salt went down the cliff. The village will have a hard winter, and will talk about you all the same.||
       - **Five or more.** ||The first wagon was already hanging over the edge when the light came. Lily jumped in time. She limps, laughs too loudly, and does not want to talk about it today.||
 
-      ## Magpie
+      ## Diana
       If she is alive, what happens to her is up to you.
-      - **Let her stay.** ||Benedicta needs two good knees up here. Magpie asks if the bed is the same one.||
-      - **Hand her over.** ||She goes down without a rope and without a word. Pip, if he is around, carries her scarf.||
+      - **Let her stay.** ||Eleanor needs two good knees up here. Diana asks if the bed is the same one.||
+      - **Hand her over.** ||She goes down without a rope and without a word. Peter, if he is around, carries her scarf.||
       - **Let her go.** ||In the morning there is a small coin on the windowsill, and it was not there before.||
 
       Now read [[The way down]].
@@ -265,7 +265,7 @@ export const PAGES = {
       - The [[Lantern of the First Flame]] goes back to the crypt. The keeper was waiting for it.
       - Whoever lived through this reaches 2nd level: open the sheet and choose **Go up to level 2**.
       - To play this character in other stories, choose **Keep among my characters** on the sheet.
-      - Thunder stays with Benedicta. He walks you to the bridge, though, and there he sits until you are out of sight.
+      - Thunder stays with Eleanor. He walks you to the bridge, though, and there he sits until you are out of sight.
 
       ## Another night
       The story changes with the choices. ||Did you find out what was written in the book? Did you hear the password? Did the first keeper lower the sword? If any answer is no, there is still something up there.||
@@ -282,14 +282,14 @@ export const PAGES = {
 
       ||The mist of the pass is older than the road, and it likes to lead people astray. A hundred years ago the first keepers lit a flame that it cannot swallow, and swore to look after it. They still do: when the beacon goes out, they get up from their tombs.||
 
-      ||**Magpie** leads a gang of three. She wants to stop the salt wagons in the dark, take the cargo, and pay what she owes. She put out the lamp with a bucket of water and locked up the keeper. She has no idea that, without the light, the road goes over the cliff.||
+      ||**Diana** leads a gang of three. She wants to stop the salt wagons in the dark, take the cargo, and pay what she owes. She put out the lamp with a bucket of water and locked up the keeper. She has no idea that, without the light, the road goes over the cliff.||
 
-      ||She was here before. **Twenty years ago**, a girl lost in the mist followed the light to the door. Benedicta gave her soup, a bed, and a red scarf, and wrote it all down in the [[Book of the Watch]]. Magpie remembers the soup and the light, but she thought it was another tower.||
+      ||She was here before. **Twenty years ago**, a girl lost in the mist followed the light to the door. Eleanor gave her soup, a bed, and a red scarf, and wrote it all down in the [[Book of the Watch]]. Diana remembers the soup and the light, but she thought it was another tower.||
 
       ## Who is who
-      - ||**Benedicta**, the keeper, seventy. She talks to the dog as if he were the one in charge.||
-      - ||**Magpie**, thirty. Polite, tired, quick with the sword. She never wanted to hurt anyone.||
-      - ||**Bruno and Pip**, her gang. One plays dice badly, and the other sleeps on duty.||
+      - ||**Eleanor**, the keeper, seventy. She talks to the dog as if he were the one in charge.||
+      - ||**Diana**, thirty. Polite, tired, quick with the sword. She never wanted to hurt anyone.||
+      - ||**Bernard and Peter**, her gang. One plays dice badly, and the other sleeps on duty.||
       - ||**Thunder**, a [[Mastiff|mastiff]]. He is braver than he is smart, and he is very smart.||
 
       ## How to run it
@@ -308,7 +308,7 @@ export const PAGES = {
       - ||The hall: one [[Bandit|bandit]], and up to two more.||
       - ||The cellar: one [[Giant rat|rat]], and up to two more.||
       - ||The crypt: one [[Skeleton|skeleton]], and up to two more. The words on the wall stop all of them.||
-      - ||The lamp room: [[Magpie]], and up to two [[Bandit|bandits]]. If she puts the sword away, so do they.||
+      - ||The lamp room: [[Diana]], and up to two [[Bandit|bandits]]. If she puts the sword away, so do they.||
 
       ## With one player
       Use the rules under “A hero alone” in [[How to play alone]], and let the player command Thunder. With two or three players leave those rules out. Thunder still goes along, but only fights to protect whoever has fallen.

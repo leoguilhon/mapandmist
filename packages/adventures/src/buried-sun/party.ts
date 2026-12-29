@@ -6,7 +6,7 @@ import type { ReadyCharacter } from '../ready-campaign.js';
 /** Four people of the desert, of the first level, made with the SRD. */
 export const PARTY = inEachLanguage<readonly ReadyCharacter[]>((say) => [
   {
-    name: say('Kessra Deepwell', 'Kessra Poço-Fundo'),
+    name: 'Cassandra Rhodes',
     look: 'dragonborn-fighter',
     color: '#ff7d5c',
     sheet: {
@@ -64,7 +64,7 @@ export const PARTY = inEachLanguage<readonly ReadyCharacter[]>((say) => [
     spells: [],
   },
   {
-    name: say('Matias Fairrain', 'Matias Boa-Chuva'),
+    name: 'Matthew Fairchild',
     look: 'human-cleric',
     color: '#ffd166',
     sheet: {
@@ -125,7 +125,7 @@ export const PARTY = inEachLanguage<readonly ReadyCharacter[]>((say) => [
     ],
   },
   {
-    name: say('Tibbo Latch', 'Tibo Trinco'),
+    name: 'Simon Latham',
     look: 'gnome-rogue',
     color: '#5fe0a5',
     sheet: {
@@ -180,7 +180,7 @@ export const PARTY = inEachLanguage<readonly ReadyCharacter[]>((say) => [
     spells: [],
   },
   {
-    name: say('Amaris Farglass', 'Amaris Luneta'),
+    name: 'Iris Holloway',
     look: 'half-elf-wizard',
     color: '#c79bff',
     sheet: {

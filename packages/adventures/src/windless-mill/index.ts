@@ -46,7 +46,7 @@ export const WINDLESS_MILL = inEachLanguage<ReadyCampaign>((say, language) => ({
       tokens: [
         {
           creature: 'commoner',
-          name: say('Old Celeste', 'Dona Celeste'),
+          name: say('Old Cecily', 'Dona Cecily'),
           look: 'old-celeste',
           at: [21, 9],
         },
@@ -107,13 +107,13 @@ export const WINDLESS_MILL = inEachLanguage<ReadyCampaign>((say, language) => ({
         },
         {
           creature: 'commoner',
-          name: say('Tomas Rudd', 'Tomé Arruda'),
+          name: 'Thomas Rudd',
           look: 'tomas-rudd',
           at: [25, 5],
         },
         {
           creature: 'acolyte',
-          name: say('Brother Caldwell', 'Irmão Caldas'),
+          name: say('Brother Caldwell', 'Irmão Caldwell'),
           look: 'brother-caldwell',
           at: [5, 13],
         },
@@ -142,8 +142,8 @@ export const WINDLESS_MILL = inEachLanguage<ReadyCampaign>((say, language) => ({
           look: 'awakened-man',
           at: [18, 15],
         },
-        { creature: 'dust-mephit', name: say('Speck', 'Cisco'), at: [24, 13] },
-        { creature: 'dust-mephit', name: say('Chaff', 'Farelo'), at: [23, 10] },
+        { creature: 'dust-mephit', name: 'Flint', at: [24, 13] },
+        { creature: 'dust-mephit', name: 'Slate', at: [23, 10] },
       ],
       treasure: [
         { item: 'drawing-of-the-door', at: [6.05, 14], size: 0.5 },

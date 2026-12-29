@@ -47,14 +47,14 @@ export const DARK_BEACON = inEachLanguage<ReadyCampaign>((say, language) => ({
         [9, 18],
       ],
       tokens: [
-        { creature: 'mastiff', name: say('Thunder', 'Trovão'), at: [7, 17] },
-        { creature: 'bandit', name: say('Pip', 'Pio'), at: [2, 13] },
-        { creature: 'bandit', name: 'Bruno', at: [8, 5] },
+        { creature: 'mastiff', name: 'Thunder', at: [7, 17] },
+        { creature: 'bandit', name: 'Peter', at: [2, 13] },
+        { creature: 'bandit', name: 'Bernard', at: [8, 5] },
         { creature: 'bandit', at: [6, 4], hidden: true },
         { creature: 'bandit', at: [9, 7], hidden: true },
         {
           creature: 'commoner',
-          name: say('Benedicta', 'Benedita'),
+          name: 'Eleanor',
           look: 'keeper-benedicta',
           at: [18, 17],
         },

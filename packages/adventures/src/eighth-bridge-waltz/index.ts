@@ -50,13 +50,13 @@ export const EIGHTH_BRIDGE_WALTZ = inEachLanguage<ReadyCampaign>((say, language)
         tokens: [
           {
             creature: 'commoner',
-            name: say('Philippa', 'Filipa'),
+            name: 'Philippa',
             look: 'innkeeper-philippa',
             at: [6, 9],
           },
           {
             creature: 'commoner',
-            name: say('Crispin', 'Crispim'),
+            name: 'Crispin',
             look: 'lamplighter-crispin',
             at: [10, 11],
           },
@@ -78,20 +78,20 @@ export const EIGHTH_BRIDGE_WALTZ = inEachLanguage<ReadyCampaign>((say, language)
           },
           {
             creature: 'guard',
-            name: say('Sergeant Pike', 'Sargento Lança'),
+            name: say('Sergeant Pike', 'Sargento Pike'),
             look: 'sergeant-pike',
             at: [17, 10],
           },
           {
             creature: 'bandit',
-            name: say('Juniper', 'Jurema'),
+            name: 'Judith',
             look: 'pickpocket-juniper',
             at: [16, 7],
           },
           { creature: 'commoner', name: say('Flower seller', 'Vendedor de flores'), at: [17, 7] },
           {
             creature: 'acolyte',
-            name: say('Sister Clemence', 'Irmã Clemência'),
+            name: say('Sister Clemence', 'Irmã Clemence'),
             look: 'sister-clemence',
             at: [22, 5],
           },
@@ -117,7 +117,7 @@ export const EIGHTH_BRIDGE_WALTZ = inEachLanguage<ReadyCampaign>((say, language)
         treasure: [
           {
             item: 'backpack',
-            name: say('Crispin’s satchel', 'Bornal de Crispim'),
+            name: say('Crispin’s satchel', 'Bornal de Crispin'),
             at: [11, 11],
             inside: [healing(say), healing(say), { item: 'hooded-lantern' }],
           },
@@ -216,7 +216,7 @@ export const EIGHTH_BRIDGE_WALTZ = inEachLanguage<ReadyCampaign>((say, language)
         tokens: [
           {
             creature: 'commoner',
-            name: say('Isolde', 'Isolda'),
+            name: 'Isolde',
             look: 'machinist-isolde',
             at: [16, 5],
           },
@@ -290,13 +290,13 @@ export const EIGHTH_BRIDGE_WALTZ = inEachLanguage<ReadyCampaign>((say, language)
           { creature: 'lord-gloam', at: [18, 11] },
           {
             creature: 'commoner',
-            name: say('Cordelia', 'Cordélia'),
+            name: 'Cordelia',
             look: 'musician-cordelia',
             at: [21, 11],
           },
           {
             creature: 'commoner',
-            name: say('Crispin', 'Crispim'),
+            name: 'Crispin',
             look: 'lamplighter-crispin',
             at: [16, 13],
             hidden: true,
@@ -380,7 +380,7 @@ export const EIGHTH_BRIDGE_WALTZ = inEachLanguage<ReadyCampaign>((say, language)
           { creature: 'lord-gloam', at: [24, 8] },
           {
             creature: 'commoner',
-            name: say('Cordelia', 'Cordélia'),
+            name: 'Cordelia',
             look: 'musician-cordelia',
             at: [28, 9],
           },

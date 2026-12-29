@@ -74,7 +74,7 @@ export const CREATURES = inEachLanguage<readonly ReadyCreature[]>((say) => [
   },
   {
     id: 'king-ozmereth',
-    name: say('King Ozmereth', 'Rei Ozmereth'),
+    name: say('King Osmund', 'Rei Osmund'),
     color: '#ffd166',
     statBlock: {
       ...newStatBlock(),
@@ -108,15 +108,15 @@ export const CREATURES = inEachLanguage<readonly ReadyCreature[]>((say) => [
         {
           name: say('The King Who Drinks', 'O Rei Que Bebe'),
           text: say(
-            'At the start of his turn, Ozmereth regains 10 hit points. He dies only if he starts his turn with 0 hit points and doesn’t regain any.',
-            'No começo do seu turno, Ozmereth recupera 10 pontos de vida. Ele só morre se começar o turno com 0 pontos de vida e não recuperar nenhum.',
+            'At the start of his turn, Osmund regains 10 hit points. He dies only if he starts his turn with 0 hit points and doesn’t regain any.',
+            'No começo do seu turno, Osmund recupera 10 pontos de vida. Ele só morre se começar o turno com 0 pontos de vida e não recuperar nenhum.',
           ),
         },
         {
           name: say('The King Who Must Set', 'O Rei Que Precisa se Pôr'),
           text: say(
-            'While the Sun Disc has its rim and sunlight falls on it, Ozmereth regains no hit points, loses his resistances, and can’t leave the island. The first time this happens in a fight, he is also stunned until the end of his next turn.',
-            'Enquanto o Disco do Sol tiver a sua borda e a luz do sol cair nele, Ozmereth não recupera pontos de vida, perde as resistências e não pode sair da ilha. Na primeira vez que isso acontece em uma luta, ele também fica atordoado até o fim do seu próximo turno.',
+            'While the Sun Disc has its rim and sunlight falls on it, Osmund regains no hit points, loses his resistances, and can’t leave the island. The first time this happens in a fight, he is also stunned until the end of his next turn.',
+            'Enquanto o Disco do Sol tiver a sua borda e a luz do sol cair nele, Osmund não recupera pontos de vida, perde as resistências e não pode sair da ilha. Na primeira vez que isso acontece em uma luta, ele também fica atordoado até o fim do seu próximo turno.',
           ),
         },
       ],
@@ -124,8 +124,8 @@ export const CREATURES = inEachLanguage<readonly ReadyCreature[]>((say) => [
         {
           name: say('Multiattack', 'Ataques Múltiplos'),
           text: say(
-            'Ozmereth makes two attacks with his golden sickle. He can use Royal Stare in place of one of them.',
-            'Ozmereth faz dois ataques com a foice de ouro. Pode usar Olhar Real no lugar de um deles.',
+            'Osmund makes two attacks with his golden sickle. He can use Royal Stare in place of one of them.',
+            'Osmund faz dois ataques com a foice de ouro. Pode usar Olhar Real no lugar de um deles.',
           ),
         },
         {
@@ -138,42 +138,42 @@ export const CREATURES = inEachLanguage<readonly ReadyCreature[]>((say) => [
         {
           name: say('Royal Stare', 'Olhar Real'),
           text: say(
-            'One creature within 60 feet that can see Ozmereth must succeed on a DC 15 Wisdom saving throw or be frightened of him until the end of his next turn. Whoever succeeds is immune to his stare for 24 hours.',
-            'Uma criatura a até 18 m que consiga ver Ozmereth deve passar em uma salvaguarda de Sabedoria CD 15 ou fica amedrontada por ele até o fim do próximo turno dele. Quem passa fica imune a esse olhar por 24 horas.',
+            'One creature within 60 feet that can see Osmund must succeed on a DC 15 Wisdom saving throw or be frightened of him until the end of his next turn. Whoever succeeds is immune to his stare for 24 hours.',
+            'Uma criatura a até 18 m que consiga ver Osmund deve passar em uma salvaguarda de Sabedoria CD 15 ou fica amedrontada por ele até o fim do próximo turno dele. Quem passa fica imune a esse olhar por 24 horas.',
           ),
         },
         {
           name: say('Thirst (Recharge 5–6)', 'Sede (Recarga 5–6)'),
           text: say(
-            'Ozmereth breathes in. Each creature of his choice within 30 feet must make a DC 15 Constitution saving throw, taking 22 (4d10) necrotic damage on a failed save, or half as much damage on a successful one.',
-            'Ozmereth puxa o ar. Cada criatura que ele escolher a até 9 m deve fazer uma salvaguarda de Constituição CD 15. Sofre 22 (4d10) de dano necrótico se falhar, ou metade se passar.',
+            'Osmund breathes in. Each creature of his choice within 30 feet must make a DC 15 Constitution saving throw, taking 22 (4d10) necrotic damage on a failed save, or half as much damage on a successful one.',
+            'Osmund puxa o ar. Cada criatura que ele escolher a até 9 m deve fazer uma salvaguarda de Constituição CD 15. Sofre 22 (4d10) de dano necrótico se falhar, ou metade se passar.',
           ),
         },
       ],
       legendaryIntro: say(
-        'Ozmereth can take 2 legendary actions, choosing from the options below. He can use only one at a time and only at the end of another creature’s turn. He regains them at the start of his turn.',
-        'Ozmereth pode realizar 2 ações lendárias, escolhidas entre as opções abaixo. Só pode usar uma por vez, e só no fim do turno de outra criatura. Recupera todas no começo do seu turno.',
+        'Osmund can take 2 legendary actions, choosing from the options below. He can use only one at a time and only at the end of another creature’s turn. He regains them at the start of his turn.',
+        'Osmund pode realizar 2 ações lendárias, escolhidas entre as opções abaixo. Só pode usar uma por vez, e só no fim do turno de outra criatura. Recupera todas no começo do seu turno.',
       ),
       legendary: [
         {
           name: say('Royal Pace', 'Passo Real'),
           text: say(
-            'Ozmereth moves up to half his speed without provoking opportunity attacks.',
-            'Ozmereth se move até metade do deslocamento sem provocar ataques de oportunidade.',
+            'Osmund moves up to half his speed without provoking opportunity attacks.',
+            'Osmund se move até metade do deslocamento sem provocar ataques de oportunidade.',
           ),
         },
         {
           name: say('Order', 'Ordem'),
           text: say(
-            'One zombie that can hear Ozmereth moves up to its speed and makes one attack.',
-            'Um zumbi que consiga ouvir Ozmereth se move até o seu deslocamento e faz um ataque.',
+            'One zombie that can hear Osmund moves up to its speed and makes one attack.',
+            'Um zumbi que consiga ouvir Osmund se move até o seu deslocamento e faz um ataque.',
           ),
         },
         {
           name: say('Breath of Dust (Costs 2 Actions)', 'Sopro de Poeira (Custa 2 Ações)'),
           text: say(
-            'A gust hits one mirror within 60 feet that Ozmereth can see. The mirror swings away, and the light is lost until someone sets it right.',
-            'Uma rajada acerta um espelho a até 18 m que Ozmereth veja. O espelho gira, e a luz se perde até alguém acertá-lo de novo.',
+            'A gust hits one mirror within 60 feet that Osmund can see. The mirror swings away, and the light is lost until someone sets it right.',
+            'Uma rajada acerta um espelho a até 18 m que Osmund veja. O espelho gira, e a luz se perde até alguém acertá-lo de novo.',
           ),
         },
       ],

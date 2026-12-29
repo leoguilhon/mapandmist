@@ -39,17 +39,17 @@ export const DROWNED_CAPTAIN = inEachLanguage<ReadyCampaign>((say, language) => 
         [13, 10],
       ],
       tokens: [
-        { creature: 'commoner', name: say('Dot', 'Dora'), look: 'dot-brine', at: [11, 3] },
+        { creature: 'commoner', name: 'Josephine', look: 'dot-brine', at: [11, 3] },
         {
           creature: 'spy',
-          name: say('Silas Finch', 'Silas Tordo'),
+          name: 'Silas Finch',
           look: 'silas-finch',
           at: [12, 5],
         },
-        { creature: 'commoner', name: say('Percival Knott', 'Porfírio Nó'), at: [10, 5] },
+        { creature: 'commoner', name: 'Percival Norton', at: [10, 5] },
         {
           creature: 'commoner',
-          name: say('Ottilie', 'Otília'),
+          name: 'Charlotte',
           look: 'ottilie-marsh',
           at: [15, 9],
         },
@@ -74,7 +74,7 @@ export const DROWNED_CAPTAIN = inEachLanguage<ReadyCampaign>((say, language) => 
       treasure: [
         {
           item: 'iron-pot',
-          name: say('Dot’s best pot', 'A melhor panela da Dora'),
+          name: say('Josephine’s best pot', 'A melhor panela da Josephine'),
           ...{ at: [10.2, 17.6], size: 0.5, hidden: true },
         },
         { item: 'tithe-coin', at: [27.2, 7.6], size: 0.5, hidden: true },
@@ -94,17 +94,17 @@ export const DROWNED_CAPTAIN = inEachLanguage<ReadyCampaign>((say, language) => 
         [3, 12],
       ],
       tokens: [
-        { creature: 'bandit', name: say('Moll', 'Mara'), at: [17, 6] },
+        { creature: 'bandit', name: 'Marion', at: [17, 6] },
         { creature: 'bandit', at: [19, 6] },
-        { creature: 'bandit', name: say('Beans', 'Feijão'), at: [14, 7] },
-        { creature: 'thug', name: say('Big Sorrel', 'Alazã'), at: [29, 7] },
+        { creature: 'bandit', name: 'Benson', at: [14, 7] },
+        { creature: 'thug', name: 'Bridget', at: [29, 7] },
         { creature: 'bandit', at: [26, 4] },
         { creature: 'bandit', at: [28, 4] },
-        { creature: 'merfolk', name: 'Sael', at: [20, 15] },
+        { creature: 'merfolk', name: 'Samuel', at: [20, 15] },
         { creature: 'giant-octopus', at: [23, 16] },
         {
           creature: 'spy',
-          name: say('Silas Finch', 'Silas Tordo'),
+          name: 'Silas Finch',
           look: 'silas-finch',
           at: [31, 11],
         },
@@ -146,7 +146,7 @@ export const DROWNED_CAPTAIN = inEachLanguage<ReadyCampaign>((say, language) => 
       tokens: [
         {
           creature: 'commoner',
-          name: say('Ottilie', 'Otília'),
+          name: 'Charlotte',
           look: 'ottilie-marsh',
           at: [3, 14],
         },
@@ -154,7 +154,7 @@ export const DROWNED_CAPTAIN = inEachLanguage<ReadyCampaign>((say, language) => 
         { creature: 'commoner', name: say('Sailor', 'Marinheira'), at: [21, 14] },
         {
           creature: 'bandit-captain',
-          name: say('Red Nan', 'Nana Rubra'),
+          name: 'Anne Redmond',
           look: 'red-nan',
           at: [12, 5],
         },
@@ -162,7 +162,7 @@ export const DROWNED_CAPTAIN = inEachLanguage<ReadyCampaign>((say, language) => 
         { creature: 'bandit', at: [16, 7] },
         { creature: 'bandit', at: [19, 7] },
         { creature: 'bandit', at: [23, 3] },
-        { creature: 'thug', name: say('Hook', 'Gancho'), at: [15, 3] },
+        { creature: 'thug', name: 'Hawke', at: [15, 3] },
       ],
       treasure: [
         { item: 'spyglass', at: [8.6, 6.3], size: 0.5 },
@@ -191,14 +191,14 @@ export const DROWNED_CAPTAIN = inEachLanguage<ReadyCampaign>((say, language) => 
       tokens: [
         { creature: 'harpy', at: [4, 5], hidden: true },
         { creature: 'harpy', at: [8, 3], hidden: true },
-        { creature: 'lizardfolk', name: 'Kessith', at: [19, 6] },
+        { creature: 'lizardfolk', name: 'Naomi', at: [19, 6] },
         { creature: 'lizardfolk', at: [22, 6] },
         { creature: 'lizardfolk', at: [24, 7] },
         { creature: 'lizardfolk', at: [15, 8] },
         { creature: 'lizardfolk', at: [14, 12] },
         {
           creature: 'commoner',
-          name: say('Old Wick', 'Velho Pavio'),
+          name: say('Old Warwick', 'Velho Warwick'),
           look: 'old-wick',
           at: [19, 17],
         },
@@ -241,7 +241,7 @@ export const DROWNED_CAPTAIN = inEachLanguage<ReadyCampaign>((say, language) => 
         { creature: 'sahuagin', at: [19, 9] },
         { creature: 'sahuagin', at: [15, 12] },
         { creature: 'sahuagin', at: [19, 12] },
-        { creature: 'merfolk', name: 'Ondra', at: [17, 3] },
+        { creature: 'merfolk', name: 'Adela', at: [17, 3] },
         { creature: 'merfolk', at: [15, 4] },
         { creature: 'merfolk', at: [18, 4] },
         { creature: 'sahuagin-tidecaller', at: [31, 10] },
@@ -249,7 +249,7 @@ export const DROWNED_CAPTAIN = inEachLanguage<ReadyCampaign>((say, language) => 
         { creature: 'sahuagin', at: [28, 13] },
         {
           creature: 'ghost',
-          name: say('Hester Hale', 'Ester Valente'),
+          name: 'Hester Hale',
           look: 'hester-hale',
           at: [29, 19],
           hidden: true,
@@ -295,7 +295,7 @@ export const DROWNED_CAPTAIN = inEachLanguage<ReadyCampaign>((say, language) => 
         { creature: 'zombie', name: say('Drowned', 'Afogado'), at: [28, 20] },
         { creature: 'commoner', name: say('Prisoner', 'Prisioneiro'), at: [15, 17] },
         { creature: 'commoner', name: say('Prisoner', 'Prisioneira'), at: [17, 19] },
-        { creature: 'commoner', name: say('Rose', 'Rosa'), at: [18, 20] },
+        { creature: 'commoner', name: 'Rose', at: [18, 20] },
       ],
       treasure: [
         // In the flour of the Fair Promise.

@@ -35,8 +35,8 @@ export const ITEMS = inEachLanguage<readonly ReadyOwnItem[]>((say) => [
       ...newItem(),
       name: say('Receipt for Bronze', 'Recibo do Bronze'),
       text: say(
-        '“For Secretary Hush: one new drum for the orchestra, four thousand pins, set by hand, after the old score he brought. The last page is missing. He says, play it without. The bronze is his own, old, and smells of river. Left over: bronze for three nails. Edgar has made them for you, Crispin. Wear them, and one day I will tell you why. — I. C.”',
-        '“Para o Secretário Sossego: um cilindro novo para a orquestra, quatro mil pinos, postos à mão, pela partitura velha que ele trouxe. Falta a última página. Ele diz para tocar sem ela. O bronze é dele, velho, e cheira a rio. Sobra: bronze para três pregos. Edgar fez os três para você, Crispim. Use, e um dia eu conto por quê. — I. R.”',
+        '“For Secretary Blackwood: one new drum for the orchestra, four thousand pins, set by hand, after the old score he brought. The last page is missing. He says, play it without. The bronze is his own, old, and smells of river. Left over: bronze for three nails. Edgar has made them for you, Crispin. Wear them, and one day I will tell you why. — I. M.”',
+        '“Para o Secretário Blackwood: um cilindro novo para a orquestra, quatro mil pinos, postos à mão, pela partitura velha que ele trouxe. Falta a última página. Ele diz para tocar sem ela. O bronze é dele, velho, e cheira a rio. Sobra: bronze para três pregos. Edgar fez os três para você, Crispin. Use, e um dia eu conto por quê. — I. M.”',
       ),
     },
   },
@@ -47,8 +47,8 @@ export const ITEMS = inEachLanguage<readonly ReadyOwnItem[]>((say) => [
       ...newItem(),
       name: say('Charter of the Eighth Bridge', 'Carta da Oitava Ponte'),
       text: say(
-        '“1. Nobody crosses without paying. 2. The toll is one copper, for rich and poor. 3. Whoever has paid may leave whenever they like. 4. When the music is over, everybody goes home, the host included.” Signed by a council that died long ago and, with a great flourish, by Lord Gloam.',
-        '“1. Ninguém atravessa sem pagar. 2. O pedágio é de um cobre, para ricos e pobres. 3. Quem pagou vai embora quando quiser. 4. Quando a música acaba, todos vão para casa, inclusive o anfitrião.” Assinam um conselho que morreu faz tempo e, com um floreio enorme, Dom Sereno.',
+        '“1. Nobody crosses without paying. 2. The toll is one copper, for rich and poor. 3. Whoever has paid may leave whenever they like. 4. When the music is over, everybody goes home, the host included.” Signed by a council that died long ago and, with a great flourish, by Lord Ravenshaw.',
+        '“1. Ninguém atravessa sem pagar. 2. O pedágio é de um cobre, para ricos e pobres. 3. Quem pagou vai embora quando quiser. 4. Quando a música acaba, todos vão para casa, inclusive o anfitrião.” Assinam um conselho que morreu faz tempo e, com um floreio enorme, Lorde Ravenshaw.',
       ),
     },
   },
@@ -94,7 +94,7 @@ export const ITEMS = inEachLanguage<readonly ReadyOwnItem[]>((say) => [
     item: {
       ...newItem(),
       ...{ category: 'wondrous', rarity: 'uncommon', weight: 0.5 },
-      name: say('Isolde’s Tuning Fork', 'Diapasão de Isolda'),
+      name: say('Isolde’s Tuning Fork', 'Diapasão de Isolde'),
       text: say(
         'Two steel prongs that never quite stop trembling, on a note that nobody can place. As an action, strike it: the undead within 30 feet that hear it can’t take actions on their next turn. It works once, and then it is only a fork.',
         'Dois dentes de aço que nunca param de tremer, em uma nota que ninguém sabe qual é. Com uma ação, bata nele: os mortos-vivos a até 9 m que o ouvirem não podem usar ações no próximo turno. Funciona uma vez, e depois é só um diapasão.',

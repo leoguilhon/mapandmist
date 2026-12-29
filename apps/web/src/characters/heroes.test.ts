@@ -10,15 +10,15 @@ const character = (id: string, changes: Partial<Character> = {}): Character => (
 });
 
 describe('choosing a character', () => {
-  const offered = character('Dandara', { offered: true });
+  const offered = character('Joanna', { offered: true });
   const own = character('Kira', { ownerId: 'me' });
-  const loose = character('Anselmo');
+  const loose = character('Anselm');
 
   it('shows a game master also those that are nobody’s', () => {
     const heroes = [heroOf(offered)];
     const everyone = [offered, own, loose];
-    expect(heroesFor(heroes, [own], false).map(({ id }) => id)).toEqual(['Dandara']);
-    expect(heroesFor(heroes, everyone, true).map(({ id }) => id)).toEqual(['Dandara', 'Anselmo']);
+    expect(heroesFor(heroes, [own], false).map(({ id }) => id)).toEqual(['Joanna']);
+    expect(heroesFor(heroes, everyone, true).map(({ id }) => id)).toEqual(['Joanna', 'Anselm']);
   });
 
   it('is asked of who has no character, once that is known', () => {

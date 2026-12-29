@@ -15,9 +15,9 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     chapter: BEFORE,
     title: 'A história em uma página',
     text: prose`
-      Há quarenta anos, o pirata **Baltasar Maré-Negra** estava morrendo de uma tosse. Ele levava um décimo de cada carga que encontrava, por isso o navio se chamava **O Dízimo**, e achou que a morte se pagava do mesmo jeito. Em uma ruína, em uma ilha que não está em carta nenhuma, encontrou algo que escuta: **o Fundo**. Ele não tem rosto e nunca fala. Responde com marés. O trato era simples: trinta vidas, entregues sobre a água, e ele não morreria nunca.
+      Há quarenta anos, o pirata **Balthazar Blacktide** estava morrendo de uma tosse. Ele levava um décimo de cada carga que encontrava, por isso o navio se chamava **O Dízimo**, e achou que a morte se pagava do mesmo jeito. Em uma ruína, em uma ilha que não está em carta nenhuma, encontrou algo que escuta: **o Fundo**. Ele não tem rosto e nunca fala. Responde com marés. O trato era simples: trinta vidas, entregues sobre a água, e ele não morreria nunca.
 
-      Ele pôs sonífero no rum da própria tripulação. A imediata, a arpoadora **Ester Valente**, não bebeu. Atravessou o capitão com o arpão, pregou-o no mastro grande, amarrou a linha no pulso e segurou enquanto o navio afundava. A conta saiu incompleta, então ele só ganhou metade do trato: não podia morrer e não podia viver. Ficou quarenta anos naquele mastro, no fundo do mar, acordado.
+      Ele pôs sonífero no rum da própria tripulação. A imediata, a arpoadora **Hester Hale**, não bebeu. Atravessou o capitão com o arpão, pregou-o no mastro grande, amarrou a linha no pulso e segurou enquanto o navio afundava. A conta saiu incompleta, então ele só ganhou metade do trato: não podia morrer e não podia viver. Ficou quarenta anos naquele mastro, no fundo do mar, acordado.
 
       Há nove meses, um mergulhador atrás de ouro arrancou o arpão.
 
@@ -52,7 +52,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       - quando recebem o arpão (5º).
 
       ## Mais ou menos gente
-      - Com três, tire uma criatura comum de cada luta e dê 100 pontos de vida ao Capitão Maré-Negra.
+      - Com três, tire uma criatura comum de cada luta e dê 100 pontos de vida ao Capitão Blacktide.
       - Com cinco, acrescente uma e dê 150 pontos de vida ao capitão. Há seis pérolas.
 
       ## Descanso e tempo
@@ -64,23 +64,23 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     title: 'Quem é quem',
     text: prose`
       ## Em Porto Gaivota
-      - **Dora Salmoura**, dona do Polvo Torto. Uma perna só, risada alta, paciência nenhuma. O tubarão que levou a outra perna está pendurado em cima da lareira. “Ainda está aí dentro”, diz ela, e dá um tapinha nele.
-      - **Porfírio Nó**, mestre do porto. Um homem magro com um livro grande. Anota tudo, porque assim as mãos param de tremer.
-      - **Otília Brejo**, sessenta anos, capitã da Mula Teimosa. Nove meses parada no porto com o porão cheio de cebolas. Conversa com o navio e dá bronca nele.
-      - **Guto Pepino**, cozinheiro da Boa Promessa. Está vivo porque cabe em um barril de conserva.
-      - **Silas Tordo**, vendedor de artigos para navios. Simpático, prestativo e de botas novas em uma cidade onde ninguém vende nada desde a primavera.
+      - **Josephine Byrne**, dona do Polvo Torto. Uma perna só, risada alta, paciência nenhuma. O tubarão que levou a outra perna está pendurado em cima da lareira. “Ainda está aí dentro”, diz ela, e dá um tapinha nele.
+      - **Percival Norton**, mestre do porto. Um homem magro com um livro grande. Anota tudo, porque assim as mãos param de tremer.
+      - **Charlotte Marsh**, sessenta anos, capitã da Mula Teimosa. Nove meses parada no porto com o porão cheio de cebolas. Conversa com o navio e dá bronca nele.
+      - **George Garner**, cozinheiro da Boa Promessa. Está vivo porque cabe em um barril de conserva.
+      - **Silas Finch**, vendedor de artigos para navios. Simpático, prestativo e de botas novas em uma cidade onde ninguém vende nada desde a primavera.
 
       ## No mar
-      - **Nana Rubra**, capitã do Tubarão Risonho. Uma pirata viva, com muito orgulho. Ela rouba as pessoas; não afoga ninguém.
-      - **Velho Pavio**, setenta anos, náufrago. Foi a segunda pessoa que se recusou a beber.
-      - **Kessith**, a mais velha do povo-lagarto da lagoa. Acha que Pavio é uma criança grande e não muito esperta, e gosta dele.
-      - **Sael** e **Ondra**, do povo do mar de Porto de Baixo: um mensageiro que caiu em uma rede e a anciã que o mandou.
-      - **Ushkaal, o Chama-Maré**, sacerdote dos sahuagins. Acha que o Fundo o ama.
+      - **Anne Redmond**, capitã do Tubarão Risonho. Uma pirata viva, com muito orgulho. Ela rouba as pessoas; não afoga ninguém.
+      - **Velho Warwick**, setenta anos, náufrago. Foi a segunda pessoa que se recusou a beber.
+      - **Naomi**, a mais velha do povo-lagarto da lagoa. Acha que Warwick é uma criança grande e não muito esperta, e gosta dele.
+      - **Samuel** e **Adela**, do povo do mar de Porto de Baixo: um mensageiro que caiu em uma rede e a anciã que o mandou.
+      - **Uriah, o Chama-Maré**, sacerdote dos sahuagins. Acha que o Fundo o ama.
 
       ## A bordo do Dízimo
-      - **Capitão Maré-Negra**. Educado, cansado e sem vergonha nenhuma. Chama as pessoas de “cabeças”, e está falando de um número.
+      - **Capitão Blacktide**. Educado, cansado e sem vergonha nenhuma. Chama as pessoas de “cabeças”, e está falando de um número.
       - **O Contador**, que faz a conta. Em vida era trapaceiro, e desde então tem que ser exato.
-      - **Ester Valente**, a imediata, que está em outro lugar. Ela ainda está segurando a linha.
+      - **Hester Hale**, a imediata, que está em outro lugar. Ela ainda está segurando a linha.
     `,
   },
   sea: {
@@ -113,17 +113,17 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     text: prose`
       > A taverna tem um pé no cais e outro no mar. O chão range como um convés. Em cima da lareira há um tubarão empalhado, comprido como uma mesa, com cara de muito satisfeito. São trinta marinheiros no salão, e nenhum está brindando a nada. “Sentem”, diz a dona, batendo a perna de pau no chão. “Vocês são os primeiros a **entrar** nesta cidade desde a primavera. A sopa está quente. Não perguntem o que tem nela.”
 
-      Dora junta os desconhecidos na mesa do meio para só ter que andar uma vez. Deixe cada jogador dizer como é o seu personagem e por que veio a um porto de onde nenhum navio sai.
+      Josephine junta os desconhecidos na mesa do meio para só ter que andar uma vez. Deixe cada jogador dizer como é o seu personagem e por que veio a um porto de onde nenhum navio sai.
 
       ## Coisas que podem acontecer
       - Um marinheiro aposta 2 po que ninguém consegue pôr a mão na boca do tubarão e deixar lá enquanto ele conta uma história. Salvaguarda de Sabedoria CD 10. O tubarão não faz nada. A história é muito boa.
-      - [[Plebeu|Otília Brejo]] está perdendo no baralho para ela mesma. Pergunta se alguém quer comprar cebola. Ela tem quatro toneladas.
-      - [[Espião|Silas Tordo]] paga uma rodada para o grupo e pergunta, com toda a gentileza, onde estão hospedados e por quanto tempo.
-      - [[Plebeu|Porfírio Nó]] entra, vai até a lousa atrás do balcão e apaga um nome: Boa Promessa, quatro tripulantes. Todos tiram o chapéu.
+      - [[Plebeu|Charlotte Marsh]] está perdendo no baralho para ela mesma. Pergunta se alguém quer comprar cebola. Ela tem quatro toneladas.
+      - [[Espião|Silas Finch]] paga uma rodada para o grupo e pergunta, com toda a gentileza, onde estão hospedados e por quanto tempo.
+      - [[Plebeu|Percival Norton]] entra, vai até a lousa atrás do balcão e apaga um nome: Boa Promessa, quatro tripulantes. Todos tiram o chapéu.
 
       Se alguém perguntar da lousa, o salão responde aos pedaços. Use [[O que se diz no balcão]].
 
-      Quando a conversa esfriar, vem um estrondo de baixo do assoalho e, depois, um berro de pura raiva da cozinha. “Minha PANELA!” Dora sai com uma concha na mão. “Levaram minha panela! **Dez peças de ouro** e cama de graça para quem trouxer de volta!” Siga para [[2. Uma coisa embaixo do píer]].
+      Quando a conversa esfriar, vem um estrondo de baixo do assoalho e, depois, um berro de pura raiva da cozinha. “Minha PANELA!” Josephine sai com uma concha na mão. “Levaram minha panela! **Dez peças de ouro** e cama de graça para quem trouxer de volta!” Siga para [[2. Uma coisa embaixo do píer]].
     `,
   },
   bar: {
@@ -134,12 +134,12 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
 
       - “Nove barcos em nove meses. Sempre na lua nova, sempre com névoa. Nenhum destroço, nenhum corpo, nem uma tábua.”
       - “É O Dízimo. Meu pai viu, no tempo dele. Dez riscos na bandeira, um cortado. Afundou há quarenta anos, então não venha me dizer o que eu vi.”
-      - “O Maré-Negra sempre levava um décimo. Minha avó dizia que era o único ladrão honesto da costa. Aí, um ano, ele levou tudo.”
-      - “Eles não vêm à terra. O velho Brandão correu praia acima, e eles ficaram parados na arrebentação, olhando para ele. Hoje ele vende chapéu. Longe do mar.”
+      - “O Blacktide sempre levava um décimo. Minha avó dizia que era o único ladrão honesto da costa. Aí, um ano, ele levou tudo.”
+      - “Eles não vêm à terra. O velho Brandon correu praia acima, e eles ficaram parados na arrebentação, olhando para ele. Hoje ele vende chapéu. Longe do mar.”
       - “Tinha uma luz. Lá no penhasco, no fim da tarde. Verde, que nem olho de gato. Minha mulher diz que eu estava bêbado. Estava, mas era verde.”
       - “Pergunte quem está bem de vida. Vai. Olhe para os pés das pessoas.”
 
-      Tudo isso é verdade. A última é de um sapateiro, que não vende um par de botas desde a primavera e reparou que Silas Tordo está usando umas novas.
+      Tudo isso é verdade. A última é de um sapateiro, que não vende um par de botas desde a primavera e reparou que Silas Finch está usando umas novas.
 
       ## Se falarem com Silas agora
       Ele vende corda, piche e óleo de lamparina, e tem pena de todo mundo. Sabedoria (Intuição) CD 13: ele pergunta quanta gente há em cada navio, e não tem curiosidade por mais nada. Vai embora cedo, “antes da névoa”. Hoje não há motivo nenhum para esperar névoa.
@@ -157,7 +157,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       É a primeira, então pegue leve. O caranguejo agarra um tornozelo e puxa para a água. Quando dois caírem, os outros vão embora, de lado.
 
       - O caranguejo da panela tem CA 19, não vê para onde vai e soa como um gongo quando é acertado. Duas pessoas tiram a panela com um teste de Força CD 12.
-      - Um balde de peixe da cozinha faz com que eles se esqueçam de todo mundo por uma rodada. Dora joga da janela, se alguém gritar pedindo.
+      - Um balde de peixe da cozinha faz com que eles se esqueçam de todo mundo por uma rodada. Josephine joga da janela, se alguém gritar pedindo.
       - As redes em cima das pedras seguram um caranguejo até ele se soltar, o que gasta o turno inteiro dele.
 
       ## O que mais há ali
@@ -175,7 +175,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     text: prose`
       > Um barril grande bate no último poste do píer. Cheira a vinagre. Quando vocês encostam nele, uma voz lá dentro diz: “Tem gente!”
 
-      Revele o barril. Dentro há noventa pepinos em conserva e [[Plebeu|Guto Pepino]], cozinheiro da Boa Promessa. Ele entrou quando a névoa chegou, e está lá desde ontem à noite. É educado, está verde e duro como uma tábua: não consegue andar.
+      Revele o barril. Dentro há noventa pepinos em conserva e [[Plebeu|George Garner]], cozinheiro da Boa Promessa. Ele entrou quando a névoa chegou, e está lá desde ontem à noite. É educado, está verde e duro como uma tábua: não consegue andar.
 
       Dê ao grupo um minuto com ele. Depois, uma coisa molhada se agarra ao píer.
 
@@ -184,14 +184,14 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       Três afogados, que lutam como [[Zumbi|zumbis]]. Revele um por vez, um a cada rodada.
 
       ## A luta
-      Eles só querem Guto. Passam direto por quem não está no caminho e batem em quem os segura. Quando dois deles chegam ao barril, começam a rolá-lo para fora do píer.
+      Eles só querem George. Passam direto por quem não está no caminho e batem em quem os segura. Quando dois deles chegam ao barril, começam a rolá-lo para fora do píer.
 
-      - **Eles param na beira das tábuas.** Se Guto chegar às pedras do cais, eles ficam em fila, contam Guto mais uma vez e se deixam cair de costas na água. Não explique. Deixe os jogadores tentarem.
+      - **Eles param na beira das tábuas.** Se George chegar às pedras do cais, eles ficam em fila, contam George mais uma vez e se deixam cair de costas na água. Não explique. Deixe os jogadores tentarem.
       - O barril rola: uma ação e um teste de Força (Atletismo) CD 10 o levam 9 m. Ele passa muito bem por cima de zumbis: 2d6 de dano, e eles caem no chão.
       - Dá para enganar a conta. Se outra pessoa entrar no barril, os afogados levam essa pessoa no lugar dele, e ficam muito confusos no meio da baía.
 
       ## Se der errado
-      Os afogados não matam. Carregam as pessoas para a água, e Dora aparece com um croque e todos os fregueses. Se levarem Guto, ele volta à tona uma hora depois: boia bem demais. O que importa é o que ele viu.
+      Os afogados não matam. Carregam as pessoas para a água, e Josephine aparece com um croque e todos os fregueses. Se levarem George, ele volta à tona uma hora depois: boia bem demais. O que importa é o que ele viu.
 
       Debaixo da língua de cada um deles há uma [[Moeda do Dízimo]]. Revele a que ficou no píer.
     `,
@@ -200,23 +200,23 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     chapter: INN,
     title: 'A cadeira vazia',
     text: prose`
-      Guto ganha um cobertor, um conhaque e a cadeira perto do fogo. Ele conta bem, porque ficou ensaiando no barril.
+      George ganha um cobertor, um conhaque e a cadeira perto do fogo. Ele conta bem, porque ficou ensaiando no barril.
 
       > “A gente viu uma luz verde no penhasco, e o capitão disse: ótimo, é o porto. Não era. Aí veio a névoa. Aí um navio do lado, sem barulho nenhum, e um cavalheiro de casaco fino que nos desejou boa noite. Não mataram ninguém. Eles nos **contaram**. E ele disse para um magro com um ábaco: ‘Deu trinta?’ E o magro disse: ‘Vinte e nove, senhor. Tem um nos pepinos.’”
 
       ## O que o salão conclui
-      - As tripulações estão vivas, ou estavam ontem à noite. Guto ouviu gente cantando lá embaixo, mal, só para irritar o cavalheiro.
+      - As tripulações estão vivas, ou estavam ontem à noite. George ouviu gente cantando lá embaixo, mal, só para irritar o cavalheiro.
       - Eles não podem vir à terra. É por isso que ele ainda está aqui.
       - Alguém acende aquela lanterna, e não são os mortos. Morto não sobe penhasco.
 
-      Porfírio Nó abre o livro. Daqui a vinte e oito dias há outra lua nova, a décima, e ainda restam sete barcos no porto. Ele oferece **100 po agora**, do dinheiro do porto, e mais 400 se os navios puderem voltar a sair. Otília Brejo diz que quem lhe der alguém para perseguir pode levar a Mula, com ela a bordo, e as cebolas.
+      Percival Norton abre o livro. Daqui a vinte e oito dias há outra lua nova, a décima, e ainda restam sete barcos no porto. Ele oferece **100 po agora**, do dinheiro do porto, e mais 400 se os navios puderem voltar a sair. Charlotte Marsh diz que quem lhe der alguém para perseguir pode levar a Mula, com ela a bordo, e as cebolas.
 
-      Uma cadeira da mesa grande continua vazia. Dora é a primeira a reparar. “Cadê o Tordo?” Ele saiu pela porta dos fundos quando Guto disse a palavra lanterna.
+      Uma cadeira da mesa grande continua vazia. Josephine é a primeira a reparar. “Cadê o Finch?” Ele saiu pela porta dos fundos quando George disse a palavra lanterna.
 
       ## Para onde agora
-      - A loja de Silas Tordo está trancada e foi esvaziada às pressas. Na lareira há meia tábua de marés, com as marés baixas sublinhadas.
+      - A loja de Silas Finch está trancada e foi esvaziada às pressas. Na lareira há meia tábua de marés, com as marés baixas sublinhadas.
       - Um menino o viu pegar o caminho do penhasco com um saco nas costas.
-      - Guto sabe exatamente de que lado vinha a luz verde. Cozinheiro olha muito por janela pequena.
+      - George sabe exatamente de que lado vinha a luz verde. Cozinheiro olha muito por janela pequena.
 
       Todos sobem para o **2º nível** quando partem. Siga para [[O caminho do penhasco]].
     `,
@@ -237,10 +237,10 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
 
       ## Duas entradas
       - **Pela escada.** Ela acaba no salão grande, perto da fogueira: é rápido e discreto, mas há gente sentada ali. Destreza (Furtividade) CD 12, com vantagem enquanto o vento assobia. Ponha os tokens do grupo no pé da escada.
-      - **Pelo mar.** Otília empresta um barco a remo. A boca só dá passagem na maré baixa, e os remos fazem barulho. Comece no lado oeste do mapa.
+      - **Pelo mar.** Charlotte empresta um barco a remo. A boca só dá passagem na maré baixa, e os remos fazem barulho. Comece no lado oeste do mapa.
 
       ## Uma terceira pessoa no caminho
-      Uma pastora de cabras chamada Tina vende queijo aos contrabandistas. Por uma peça de prata, ela conta quantos são (sete, “e o seu Tordo, que não paga”) e que há “um homem-peixe” no poço, que chora de noite. Ela quer que o soltem. Pode segurar a escada ou gritar lá para baixo que a alfândega está chegando, o que for mais engraçado.
+      Uma pastora de cabras chamada Tina vende queijo aos contrabandistas. Por uma peça de prata, ela conta quantos são (sete, “e o seu Finch, que não paga”) e que há “um homem-peixe” no poço, que chora de noite. Ela quer que o soltem. Pode segurar a escada ou gritar lá para baixo que a alfândega está chegando, o que for mais engraçado.
     `,
   },
   mouth: {
@@ -249,17 +249,17 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     text: prose`
       > O mar entra no penhasco por uma fenda, inspira, expira e assobia. Lá dentro há um atracadouro com dois barcos, uma fogueira e cheiro de peixe frito. Alguém está perdendo nos dados e reclamando disso.
 
-      Três [[Bandido|bandidos]] em volta do fogo: Mara, o irmão dela e um homem que chamam de Feijão. Não são cruéis. Descarregam caixas por dinheiro, e mandaram que não perguntassem da lanterna.
+      Três [[Bandido|bandidos]] em volta do fogo: Marion, o irmão dela e um homem que chamam de Benson. Não são cruéis. Descarregam caixas por dinheiro, e mandaram que não perguntassem da lanterna.
 
       ## Como passar
       - **Em silêncio.** A parede norte fica na sombra até o depósito. Destreza (Furtividade) CD 13 para passar pela fogueira.
       - **Com barulho.** Um deles corre pela ponte para avisar o depósito, a menos que alguém o segure. A ponte são duas tábuas molhadas: Destreza CD 11 para quem correr nela, ou cai no canal, que puxa para o poço.
-      - **Com conversa.** Eles acham que os afogados são só história. Uma [[Moeda do Dízimo]] em cima da mesa muda isso na hora: Carisma (Persuasão) CD 11, e vão embora em um dos barcos. Mara conta o que sabe: Silas está no escritório, atrás do depósito, “arrumando as botas na mala”.
+      - **Com conversa.** Eles acham que os afogados são só história. Uma [[Moeda do Dízimo]] em cima da mesa muda isso na hora: Carisma (Persuasão) CD 11, e vão embora em um dos barcos. Marion conta o que sabe: Silas está no escritório, atrás do depósito, “arrumando as botas na mala”.
 
       Se a luta for mal para eles, pulam na água e saem nadando. Se o grupo perder, acorda amarrado na sala baixa, ao sul do atracadouro. Veja [[Como a maré sobe]].
 
       ## A sala baixa
-      Há peixes pendurados para secar, e alguém que ficou ali tempo demais. Os ossos perto da parede usam um cinto de mergulhador, e um tornozelo está acorrentado. Chamava-se **Lourenço**, e queria mais dinheiro para ficar calado. No cinto está o [[Caderno do Mergulhador]], em pano encerado. É a coisa mais importante da caverna: revele quando revistarem os ossos.
+      Há peixes pendurados para secar, e alguém que ficou ali tempo demais. Os ossos perto da parede usam um cinto de mergulhador, e um tornozelo está acorrentado. Chamava-se **Lawrence**, e queria mais dinheiro para ficar calado. No cinto está o [[Caderno do Mergulhador]], em pano encerado. É a coisa mais importante da caverna: revele quando revistarem os ossos.
     `,
   },
   tide: {
@@ -282,7 +282,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       > O assobio da caverna muda. Era uma música, e agora é uma nota só, comprida, cada vez mais aguda.
 
       ## Se estiverem presos
-      Eles acordam com três moedas sobrando e as suas coisas no salão de cima. A corrente tem um cadeado (Destreza com ferramentas de ladrão CD 13), a argola na parede está enferrujada (Força CD 15, duas pessoas podem tentar juntas), e a faca de Lourenço continua embaixo dos ossos. É um lugar ruim para estar, mas não é o fim.
+      Eles acordam com três moedas sobrando e as suas coisas no salão de cima. A corrente tem um cadeado (Destreza com ferramentas de ladrão CD 13), a argola na parede está enferrujada (Força CD 15, duas pessoas podem tentar juntas), e a faca de Lawrence continua embaixo dos ossos. É um lugar ruim para estar, mas não é o fim.
 
       Diga em voz alta quantas moedas restam sempre que isso mudar. Em segredo não tem graça.
     `,
@@ -293,19 +293,19 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     text: prose`
       > Três degraus acima, a caverna é seca e quase aconchegante. Há camas, uma mesa, uma vela em uma garrafa. E há caixas até o teto, caixas demais, de lugares demais.
 
-      Dois [[Bandido|bandidos]] e uma [[Capanga|capanga]] chamada **Alazã**, que guarda a porta do escritório. Se o barulho na fogueira foi alto, eles viraram a mesa e esperam atrás dela: meia cobertura para eles.
+      Dois [[Bandido|bandidos]] e uma [[Capanga|capanga]] chamada **Bridget**, que guarda a porta do escritório. Se o barulho na fogueira foi alto, eles viraram a mesa e esperam atrás dela: meia cobertura para eles.
 
       ## A luta
-      Alazã luta na porta e não sai dali. Os bandidos jogam coisas das prateleiras: quase sempre louça, uma vez, sem querer, uma lamparina. Quando Alazã cai, ou é convencida, os outros desistem.
+      Bridget luta na porta e não sai dali. Os bandidos jogam coisas das prateleiras: quase sempre louça, uma vez, sem querer, uma lamparina. Quando Bridget cai, ou é convencida, os outros desistem.
 
-      - **O irmão de Alazã estava na Boa Promessa.** Ela não sabe que o barco foi levado: Silas disse que tinha partido. Quem disser o nome dele vê o rosto dela mudar. Carisma (Persuasão) CD 10, e ela mesma abre a porta e segura para eles passarem.
+      - **O irmão de Bridget estava na Boa Promessa.** Ela não sabe que o barco foi levado: Silas disse que tinha partido. Quem disser o nome dele vê o rosto dela mudar. Carisma (Persuasão) CD 10, e ela mesma abre a porta e segura para eles passarem.
       - Os barris são de óleo de lamparina. Fogo aqui é uma péssima ideia, o que pode ser o plano de alguém: 3d6 de dano de fogo em todos que estiverem perto, salvaguarda de Destreza CD 12 para metade.
 
       ## O que há nas caixas
       Renda, chá e vinho contrabandeados. Mas também coisas que ninguém contrabandeia: um tambor de criança, sapatos de noiva, um sino de navio, uma caixa de cartas. Cada uma tem um numerozinho pintado, de um a nove. São coisas dos navios. Vieram dar na praia da caverna, um caixote depois de cada lua nova, como uma gorjeta.
 
       - As poções estão na caixa de remédios, debaixo de uma das camas: revele para quem procurar.
-      - O vinho pode ser vendido por 50 po. As cartas deveriam voltar para casa. Porfírio vai chorar.
+      - O vinho pode ser vendido por 50 po. As cartas deveriam voltar para casa. Percival vai chorar.
     `,
   },
   pool: {
@@ -314,7 +314,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     text: prose`
       > Atrás de uma grade de ferro, o canal termina em um poço largo e escuro. Na parte rasa há uma rede, e tem alguém nela: um rapaz magro com cauda de peixe, de pele já sem brilho. Ele põe um dedo nos lábios. Depois aponta para baixo.
 
-      **[[Povo do mar|Sael]]** é um mensageiro do povo do mar. Veio pedir ajuda ao porto e nadou direto para a rede de Silas. Silas o guarda porque talvez valha alguma coisa, e tem um [[Polvo gigante|polvo gigante]] porque sai mais barato que um vigia.
+      **[[Povo do mar|Samuel]]** é um mensageiro do povo do mar. Veio pedir ajuda ao porto e nadou direto para a rede de Silas. Silas o guarda porque talvez valha alguma coisa, e tem um [[Polvo gigante|polvo gigante]] porque sai mais barato que um vigia.
 
       ## O polvo
       Ele dorme no fundo e não tem pressa. Acorda se alguém entrar na água fazendo barulho (Furtividade CD 12), cortar a rede sem segurá-la (Destreza CD 12) ou sangrar.
@@ -324,7 +324,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       - Com metade dos pontos de vida, enche o poço de tinta e sai pelas grades, mais fino do que qualquer um achava possível.
       - A grade é velha: Força CD 15, ou uma chave que está pendurada no escritório.
 
-      ## O que Sael sabe
+      ## O que Samuel sabe
       Ele fala Aquan e um Comum cuidadoso, de livro.
 
       - Há nove meses, a corrente trouxe ao povo dele uma mulher morta, com uma corda no pulso e um arpão na outra ponta. Eles a enterraram em coral branco, como se fosse deles, porque ela parecia alguém que tinha terminado um trabalho difícil.
@@ -336,9 +336,9 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
   },
   office: {
     chapter: CAVE,
-    title: '7. O escritório de Silas Tordo',
+    title: '7. O escritório de Silas Finch',
     text: prose`
-      > Três lanternas verdes ardem em uma sala com um bom tapete. Atrás da mesa, um homem de botas esplêndidas tenta fechar um baú sentando em cima dele. “Ah”, diz Silas Tordo. “Fregueses.”
+      > Três lanternas verdes ardem em uma sala com um bom tapete. Atrás da mesa, um homem de botas esplêndidas tenta fechar um baú sentando em cima dele. “Ah”, diz Silas Finch. “Fregueses.”
 
       **[[Espião|Silas]]** e um [[Bandido|bandido]], que preferia não estar ali. Silas fala enquanto puder e, enquanto fala, vai chegando perto da passagem para o poço.
 
@@ -348,13 +348,13 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       ## O que ele conta
       Ele conta a verdade, porque é tudo que lhe sobrou para vender.
 
-      - Mandou Lourenço descer atrás de ouro. Lourenço voltou branco como papel, falando de um homem em um mastro. Uma semana depois, O Dízimo veio à caverna. Um cavalheiro saiu da água e ofereceu trabalho: uma lanterna, uma vez por mês, no penhasco, apontando para um navio com boa tripulação.
+      - Mandou Lawrence descer atrás de ouro. Lawrence voltou branco como papel, falando de um homem em um mastro. Uma semana depois, O Dízimo veio à caverna. Um cavalheiro saiu da água e ofereceu trabalho: uma lanterna, uma vez por mês, no penhasco, apontando para um navio com boa tripulação.
       - “Eu pensei: eles vão levar alguém. Pelo menos eu vou saber quem.” Ele espera que alguém concorde.
       - O capitão não morre. Uma tripulação inteira tentou. Você o corta, e ele **escorre como água** e volta na noite seguinte. “Só aquele ferro segurou ele. E eu vendi... não. Eu **perdi**.”
-      - Maré-Negra enterrou o tesouro em uma ilha, e o diário de bordo junto. Ele anotava tudo. Se há um jeito de desfazer o trato, está ali. Silas achou o mapa entre as coisas velhas do capitão e o vendeu a **Nana Rubra**, do Tubarão Risonho. Ela partiu ontem.
+      - Blacktide enterrou o tesouro em uma ilha, e o diário de bordo junto. Ele anotava tudo. Se há um jeito de desfazer o trato, está ali. Silas achou o mapa entre as coisas velhas do capitão e o vendeu a **Anne Redmond**, do Tubarão Risonho. Ela partiu ontem.
 
       ## Depois
-      O baú e o [[Livro-Caixa de Silas Tordo|livro-caixa]] são prova suficiente para qualquer juiz. A cidade quer jogá-lo do píer; Dora quer que ele lave louça até morrer. Deixe o grupo dizer o que acha.
+      O baú e o [[Livro-Caixa de Silas Finch|livro-caixa]] são prova suficiente para qualquer juiz. A cidade quer jogá-lo do píer; Josephine quer que ele lave louça até morrer. Deixe o grupo dizer o que acha.
 
       Alguém deveria levar uma [[Lanterna Verde]]. Uma lanterna que chama O Dízimo pode ser útil para outras pessoas também.
 
@@ -365,9 +365,9 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     chapter: SHIPS,
     title: 'Cebolas e lona',
     text: prose`
-      > A Mula Teimosa sai de Porto Gaivota de manhã, e a cidade inteira está no cais para ver, porque já esqueceu como é. “Não se atreva”, diz Otília Brejo ao navio, baixinho. A Mula range, pensa no assunto e vai.
+      > A Mula Teimosa sai de Porto Gaivota de manhã, e a cidade inteira está no cais para ver, porque já esqueceu como é. “Não se atreva”, diz Charlotte Marsh ao navio, baixinho. A Mula range, pensa no assunto e vai.
 
-      Nana Rubra está dois dias na frente, mas para para roubar gente. Otília tem uma tripulação de seis, todos mais velhos do que dizem. Ela dá um serviço a cada personagem. Deixe os jogadores escolherem:
+      Anne Redmond está dois dias na frente, mas para para roubar gente. Charlotte tem uma tripulação de seis, todos mais velhos do que dizem. Ela dá um serviço a cada personagem. Deixe os jogadores escolherem:
 
       - **Leme.** Destreza ou Sabedoria, para sentir o que o navio está prestes a recusar.
       - **Velas.** Força (Atletismo) ou Destreza (Acrobacia), lá em cima, onde mais balança.
@@ -393,15 +393,15 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       A Mula não consegue alcançá-lo, então alguém tem que ter uma ideia. Peça um plano e, depois, **três testes** de três pessoas diferentes. CD 13, e 10 para algo esperto. Use o atributo que combinar com o que elas descreverem.
 
       ## Algumas ideias, se precisarem
-      - **Parecer uma presa.** Velas soltas, convés inclinado, barris ao mar. Nana dá meia-volta sozinha. Enganação, Atuação ou ferramentas de carpinteiro.
-      - **Usar o raso.** A Mula é chata como uma bandeja e passa por cima do banco de areia que Nana precisa contornar. Sabedoria (Sobrevivência) ou ferramentas de navegador.
-      - **Acender a lanterna verde.** Todo pirata desta costa já ouviu falar dela. Nana Rubra para na hora, apaga todas as luzes, e fica de péssimo humor quando descobre.
+      - **Parecer uma presa.** Velas soltas, convés inclinado, barris ao mar. Anne dá meia-volta sozinha. Enganação, Atuação ou ferramentas de carpinteiro.
+      - **Usar o raso.** A Mula é chata como uma bandeja e passa por cima do banco de areia que Anne precisa contornar. Sabedoria (Sobrevivência) ou ferramentas de navegador.
+      - **Acender a lanterna verde.** Todo pirata desta costa já ouviu falar dela. Anne Redmond para na hora, apaga todas as luzes, e fica de péssimo humor quando descobre.
       - **Mandar um convite.** Uma garrafa, uma bandeira, uma música grosseira sobre o chapéu. Ela tem muito orgulho do chapéu.
 
       ## Como termina
       - **Dois ou três sucessos:** o grupo escolhe o momento. Os dois navios se encontram do jeito dele: age primeiro na primeira rodada, ou pode conversar antes que alguém puxe a espada.
       - **Um:** os ganchos voam dos dois lados ao mesmo tempo. Ninguém leva vantagem.
-      - **Nenhum:** Nana escolhe. O primeiro disparo quebra a amurada da Mula: cada personagem faz uma salvaguarda de Destreza CD 12 ou sofre 1d10 de dano das lascas.
+      - **Nenhum:** Anne escolhe. O primeiro disparo quebra a amurada da Mula: cada personagem faz uma salvaguarda de Destreza CD 12 ou sofre 1d10 de dano das lascas.
 
       Aconteça o que acontecer, eles acabam amurada com amurada. Abra o mapa e siga para [[8. Lado a lado]].
     `,
@@ -410,12 +410,12 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     chapter: SHIPS,
     title: '8. Lado a lado',
     text: prose`
-      > Os ganchos mordem a amurada. As pranchas caem com estrondo. Entre os dois navios, o mar pula como um cachorro que quer brincar, e há barbatanas nele. “Boa noite, Mula!”, grita uma voz debaixo de um chapéu enorme. “O que estamos levando?” Otília Brejo estufa o peito. “CEBOLAS”, ela ruge, e parece uma ameaça.
+      > Os ganchos mordem a amurada. As pranchas caem com estrondo. Entre os dois navios, o mar pula como um cachorro que quer brincar, e há barbatanas nele. “Boa noite, Mula!”, grita uma voz debaixo de um chapéu enorme. “O que estamos levando?” Charlotte Marsh estufa o peito. “CEBOLAS”, ela ruge, e parece uma ameaça.
 
-      **[[Capitão dos bandidos|Nana Rubra]]**, quatro [[Bandido|bandidos]] e um [[Capanga|capanga]] com um gancho. Os velhos marinheiros da Mula ocupam o resto da tripulação dela: não role dados por eles, mas descreva um a cada rodada.
+      **[[Capitão dos bandidos|Anne Redmond]]**, quatro [[Bandido|bandidos]] e um [[Capanga|capanga]] com um gancho. Os velhos marinheiros da Mula ocupam o resto da tripulação dela: não role dados por eles, mas descreva um a cada rodada.
 
       ## A luta
-      A gente de Nana atravessa as pranchas de dois em dois. Ela espera no próprio convés, procura quem luta melhor e pergunta o nome antes de atacar. Está se divertindo muito.
+      A gente de Anne atravessa as pranchas de dois em dois. Ela espera no próprio convés, procura quem luta melhor e pergunta o nome antes de atacar. Está se divertindo muito.
 
       - **Pranchas.** Quem estiver em uma delas e sofrer 5 de dano ou mais faz uma salvaguarda de Destreza CD 10 ou cai. Na água há tubarões: 2d6 de dano no fim de cada turno, e um teste de Força (Atletismo) CD 11 para subir por uma corda.
       - **Ganchos.** Corte uma das três cordas com uma ação, e os navios começam a girar. Com duas cortadas, as pranchas caem.
@@ -423,20 +423,20 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       - **Balista.** Uma ação para virar, outra para atirar: +5 para acertar, 2d10 de dano. Ou pode derrubar uma vela em cima de quem estiver embaixo.
 
       ## Como acaba
-      Nana se rende com 20 pontos de vida, ou quando quase toda a sua gente tiver caído: gosta mais do navio que do orgulho. Se o grupo estiver perdendo, ela também para, e o tranca na cabine até alguém lhe fazer uma boa proposta. É uma prisão com o mapa dentro.
+      Anne se rende com 20 pontos de vida, ou quando quase toda a sua gente tiver caído: gosta mais do navio que do orgulho. Se o grupo estiver perdendo, ela também para, e o tranca na cabine até alguém lhe fazer uma boa proposta. É uma prisão com o mapa dentro.
 
-      **Ou ninguém luta.** Ela odeia o capitão mais do que eles: no quarto mês, ele levou o barco da irmã dela. Carisma (Persuasão) CD 14, ou 10 para quem mostrar o [[Livro-Caixa de Silas Tordo|livro-caixa]], onde o barco está anotado com o preço.
+      **Ou ninguém luta.** Ela odeia o capitão mais do que eles: no quarto mês, ele levou o barco da irmã dela. Carisma (Persuasão) CD 14, ou 10 para quem mostrar o [[Livro-Caixa de Silas Finch|livro-caixa]], onde o barco está anotado com o preço.
 
-      Siga para [[9. A cabine de Nana Rubra]].
+      Siga para [[9. A cabine de Anne Redmond]].
     `,
   },
   cabin: {
     chapter: SHIPS,
-    title: '9. A cabine de Nana Rubra',
+    title: '9. A cabine de Anne Redmond',
     text: prose`
       > Um tapete vermelho, uma cama de verdade, uma mesa com mapas presos por quatro adagas diferentes. Na parede há uma pintura pequena de duas meninas com o mesmo chapéu enorme.
 
-      Nana serve bebida para todos, inimigos inclusive. O baú no fundo guarda a parte dela da temporada, e o [[Mapa do Maré-Negra|mapa]] está por cima. Se lutaram com ela, aceita bem a derrota e não tão bem a perda do dinheiro.
+      Anne serve bebida para todos, inimigos inclusive. O baú no fundo guarda a parte dela da temporada, e o [[Mapa do Blacktide|mapa]] está por cima. Se lutaram com ela, aceita bem a derrota e não tão bem a perda do dinheiro.
 
       ## O que ela sabe
       - Já foi duas vezes à ilha. Cavou cinco buracos na cruz e achou areia, areia, água, um caranguejo e areia.
@@ -445,10 +445,10 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       - Há harpias no navio quebrado ao norte. Ela perdeu um cozinheiro para elas. “Um cozinheiro ruim. Mas enfim.”
 
       ## O que ela quer
-      A irmã, **Rosa**, de volta, e o capitão no fundo do mar de vez. Se o grupo a tratar com decência, ela promete estar perto da **Pedra do Dente** na noite da lua nova, com o Tubarão Risonho, e vai estar. Pirata lembra de data.
+      A irmã, **Rose**, de volta, e o capitão no fundo do mar de vez. Se o grupo a tratar com decência, ela promete estar perto da **Pedra do Dente** na noite da lua nova, com o Tubarão Risonho, e vai estar. Pirata lembra de data.
 
       ## Se tomarem o navio dela
-      Otília não quer dois navios. A tripulação de Nana pode ser deixada na próxima praia com água e cebolas, trancada no porão ou simplesmente solta, em troca da palavra. As três coisas funcionam.
+      Charlotte não quer dois navios. A tripulação de Anne pode ser deixada na próxima praia com água e cebolas, trancada no porão ou simplesmente solta, em troca da palavra. As três coisas funcionam.
 
       Daqui até a ilha é uma noite. Siga para [[10. A praia]].
     `,
@@ -484,7 +484,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     text: prose`
       > Três cabanas redondas, uma fogueira, peixes secando em fileiras, por tamanho. Uma dúzia de lagartos de pé para o que está fazendo. A mais velha está sentada em uma figura de proa como se fosse um trono, e pintou os olhos dela fechados. “Os últimos cavaram buracos”, diz ela. “Vocês são gente que cava buraco?”
 
-      **[[Povo-lagarto|Kessith]]** e a sua gente aprenderam Comum com um náufrago, há quarenta anos, e ele era marinheiro. Acham que “com mil raios” quer dizer “por favor”.
+      **[[Povo-lagarto|Naomi]]** e a sua gente aprenderam Comum com um náufrago, há quarenta anos, e ele era marinheiro. Acham que “com mil raios” quer dizer “por favor”.
 
       Eles não são inimigos, a não ser que o grupo queira. São mais do que os tokens no mapa e, em uma luta, não matam: carregam quem perdeu até a praia e apontam para o mar.
 
@@ -493,37 +493,37 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
 
       - **Tapar os buracos.** Todos os cinco. É uma hora de trabalho no sol, e deixa todos profundamente comovidos.
       - **Ganhar na prancha.** Duas pessoas, uma prancha sobre a lagoa, dois sacos molhados. Força (Atletismo) ou Destreza (Acrobacia) contra +4, melhor de três. Quem perde é mais aplaudido que quem ganha.
-      - **Contar a verdade.** Sobre o capitão, os navios, o arpão. Carisma (Persuasão) CD 13, ou 10 se foi Sael quem os mandou.
-      - **Pedir a Pavio que fale por eles.** Veja [[12. Velho Pavio]]. Kessith faz as vontades dele, para ele não chorar.
+      - **Contar a verdade.** Sobre o capitão, os navios, o arpão. Carisma (Persuasão) CD 13, ou 10 se foi Samuel quem os mandou.
+      - **Pedir a Warwick que fale por eles.** Veja [[12. Velho Warwick]]. Naomi faz as vontades dele, para ele não chorar.
 
       ## O que as crianças cantam
       Enquanto os mais velhos conversam, os pequenos pulam corda. Leia devagar e repita se pedirem. É isso que abre a ruína.
 
       > “A rosa acorda, a branca se estica, a roxa vai embora, a cinza cochila. Sopra direito e bebe do mar, sopra errado e ele vem te buscar!”
 
-      Kessith avisa sobre a água do meio. “Tem um morador. Não é de conversa.”
+      Naomi avisa sobre a água do meio. “Tem um morador. Não é de conversa.”
     `,
   },
   wick: {
     chapter: ISLAND,
-    title: '12. Velho Pavio',
+    title: '12. Velho Warwick',
     text: prose`
       > Ao lado de uma cabana encostada em uma palmeira, um homem muito velho cozinha um peixe muito pequeno. A pedra atrás dele está coberta de riscos, em fileiras caprichadas de sete. Ele levanta os olhos. “Hoje é quinta?”, pergunta, e a voz quebra no meio.
 
-      **[[Plebeu|Pavio]]** tinha trinta anos e era camareiro de bordo quando sentiu um cheiro errado no rum. Contou à imediata. Ela mandou que ele deixasse um barco pronto. O capitão descobriu e o largou aqui dois dias antes do fim, com uma faca e um biscoito. Ele ainda tem a faca.
+      **[[Plebeu|Warwick]]** tinha trinta anos e era camareiro de bordo quando sentiu um cheiro errado no rum. Contou à imediata. Ela mandou que ele deixasse um barco pronto. O capitão descobriu e o largou aqui dois dias antes do fim, com uma faca e um biscoito. Ele ainda tem a faca.
 
-      Dê tempo a ele. Quer saber quem é o rei, se ainda fazem aquele bolo de ameixa e se Ester conseguiu fugir.
+      Dê tempo a ele. Quer saber quem é o rei, se ainda fazem aquele bolo de ameixa e se Hester conseguiu fugir.
 
       ## O que ele sabe
-      - **O que o capitão fez**, e com quem. Foi ele que levou a lamparina quando Maré-Negra foi à casa das conchas. “Ele perguntou, e a água subiu. Perguntou de novo, e ela desceu. Ele apertou a mão dela. Da **água**.”
-      - **Ester Valente.** A melhor arpoadora da costa. Rezava antes de comer e xingava o tempo. Se alguém contar como ela foi encontrada, ele fica calado por muito tempo. “Segurando. É, só podia ser.”
+      - **O que o capitão fez**, e com quem. Foi ele que levou a lamparina quando Blacktide foi à casa das conchas. “Ele perguntou, e a água subiu. Perguntou de novo, e ela desceu. Ele apertou a mão dela. Da **água**.”
+      - **Hester Hale.** A melhor arpoadora da costa. Rezava antes de comer e xingava o tempo. Se alguém contar como ela foi encontrada, ele fica calado por muito tempo. “Segurando. É, só podia ser.”
       - **Pedra do Dente.** O navio afundou ali, e debaixo da pedra há uma caverna do tamanho de uma igreja. Só dá para entrar na maré mais baixa de todas: na noite da lua nova.
       - **As pérolas.** Estão na ruína. O povo da lagoa mergulhava com elas, antes.
 
       ## O que ele dá
       Um cachecol cinza de lã, muito remendado. Ela jogou para ele quando o puseram em terra. “Entreguem a ela. Digam que eu estava com o barco pronto.” Isso importa em [[19. O túmulo da arpoadora]]: anote com quem ficou.
 
-      Ele quer voltar para casa? Morre de medo. Se os jogadores pedirem direito, ele vem, e Kessith prepara um lanche para a viagem dele.
+      Ele quer voltar para casa? Morre de medo. Se os jogadores pedirem direito, ele vem, e Naomi prepara um lanche para a viagem dele.
     `,
   },
   dig: {
@@ -532,10 +532,10 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     text: prose`
       > Em uma clareira há uma pedra pontuda, como um dente. Do lado da lagoa, alguém cavou cinco buracos, cada um com mais raiva que o anterior.
 
-      Ninguém precisa cavar aqui para seguir em frente, mas seria uma pena não cavar. Deixe os jogadores quebrarem a cabeça com o [[Mapa do Maré-Negra]].
+      Ninguém precisa cavar aqui para seguir em frente, mas seria uma pena não cavar. Deixe os jogadores quebrarem a cabeça com o [[Mapa do Blacktide]].
 
       ## O enigma
-      O capitão desenhou o norte embaixo e riu disso por anos: Pavio lembra que ele não conseguia ler um mapa sem virá-lo. Com o mapa do lado certo, a sombra do dente à tardinha termina bem em cima de uma **pedra chata com um oco no meio**, do lado oposto ao dos buracos. Quando chove, o oco enche. É ali que a sombra bebe.
+      O capitão desenhou o norte embaixo e riu disso por anos: Warwick lembra que ele não conseguia ler um mapa sem virá-lo. Com o mapa do lado certo, a sombra do dente à tardinha termina bem em cima de uma **pedra chata com um oco no meio**, do lado oposto ao dos buracos. Quando chove, o oco enche. É ali que a sombra bebe.
 
       - Se ninguém descobrir, sente com eles até o fim da tarde. A sombra atravessa a pedra, e a última luz brilha no oco como se fosse água.
       - São duas horas cavando, ou um teste de Força CD 13 para fazer em uma.
@@ -585,9 +585,9 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     chapter: TOWN,
     title: 'A descida',
     text: prose`
-      > “Doze metros”, diz Otília, e puxa o prumo. “Já passei por aqui umas cem vezes. Nunca soube que tinha uma **cidade**.” Ela olha para a pérola na mão de vocês. “E vocês põem isso na boca. Alguém lavou?”
+      > “Doze metros”, diz Charlotte, e puxa o prumo. “Já passei por aqui umas cem vezes. Nunca soube que tinha uma **cidade**.” Ela olha para a pérola na mão de vocês. “E vocês põem isso na boca. Alguém lavou?”
 
-      Porto de Baixo foi o primeiro porto desta costa. Afundou em uma noite, há trezentos anos, e o povo do mar se mudou para lá: o aluguel era bom. Fica a meio dia da ilha, e a Pedra do Dente fica mais meio dia adiante. Sael conhece o caminho. Sem ele, Pavio ou Kessith conhecem.
+      Porto de Baixo foi o primeiro porto desta costa. Afundou em uma noite, há trezentos anos, e o povo do mar se mudou para lá: o aluguel era bom. Fica a meio dia da ilha, e a Pedra do Dente fica mais meio dia adiante. Samuel conhece o caminho. Sem ele, Warwick ou Naomi conhecem.
 
       ## A primeira respiração
       Dê esse momento a cada jogador. O corpo não acredita na pérola. Pergunte o que o personagem faz: pula, é empurrado, testa antes em um balde?
@@ -600,7 +600,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       Escolha um, ou deixe que eles escolham o que olhar.
 
       - **Um navio com jardim.** Alguém plantou anêmonas em todas as vigias. Sete cavalos-marinhos velhos, amarrados na amurada, esperam cavaleiros.
-      - **O sino.** Ele toca com a corrente, sem ritmo nenhum. Sael diz que a sua gente o acertava todas as manhãs. Faz nove meses que ninguém acerta.
+      - **O sino.** Ele toca com a corrente, sem ritmo nenhum. Samuel diz que a sua gente o acertava todas as manhãs. Faz nove meses que ninguém acerta.
       - **Marcas na areia.** Muitos pés de pato, sempre de quatro em quatro, sempre em círculos. Sabedoria (Sobrevivência) CD 12: uma patrulha, que acabou de passar. O grupo tem um tempinho.
 
       Abra o mapa. Eles chegam pelo oeste, em frente ao recife.
@@ -621,7 +621,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       - **Ir por baixo.** Ao sul, o chão acaba em uma fossa. Pela beira dela corre uma saliência. Ninguém os incomoda ali. Mas, no meio do caminho, cada um sente que alguém anda ao seu lado no escuro, do lado em que não há chão. Salvaguarda de Sabedoria CD 12, ou começam a próxima luta amedrontados, por uma rodada.
 
       ## Um amigo
-      Se soltaram Sael, ele espera atrás do primeiro muro com uma sacola de rede. Nela há duas [[Poção de Cura|poções de cura]] e um pepino-do-mar, que é um presente. Ele cochicha, o que se ouve a cem metros.
+      Se soltaram Samuel, ele espera atrás do primeiro muro com uma sacola de rede. Nela há duas [[Poção de Cura|poções de cura]] e um pepino-do-mar, que é um presente. Ele cochicha, o que se ouve a cem metros.
 
       Daqui se veem a praça e a prefeitura, ao norte dela, onde ainda há luz na janela. Revele as duas. Siga para [[16. A praça]].
     `,
@@ -654,20 +654,20 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     text: prose`
       > Vinte pessoas do povo do mar moram em uma sala feita para a câmara municipal. Há crianças dormindo em conchas gigantes. Alguém desenhou os dias na parede, e depois parou. Uma velha de cauda prateada flutua até vocês e olha as pernas de cada um, uma depois da outra. “Duas para cada um”, diz ela. “Como vocês **decidem**?”
 
-      **[[Povo do mar|Ondra]]**, a anciã, governa com uma colher na mão. Este é um lugar para descansar: um descanso longo aqui é seguro se a praça estiver livre.
+      **[[Povo do mar|Adela]]**, a anciã, governa com uma colher na mão. Este é um lugar para descansar: um descanso longo aqui é seguro se a praça estiver livre.
 
       ## O que ela conta
       - A corrente trouxe **a mulher da linha** no outono. “Não temos palavra para o que ela era. Estava morta e estava **ocupada**.” Fizeram para ela o melhor túmulo que sabiam.
-      - O sacerdote **Ushkaal** diz que devem uma dívida ao Fundo, e que o ferro poderia desfazer o trato. Quer jogá-lo na fossa. Mas ninguém com ódio dentro de si consegue atravessar o coral branco: a pessoa vê a morta e vai embora chorando.
+      - O sacerdote **Uriah** diz que devem uma dívida ao Fundo, e que o ferro poderia desfazer o trato. Quer jogá-lo na fossa. Mas ninguém com ódio dentro de si consegue atravessar o coral branco: a pessoa vê a morta e vai embora chorando.
       - Ele tem um buraco no chão do templo, que desce até o fim. Ele o alimenta. “Primeiro com peixe.” Ela não continua.
-      - O povo de Ondra não quer pegar o arpão. Não é dele. “Mas alguém podia pedir a ela.”
+      - O povo de Adela não quer pegar o arpão. Não é dele. “Mas alguém podia pedir a ela.”
 
       ## O que eles oferecem
       - Quatro do povo do mar que lutam, se alguém for na frente. No templo, eles seguram os [[Sahuagin|sahuagins]] de um lado: tire um deles da luta.
       - A entrada dos fundos. A porta sul do templo fica atrás das algas, e o sacerdote nunca olha para lá, porque se acha importante demais.
       - O [[Búzio de Porto de Baixo|búzio]] da cidade, se o trouxerem de volta do templo. A voz dele chega a todo o povo dela, onde quer que esteja. Eles virão quando ouvirem, **uma vez**, em qualquer noite, a qualquer lugar do mar.
 
-      O túmulo fica atrás do templo, e o único caminho até ele passa pela porta sul. Para chegar lá, é preciso resolver o assunto com Ushkaal, ou enganá-lo.
+      O túmulo fica atrás do templo, e o único caminho até ele passa pela porta sul. Para chegar lá, é preciso resolver o assunto com Uriah, ou enganá-lo.
     `,
   },
   temple: {
@@ -676,16 +676,16 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     text: prose`
       > Oito colunas, estandartes verdes e um chão limpo como um prato. No meio há um buraco redondo, e dele sai uma luz verde que cresce e diminui, como se alguma coisa dormisse lá embaixo. Uma figura alta, com uma coroa de barbatanas, está diante dele de braços abertos. “Ele reparou em vocês”, diz. “Ele me contou. Ele me conta tudo.” Ele nunca lhe contou nada.
 
-      **[[Ushkaal, o Chama-Maré]]** e dois [[Sahuagin|sahuagins]]. É a grande luta do capítulo.
+      **[[Uriah, o Chama-Maré]]** e dois [[Sahuagin|sahuagins]]. É a grande luta do capítulo.
 
       ## A luta
-      Ushkaal fica perto do buraco e usa a maré para empurrar as pessoas para dentro dele. Os guardas protegem os lados. Na metade das forças, ele assobia, e um [[Tubarão de recife|tubarão de recife]] sai do buraco.
+      Uriah fica perto do buraco e usa a maré para empurrar as pessoas para dentro dele. Os guardas protegem os lados. Na metade das forças, ele assobia, e um [[Tubarão de recife|tubarão de recife]] sai do buraco.
 
       - **O buraco.** Quem for empurrado para ele faz uma salvaguarda de Destreza CD 12 para agarrar a borda. Quem cai volta no fim do próximo turno, com 2d6 de dano de frio e sem conseguir dizer o que viu.
       - **As colunas** estão rachadas. Força CD 15, ou 15 de dano, derruba uma: 3d6 de dano em quem estiver embaixo, salvaguarda de Destreza CD 13 para metade.
       - **Os estandartes** podem ser arrancados e jogados na cabeça de alguém, e valem tanto quanto uma rede.
 
-      Ushkaal não se rende. Se estiver para perder, vira-se para o buraco e grita por socorro. A luz verde se apaga. Ele tem o tempo exato de entender.
+      Uriah não se rende. Se estiver para perder, vira-se para o buraco e grita por socorro. A luz verde se apaga. Ele tem o tempo exato de entender.
 
       ## Sem ele
       Uma mentira também funciona: que o túmulo está vazio, que o capitão está chamando, que o Fundo mudou de ideia. Carisma (Enganação) CD 15, com vantagem para quem mostrar uma [[Moeda do Dízimo]]. Ele junta os guardas e nada para a Pedra do Dente, muito orgulhoso. Volta em um dia, e volta furioso.
@@ -702,14 +702,14 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     text: prose`
       > O coral branco cresce em um anel aqui, tão fechado que parece nevar para cima. No meio há uma laje simples. Uma mulher está sentada nela, de costas para vocês. Tem cabelo grisalho curto e ombros de porta. Uma corda vai do pulso dela até dentro da pedra. Ela não se vira. “Quem está segurando a linha?”, pergunta.
 
-      **Ester Valente** é um [[Fantasma|fantasma]], e não é inimiga. Revele-a. Há quarenta anos ela só tem um pensamento, e tem medo do que acontece se o soltar. Se alguém a atacar ou tentar arrancar o arpão à força, ela usa a Aparência Horripilante uma vez, e quem falhar se vê do lado de fora do anel.
+      **Hester Hale** é um [[Fantasma|fantasma]], e não é inimiga. Revele-a. Há quarenta anos ela só tem um pensamento, e tem medo do que acontece se o soltar. Se alguém a atacar ou tentar arrancar o arpão à força, ela usa a Aparência Horripilante uma vez, e quem falhar se vê do lado de fora do anel.
 
       ## Falar com ela
       Ela não sabe que o arpão foi arrancado. Alguém tem que contar. Essa é a parte mais difícil, e não pede teste nenhum.
 
       Depois ela pergunta para que eles o querem. Escute os jogadores. Se disserem algo verdadeiro, basta. Se quiser um teste, é Carisma (Persuasão) **CD 15**, ou **CD 10** com uma destas coisas:
 
-      - o cachecol de Pavio, e o que ele disse do barco;
+      - o cachecol de Warwick, e o que ele disse do barco;
       - os nomes das pessoas do porão, ou de algumas;
       - alguém que admita que está com medo.
 
@@ -718,9 +718,9 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       > Ela desfaz o nó, devagar, porque o deu bem dado. Estende a ponta da corda. “Não é o ferro que segura ele lá”, diz. “Nunca foi. É que alguém não solta.”
 
       ## O que eles ganham
-      O [[Arpão de Ester|arpão]]: revele. Leia para eles o que ele faz com o capitão: **um acerto com ele prega o capitão; pregado, ele não se cura, não escorre e não volta; e é mais fácil para ele se soltar se ninguém estiver segurando a linha.** Quem o levar tem que prometer. Peça a promessa em voz alta.
+      O [[Arpão de Hester|arpão]]: revele. Leia para eles o que ele faz com o capitão: **um acerto com ele prega o capitão; pregado, ele não se cura, não escorre e não volta; e é mais fácil para ele se soltar se ninguém estiver segurando a linha.** Quem o levar tem que prometer. Peça a promessa em voz alta.
 
-      Todos sobem para o **5º nível**. Ester fica onde está. Só vai se sentar um pouco, com as mãos vazias.
+      Todos sobem para o **5º nível**. Hester fica onde está. Só vai se sentar um pouco, com as mãos vazias.
     `,
   },
   moon: {
@@ -732,10 +732,10 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       O grupo tem um dia para se preparar, a bordo da Mula ou em Porto de Baixo. Pergunte a todos quem está do lado deles. Cada amigo vale alguma coisa esta noite.
 
       ## Quem vem
-      - **Otília e a Mula** esperam lá fora. Cabem quarenta pessoas a bordo. Trinta, com as cebolas.
-      - **Nana Rubra**, se eles se despediram como amigos. Ela acende a lanterna verde a uma milha dali, e alguns dos afogados saem para procurar um navio que não existe: **tire dois zumbis do convés.**
+      - **Charlotte e a Mula** esperam lá fora. Cabem quarenta pessoas a bordo. Trinta, com as cebolas.
+      - **Anne Redmond**, se eles se despediram como amigos. Ela acende a lanterna verde a uma milha dali, e alguns dos afogados saem para procurar um navio que não existe: **tire dois zumbis do convés.**
       - **O povo do mar**, com o [[Búzio de Porto de Baixo|búzio]]. Eles ocupam os dois merrows da água negra e tiram de lá quem cair.
-      - **Pavio**, que quer remar o barco. Faz quarenta anos que está com ele pronto.
+      - **Warwick**, que quer remar o barco. Faz quarenta anos que está com ele pronto.
 
       ## Dois jeitos de vencer
       Diga os dois em voz alta, se os jogadores os descobriram:
@@ -760,11 +760,11 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       ## A praia
       - **Os navios quebrados** dão cobertura até a prancha. Destreza (Furtividade) CD 12, com vantagem atrás de uma [[Lanterna Verde]].
       - Andar no meio dos afogados também funciona, para quem conseguir parar de parecer vivo: braços caídos, boca aberta, sem conversa. Carisma (Atuação) CD 12. Representem isso na mesa.
-      - No navio do norte, a Boa Promessa, a cozinha de Guto está intacta. Há duas [[Poção de Cura|poções de cura]] na farinha. Revele se Guto contou onde procurar, ou se eles revistarem.
+      - No navio do norte, a Boa Promessa, a cozinha de George está intacta. Há duas [[Poção de Cura|poções de cura]] na farinha. Revele se George contou onde procurar, ou se eles revistarem.
 
       ## Dois jeitos de subir a bordo
       - **A prancha**, na popa. Ela range. Leva ao convés alto, perto do leme.
-      - **Os buracos no casco**, para quem nada. Na água negra moram dois [[Merrow|merrows]], pagos com restos. Eles puxam as pessoas das cordas, um de cada lado. Um presente de comida de verdade (a farinha de Guto não serve) compra um minuto. Do outro lado, sai-se direto no porão.
+      - **Os buracos no casco**, para quem nada. Na água negra moram dois [[Merrow|merrows]], pagos com restos. Eles puxam as pessoas das cordas, um de cada lado. Um presente de comida de verdade (a farinha de George não serve) compra um minuto. Do outro lado, sai-se direto no porão.
 
       ## O sino
       Se houver uma luta barulhenta na praia, o sino do navio bate uma vez. O capitão sabe que tem visita, e fica contente. Só falta um. Vai esperar por eles no convés, com bons modos.
@@ -791,7 +791,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       Ele já foi trapaceiro, e sente falta. Digam que o capitão sempre ficou com uma parte escondida, ou lembrem que ele mesmo estava na lista dos trinta, há quarenta anos, no número dezessete. Carisma (Persuasão) CD 15. Ele fecha o livro, põe a chave na mesa e vai olhar o mar.
 
       ## Tirar todo mundo
-      Vinte e nove pessoas precisam de **quatro rodadas** para subir a escada e passar pela prancha, se o caminho estiver livre, e alguém precisa mostrar por onde. Rosa, a irmã de Nana, assume metade. Os colegas do cozinheiro querem saber se Guto está bem. Em um canto, o irmão de Alazã andou ensinando a todos uma canção de trinta estrofes.
+      Vinte e nove pessoas precisam de **quatro rodadas** para subir a escada e passar pela prancha, se o caminho estiver livre, e alguém precisa mostrar por onde. Rose, a irmã de Anne, assume metade. Os colegas do cozinheiro querem saber se George está bem. Em um canto, o irmão de Bridget andou ensinando a todos uma canção de trinta estrofes.
 
       ## O dízimo
       Na proa está o que ele juntou: 2.200 po, um [[Jarro da Água Infinita]], [[Braçadeiras da Defesa]], uma [[Azagaia do Relâmpago]] e [[O Valor de Nove Navios|os valores de nove tripulações]].
@@ -803,7 +803,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     text: prose`
       > O convés está molhado, e tão limpo quanto alga consegue ser. No leme, de costas para vocês, está um homem alto em um casaco que já foi muito bom. Escorre água das mangas, e ela não para. No mastro grande, à frente dele, há um buraco velho e fundo. “Eu ficava olhando para isso”, diz ele. “Não dava para olhar para outra coisa, sabem? Por quarenta anos.” Ele se vira e sorri como quem recebe visita. “Na verdade, só preciso de um de vocês.”
 
-      O **[[Capitão Maré-Negra]]** conversa antes de lutar. Está há muito tempo sozinho com a tripulação, que não é de falar. Revele-o.
+      O **[[Capitão Blacktide]]** conversa antes de lutar. Está há muito tempo sozinho com a tripulação, que não é de falar. Revele-o.
 
       ## O que ele oferece
       - **Emprego.** Ele precisa de gente que possa andar em terra. Silas foi uma decepção.
@@ -811,18 +811,18 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       - **Nunca morrer.** Ele diz isso como quem vende uma casa da qual quer se livrar.
 
       ## O que ele não sabe
-      - Que Ester soltou a corda por vontade própria. Ele acha que o arpão se perdeu. Quando o vê, dá um passo para trás. É o primeiro da vida dele. **Na primeira rodada, tem desvantagem nos ataques contra quem o segura.**
-      - Que Pavio está vivo. Se ele estiver ali e disser boa noite, o capitão esquece o que ia dizer.
+      - Que Hester soltou a corda por vontade própria. Ele acha que o arpão se perdeu. Quando o vê, dá um passo para trás. É o primeiro da vida dele. **Na primeira rodada, tem desvantagem nos ataques contra quem o segura.**
+      - Que Warwick está vivo. Se ele estiver ali e disser boa noite, o capitão esquece o que ia dizer.
       - Que o porão está vazio, se estiver. O Contador não tem coragem de contar.
 
-      Deixe a conversa durar enquanto for boa. Depois ele ajeita os punhos da camisa. Siga para [[A luta com o Capitão Maré-Negra]].
+      Deixe a conversa durar enquanto for boa. Depois ele ajeita os punhos da camisa. Siga para [[A luta com o Capitão Blacktide]].
     `,
   },
   fight: {
     chapter: CAVERN,
-    title: 'A luta com o Capitão Maré-Negra',
+    title: 'A luta com o Capitão Blacktide',
     text: prose`
-      Três afogados estão no convés com ele, e agem no fim da rodada. Tudo que ele sabe fazer está na ficha: [[Capitão Maré-Negra]].
+      Três afogados estão no convés com ele, e agem no fim da rodada. Tudo que ele sabe fazer está na ficha: [[Capitão Blacktide]].
 
       ## Como ele luta
       - Ele começa perto do leme e se diverte. Usa a **Maré Negra** assim que três pessoas ficam juntas, e ela leva as pessoas escada abaixo.
@@ -842,7 +842,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       - Se todos os prisioneiros saírem do navio durante a luta, a maré vira sem eles: o casaco dele fica cinza, e o cabelo, branco. Ele perde **Feito de Mar**, **Escorrer** e a **Maré Negra**, e olha para as próprias mãos.
 
       ## O fim
-      > A água escorre dele, e desta vez nada volta. Por um instante, há só um velho agarrado a um mastro. “Valente”, ele diz. “É você?” A corda se estica. Alguém a puxa, três vezes, de muito fundo: tudo bem. Depois, é só uma corda.
+      > A água escorre dele, e desta vez nada volta. Por um instante, há só um velho agarrado a um mastro. “Hale”, ele diz. “É você?” A corda se estica. Alguém a puxa, três vezes, de muito fundo: tudo bem. Depois, é só uma corda.
 
       ## Se eles perderem
       Ele não mata ninguém. Eles acordam atrás das grades, no meio de vinte e nove pessoas que a esta altura conhecem bem o navio, com uma hora até a maré virar. O capitão está de ótimo humor. O Contador tenta lhe explicar que agora são demais, e que assim também não serve. A chave está onde sempre está. O arpão está na mesa do capitão, e ele fica sentado ali, sem conseguir tirar os olhos dele.
@@ -854,17 +854,17 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     text: prose`
       O Dízimo se desfaz quando o mar volta a entrar: primeiro as velas, depois as luzes verdes, depois o resto, como alguém que finalmente pode se sentar. Dá o tempo exato para todos entrarem nos barcos.
 
-      > Porto Gaivota os vê ao amanhecer. Não é um navio só: um vermelho, um gordo e, atrás deles, tudo que boia, cheio de gente. No começo ninguém comemora. No cais, Porfírio Nó abriu o livro e está lendo os nomes, bem baixinho. Depois de cada um, alguém grita lá da água: “**Presente!**”
+      > Porto Gaivota os vê ao amanhecer. Não é um navio só: um vermelho, um gordo e, atrás deles, tudo que boia, cheio de gente. No começo ninguém comemora. No cais, Percival Norton abriu o livro e está lendo os nomes, bem baixinho. Depois de cada um, alguém grita lá da água: “**Presente!**”
 
       Vinte e nove vezes. Dê tempo a isso. Depois começa o barulho.
 
       ## O que acontece com cada um
-      - **Dora** tira a lousa da parede e faz dela uma tábua de cozinha. Vinte e nove pessoas que passaram meses comendo biscoito de bordo ganham sopa. A receita é de Guto. Tem pepino em conserva.
-      - **Porfírio** paga os 400 po e depois pergunta se alguém pode segurar o livro um minuto.
-      - **Otília** vendeu as cebolas. Todas, para Dora. Não sabe o que fazer da vida.
-      - **Nana Rubra** e Rosa somem antes que alguém se lembre da recompensa pela cabeça delas. No píer fica um chapéu muito grande, para quem lutou melhor.
-      - **Pavio** ganha a cadeira perto do fogo. É quinta-feira. Alguém fez um bolo de ameixa.
-      - **O arpão.** O povo do mar o penduraria em cima da porta; Dora, em cima da lareira, ao lado do tubarão. Ou fica com quem prometeu. Na maré baixa seguinte, há um galho branco de coral na ponta do píer, onde não cresce coral.
+      - **Josephine** tira a lousa da parede e faz dela uma tábua de cozinha. Vinte e nove pessoas que passaram meses comendo biscoito de bordo ganham sopa. A receita é de George. Tem pepino em conserva.
+      - **Percival** paga os 400 po e depois pergunta se alguém pode segurar o livro um minuto.
+      - **Charlotte** vendeu as cebolas. Todas, para Josephine. Não sabe o que fazer da vida.
+      - **Anne Redmond** e Rose somem antes que alguém se lembre da recompensa pela cabeça delas. No píer fica um chapéu muito grande, para quem lutou melhor.
+      - **Warwick** ganha a cadeira perto do fogo. É quinta-feira. Alguém fez um bolo de ameixa.
+      - **O arpão.** O povo do mar o penduraria em cima da porta; Josephine, em cima da lareira, ao lado do tubarão. Ou fica com quem prometeu. Na maré baixa seguinte, há um galho branco de coral na ponta do píer, onde não cresce coral.
 
       ## A última pergunta
       Quem segurou a linha no fim ouve a pergunta mais uma vez, meio dormindo, naquela noite: “Quem está segurando agora?” Pergunte a esse jogador o que o personagem responde.
@@ -878,9 +878,9 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
 
       - **O Fundo continua lá.** Foi enganado duas vezes no mesmo trato e não ficou com raiva. Ele só guarda os nomes. Um dos jogadores riu na casa das conchas.
       - **O buraco no templo** continua aberto, e alguma coisa começou a empurrar objetos **para cima** por ele: um botão, um sapato, uma carta da semana passada, endereçada a um dos personagens.
-      - **A trigésima voz.** Porfírio leu vinte e nove nomes no cais. É um homem cuidadoso, e contou as respostas também. Foram trinta.
+      - **A trigésima voz.** Percival leu vinte e nove nomes no cais. É um homem cuidadoso, e contou as respostas também. Foram trinta.
       - **Os outros sócios.** O diário do capitão cita mais dois capitães que perguntaram o caminho da casa das conchas. Um deles hoje é almirante, e tem uma saúde excelente.
-      - **Um navio.** A Mula precisa de quem a comande: Otília quer plantar alguma coisa que não seja cebola. Só vende a pessoas de quem o navio goste.
+      - **Um navio.** A Mula precisa de quem a comande: Charlotte quer plantar alguma coisa que não seja cebola. Só vende a pessoas de quem o navio goste.
       - **Montanhas, para variar.** Terra firme também tem os seus problemas. Longe do mar, uma montanha que dormiu por trinta anos está soltando fumaça. É “O Dragão do Monte Cinza”, outra campanha pronta. Ela começa no 1º nível, então dobre o número de inimigos e dê companhia a Asa-de-Brasa.
     `,
   },

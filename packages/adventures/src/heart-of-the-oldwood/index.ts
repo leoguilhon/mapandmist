@@ -15,7 +15,7 @@ export const HEART_OF_THE_OLDWOOD = inEachLanguage<ReadyCampaign>((say, language
   name: say('The Heart of the Oldwood', 'O Coração da Mata Velha'),
   description: say(
     'The woodcutters of Last Stump never went past the last stump, and the forest never came past it either. This year the paths have started to move. There are trees where there were none the evening before, and Young Ned, who went in one morning at twenty-two, came out the same afternoon at seventy. Tonight is the feast of the last log. The gate is open, there is a place at the table, and something is counting.',
-    'Os lenhadores de Último Toco nunca passaram do último toco, e a floresta também nunca passou. Este ano os caminhos começaram a mudar de lugar. Há árvores onde não havia nenhuma na véspera, e o Jovem Neco, que entrou uma manhã com vinte e dois anos, saiu na mesma tarde com setenta. Hoje é a festa da última tora. O portão está aberto, há lugar à mesa, e alguma coisa está contando.',
+    'Os lenhadores de Último Toco nunca passaram do último toco, e a floresta também nunca passou. Este ano os caminhos começaram a mudar de lugar. Há árvores onde não havia nenhuma na véspera, e o Jovem Ned, que entrou uma manhã com vinte e dois anos, saiu na mesma tarde com setenta. Hoje é a festa da última tora. O portão está aberto, há lugar à mesa, e alguma coisa está contando.',
   ),
   summary: say(
     'A journey into a forest that changes its mind, toward the house of a hag. A palisade to defend, an owlbear, elven bridges over a ravine of spiders, a drowned court that still dances, a supper nobody should eat, and a tree with a thorn in its heart. More cunning than brute force.',
@@ -45,22 +45,22 @@ export const HEART_OF_THE_OLDWOOD = inEachLanguage<ReadyCampaign>((say, language
       tokens: [
         {
           creature: 'commoner',
-          name: say('Odile Crumb', 'Odila Migalha'),
+          name: 'Audrey Crawford',
           look: 'odile-crumb',
           at: [14, 8],
         },
         {
           creature: 'commoner',
-          name: say('Garrick Thole', 'Germano Toral'),
+          name: 'Garrick Thorne',
           look: 'garrick-thole',
           at: [18, 7],
         },
-        { creature: 'commoner', name: say('Lark', 'Cotovia'), look: 'lark-thole', at: [20, 9] },
+        { creature: 'commoner', name: 'Clara', look: 'lark-thole', at: [20, 9] },
         { creature: 'commoner', name: say('Sawyer', 'Serrador'), at: [19, 13] },
         { creature: 'commoner', name: say('Woodcutter', 'Lenhadora'), at: [22, 10] },
         {
           creature: 'commoner',
-          name: say('Young Ned', 'Jovem Neco'),
+          name: say('Young Ned', 'Jovem Ned'),
           look: 'young-ned',
           at: [6, 17],
         },
@@ -74,7 +74,7 @@ export const HEART_OF_THE_OLDWOOD = inEachLanguage<ReadyCampaign>((say, language
         { creature: 'awakened-tree', at: [29, 10], hidden: true },
       ],
       treasure: [
-        // What Odile gives those who go in.
+        // What Audrey gives those who go in.
         { ...healing(say), at: [10.75, 5], size: 0.5, hidden: true },
         { ...healing(say), at: [10.75, 5.7], size: 0.5, hidden: true },
         { ...healing(say), at: [10.75, 6.4], size: 0.5, hidden: true },
@@ -97,7 +97,7 @@ export const HEART_OF_THE_OLDWOOD = inEachLanguage<ReadyCampaign>((say, language
         [1, 16],
       ],
       tokens: [
-        { creature: 'commoner', name: say('Barnaby', 'Barnabé'), at: [9, 16] },
+        { creature: 'commoner', name: 'Barnaby', at: [9, 16] },
         { creature: 'briar-root', at: [14, 11] },
         { creature: 'briar-root', at: [17, 12] },
         { creature: 'briar-root', at: [20, 6], hidden: true },
@@ -106,7 +106,7 @@ export const HEART_OF_THE_OLDWOOD = inEachLanguage<ReadyCampaign>((say, language
       treasure: [
         {
           item: 'battleaxe',
-          name: say('Barnaby’s axe', 'Machado de Barnabé'),
+          name: say('Barnaby’s axe', 'Machado de Barnaby'),
           at: [7.1, 17.7],
         },
         // In the neck of the owlbear.
@@ -136,14 +136,14 @@ export const HEART_OF_THE_OLDWOOD = inEachLanguage<ReadyCampaign>((say, language
         { creature: 'giant-spider', at: [18, 9], hidden: true },
         {
           creature: 'scout',
-          name: say('Faelin, the sentry', 'Faelin, o vigia'),
+          name: say('Lucian, the sentry', 'Lucian, o vigia'),
           look: 'faelin-the-sentry',
           at: [21, 8],
         },
         { creature: 'ettercap', at: [18, 17] },
         { creature: 'giant-wolf-spider', at: [12, 17] },
         { creature: 'giant-wolf-spider', at: [8, 19] },
-        { creature: 'commoner', name: say('Tess', 'Teca'), at: [12, 20], hidden: true },
+        { creature: 'commoner', name: 'Tess', at: [12, 20], hidden: true },
         { creature: 'commoner', name: say('Peddler', 'Mascate'), at: [14, 20], hidden: true },
         { creature: 'phase-spider', at: [31, 16] },
         { creature: 'ettercap', at: [29, 18] },
@@ -199,7 +199,7 @@ export const HEART_OF_THE_OLDWOOD = inEachLanguage<ReadyCampaign>((say, language
         { creature: 'giant-toad', at: [16, 19], hidden: true },
         {
           creature: 'ghost',
-          name: say('Lady Silvaine', 'Dama Silvaine'),
+          name: say('Lady Evangeline', 'Dama Evangeline'),
           look: 'lady-silvaine',
           at: [30, 11],
         },
@@ -222,7 +222,7 @@ export const HEART_OF_THE_OLDWOOD = inEachLanguage<ReadyCampaign>((say, language
     },
     {
       id: 'briar-house',
-      name: say('The house of Mother Briar', 'A casa de Mãe Espinheira'),
+      name: say('The house of Mother Briar', 'A casa de Mãe Briar'),
       ...{ columns: 34, rows: 24, gridTone: 'light' },
       revealed: [[0, 9, 3, 6]],
       party: [
@@ -232,7 +232,7 @@ export const HEART_OF_THE_OLDWOOD = inEachLanguage<ReadyCampaign>((say, language
         [1, 12],
       ],
       tokens: [
-        { creature: 'cat', name: say('Soot', 'Fuligem'), at: [4, 11] },
+        { creature: 'cat', name: 'Sable', at: [4, 11] },
         { creature: 'shrieker', at: [6, 8] },
         { creature: 'violet-fungus', at: [13, 9] },
         { creature: 'violet-fungus', at: [13, 14] },
@@ -241,12 +241,12 @@ export const HEART_OF_THE_OLDWOOD = inEachLanguage<ReadyCampaign>((say, language
         { creature: 'swarm-of-ravens', at: [21, 17] },
         { creature: 'shambling-mound', at: [19, 19], hidden: true },
         { creature: 'mother-briar', at: [26, 11] },
-        { creature: 'commoner', name: say('Lark', 'Cotovia'), look: 'lark-thole', at: [22, 14] },
+        { creature: 'commoner', name: 'Clara', look: 'lark-thole', at: [22, 14] },
       ],
       treasure: [
         {
           item: 'jar-of-years',
-          note: say('Ned, 48', 'Neco, 48'),
+          note: 'Ned, 48',
           at: [29.35, 5.2],
           size: 0.5,
         },
@@ -284,7 +284,7 @@ export const HEART_OF_THE_OLDWOOD = inEachLanguage<ReadyCampaign>((say, language
         [1, 12],
       ],
       tokens: [
-        { creature: 'dryad', name: say('Amarel', 'Amarílis'), at: [12, 2] },
+        { creature: 'dryad', name: 'Laurel', at: [12, 2] },
         { creature: 'ankheg', at: [10, 19] },
         { creature: 'ankheg', at: [12, 20], hidden: true },
         { creature: 'mother-briar', at: [29, 13] },
@@ -294,14 +294,14 @@ export const HEART_OF_THE_OLDWOOD = inEachLanguage<ReadyCampaign>((say, language
         { creature: 'briar-root', at: [27, 8], hidden: true },
         {
           creature: 'commoner',
-          name: say('Lark', 'Cotovia'),
+          name: 'Clara',
           look: 'lark-thole',
           at: [22, 13],
           hidden: true,
         },
         {
           creature: 'commoner',
-          name: say('Garrick Thole', 'Germano Toral'),
+          name: 'Garrick Thorne',
           look: 'garrick-thole',
           at: [18, 12],
           hidden: true,

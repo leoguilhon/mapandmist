@@ -122,27 +122,27 @@ describe('growing', () => {
     const id = await start(solo);
     const { told } = await sit(api, solo, id);
     await vi.waitFor(() => expect(told.characters).toHaveLength(4));
-    const anselmo = told.characters!.find(({ name }) => name.startsWith('Anselmo'))!;
+    const anselm = told.characters!.find(({ name }) => name.startsWith('Anselm'))!;
 
     // Nobody plays them yet, and still the game master may keep a copy.
     const save = () =>
-      api.call<OwnProfile>('PUT', `/profiles/me/characters/${anselmo.id}`, {
+      api.call<OwnProfile>('PUT', `/profiles/me/characters/${anselm.id}`, {
         cookie: solo.cookie,
       });
     const saved = await save();
     expect(saved.status).toBe(200);
     expect(saved.body.characters[0]).toMatchObject({
-      ...{ name: anselmo.name, level: 1 },
-      origin: { characterId: anselmo.id, changed: false },
+      ...{ name: anselm.name, level: 1 },
+      origin: { characterId: anselm.id, changed: false },
     });
-    expect((await post(solo, id, anselmo.id, 'play', { alone: true })).status).toBe(204);
+    expect((await post(solo, id, anselm.id, 'play', { alone: true })).status).toBe(204);
 
-    const level = (body: LevelUp) => post(solo, id, anselmo.id, 'level', body);
+    const level = (body: LevelUp) => post(solo, id, anselm.id, 'level', body);
     const spells = ['spiritual-weapon'];
     const up = await level({ ...CHOICE, spells });
     expect(up.status).toBe(201);
     expect(up.body as unknown as LevelGain).toEqual({ die: 5, hitPoints: 8 });
-    const now = () => told.sheets.findLast((sheet) => sheet.id === anselmo.id)!.character!;
+    const now = () => told.sheets.findLast((sheet) => sheet.id === anselm.id)!.character!;
     await vi.waitFor(() => expect(now().sheet.level).toBe(2));
     expect(now().sheet).toMatchObject({ maxHitPoints: 19, notes: CHOICE.notes });
     expect(now().sheet.spellcasting.slots[0]).toBe(3);

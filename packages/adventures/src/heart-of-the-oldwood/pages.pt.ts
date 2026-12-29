@@ -7,7 +7,7 @@ const VILLAGE = '1. A noite da última tora';
 const STONES = '2. As pedras e a ursa-coruja';
 const RAVINE = '3. A ravina das teias';
 const COURT = '4. A corte afogada';
-const HOUSE = '5. A casa de Mãe Espinheira';
+const HOUSE = '5. A casa de Mãe Briar';
 const TREE = '6. O coração da mata';
 
 export const PAGES: Readonly<Record<PageId, PageText>> = {
@@ -17,18 +17,18 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     text: prose`
       Há muito, muito tempo, uma bruxa pequena e faminta bateu à beira da **Mata Velha**. A árvore mais antiga dali, um carvalho que todo mundo chama de **Avô**, deixou que ela entrasse. Pediu três promessas, e a senhora da corte élfica mandou gravá-las em pedra: só leve o que uma mão tiver dado, não fira o hóspede que comeu do seu pão, responda ao nome com que chegou.
 
-      Ela cumpriu tudo à risca, e é esse o problema. **Mãe Espinheira** nunca roubou nada. Ela vende: um jantar, uma cama, a saída da mata. O preço são sempre anos. Há duzentos anos, pediu aos elfos, com muita educação, que prometessem deixar as portas abertas na noite do solstício. Eles prometeram. Depois ela convenceu o rio a aparecer.
+      Ela cumpriu tudo à risca, e é esse o problema. **Mãe Briar** nunca roubou nada. Ela vende: um jantar, uma cama, a saída da mata. O preço são sempre anos. Há duzentos anos, pediu aos elfos, com muita educação, que prometessem deixar as portas abertas na noite do solstício. Eles prometeram. Depois ela convenceu o rio a aparecer.
 
-      Na primavera passada, **Cotovia**, a filha de um lenhador, ficou três dias perdida na mata. O pai, **Germano Toral**, encontrou uma velhinha gentil que se ofereceu para ajudar. Ela lhe deu um espinho negro do tamanho de uma espada e pediu que o martelasse na árvore mais velha que achasse. Ele martelou. Uma mão deu, então ela pôde levar: desde aquele dia, os oitocentos anos do Avô pingam nos potes dela. Os caminhos vão para onde ela quer. As árvores andam.
+      Na primavera passada, **Clara**, a filha de um lenhador, ficou três dias perdida na mata. O pai, **Garrick Thorne**, encontrou uma velhinha gentil que se ofereceu para ajudar. Ela lhe deu um espinho negro do tamanho de uma espada e pediu que o martelasse na árvore mais velha que achasse. Ele martelou. Uma mão deu, então ela pôde levar: desde aquele dia, os oitocentos anos do Avô pingam nos potes dela. Os caminhos vão para onde ela quer. As árvores andam.
 
-      Mas a árvore está empurrando o espinho para fora, e só uma mão do mesmo sangue consegue cravar o último dedo. Mãe Espinheira mandou chamar Cotovia. Quando o coração do Avô parar, a mata inteira será dela, e a mata já começou a andar na direção do vale.
+      Mas a árvore está empurrando o espinho para fora, e só uma mão do mesmo sangue consegue cravar o último dedo. Mãe Briar mandou chamar Clara. Quando o coração do Avô parar, a mata inteira será dela, e a mata já começou a andar na direção do vale.
 
       ## O caminho dos heróis
-      - Eles defendem a vila de **Último Toco** na noite em que as árvores vêm buscar Cotovia.
+      - Eles defendem a vila de **Último Toco** na noite em que as árvores vêm buscar Clara.
       - Encontram a passagem por um círculo de pedras, vigiado por uma ursa-coruja com dor.
       - Atravessam a ravina das aranhas pelas pontes dos elfos.
       - Descobrem o nome antigo da bruxa em uma corte que se afogou e continua dançando.
-      - Sentam-se para jantar com Mãe Espinheira, ou entram pela despensa.
+      - Sentam-se para jantar com Mãe Briar, ou entram pela despensa.
       - Arrancam o espinho do coração da árvore mais velha.
     `,
   },
@@ -52,11 +52,11 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       - quando saem da corte afogada (5º).
 
       ## Mais ou menos gente
-      - Com três, tire uma criatura comum de cada luta. Mãe Espinheira tem 100 pontos de vida e uma raiz a menos.
-      - Com cinco, acrescente uma. Mãe Espinheira tem 150 pontos de vida e uma raiz a mais.
+      - Com três, tire uma criatura comum de cada luta. Mãe Briar tem 100 pontos de vida e uma raiz a menos.
+      - Com cinco, acrescente uma. Mãe Briar tem 150 pontos de vida e uma raiz a mais.
 
       ## Astúcia antes da força
-      Mãe Espinheira é demais para quem só chega perto e bate. O grupo vence com o que aprendeu no caminho: as três promessas, o nome dela, como o espinho entrou e o que a trompa faz. Se as pessoas esquecerem alguma coisa, deixe que os personagens lembrem.
+      Mãe Briar é demais para quem só chega perto e bate. O grupo vence com o que aprendeu no caminho: as três promessas, o nome dela, como o espinho entrou e o que a trompa faz. Se as pessoas esquecerem alguma coisa, deixe que os personagens lembrem.
 
       ## Descansos
       Cada capítulo é mais ou menos um dia: um descanso curto no meio e um longo no fim. Em cada um há um lugar seguro, e a página diz qual.
@@ -67,22 +67,22 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     title: 'Quem é quem',
     text: prose`
       ## Em Último Toco
-      - **Odila Migalha**, dona da taverna O Machado Cego. Sessenta anos, redonda e sem pressa. Primeiro dá comida, depois faz perguntas. Tricota desde a primavera e não sabe dizer por quê.
-      - **Germano Toral**, mestre dos lenhadores. É o homem mais forte do vale e não dorme desde abril. Ele sabe o que fez. Não contou a ninguém.
-      - **Cotovia**, a filha dele, vinte anos. Engraçada, teimosa, boa de escalada. Desde que se perdeu, cantarola baixinho, bem devagar, e não percebe.
-      - **Jovem Neco**, que tinha vinte e dois anos na semana passada e agora tem setenta. Ainda sobe nas mesas, e dói.
+      - **Audrey Crawford**, dona da taverna O Machado Cego. Sessenta anos, redonda e sem pressa. Primeiro dá comida, depois faz perguntas. Tricota desde a primavera e não sabe dizer por quê.
+      - **Garrick Thorne**, mestre dos lenhadores. É o homem mais forte do vale e não dorme desde abril. Ele sabe o que fez. Não contou a ninguém.
+      - **Clara**, a filha dele, vinte anos. Engraçada, teimosa, boa de escalada. Desde que se perdeu, cantarola baixinho, bem devagar, e não percebe.
+      - **Jovem Ned**, que tinha vinte e dois anos na semana passada e agora tem setenta. Ainda sobe nas mesas, e dói.
 
       ## Na Mata Velha
-      - **Barnabé**, um lenhador em cima de um pinheiro. Acha que está lá há uma hora.
-      - **Faelin**, um elfo de vigia na plataforma alta. Espera que venham rendê-lo, e está duzentos anos atrasado para o jantar.
-      - **Teca**, que saiu para buscar lenha no verão, e um **mascate** que vende para qualquer um.
-      - **Dama Silvaine**, que deu o último baile da corte élfica e não deixou que acabasse.
-      - **Amarílis**, a dríade do Avô. Disse não a Mãe Espinheira.
+      - **Barnaby**, um lenhador em cima de um pinheiro. Acha que está lá há uma hora.
+      - **Lucian**, um elfo de vigia na plataforma alta. Espera que venham rendê-lo, e está duzentos anos atrasado para o jantar.
+      - **Tess**, que saiu para buscar lenha no verão, e um **mascate** que vende para qualquer um.
+      - **Dama Evangeline**, que deu o último baile da corte élfica e não deixou que acabasse.
+      - **Laurel**, a dríade do Avô. Disse não a Mãe Briar.
       - **O Avô**, a árvore mais velha. Ele dorme, e a mata inteira escuta a respiração dele.
 
       ## Na casa da fumaça
-      - **Mãe Espinheira**, uma bruxa. Avental limpo, bons modos, letra linda. Tem orgulho de nunca ter quebrado uma promessa. Já se chamou **Urtiguinha** e prefere que ninguém saiba.
-      - **Fuligem**, o gato dela. Ele não fala. Ele faz que sim com a cabeça.
+      - **Mãe Briar**, uma bruxa. Avental limpo, bons modos, letra linda. Tem orgulho de nunca ter quebrado uma promessa. Já se chamou **Ivy** e prefere que ninguém saiba.
+      - **Sable**, o gato dela. Ele não fala. Ele faz que sim com a cabeça.
     `,
   },
   forest: {
@@ -92,13 +92,13 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       A Mata Velha não é má. Está dormindo, e outra pessoa está dando as ordens. Use estas regras em todos os trechos de estrada.
 
       ## Os caminhos
-      Os caminhos mudam de lugar quando ninguém está olhando. Um caminho com alguma coisa ao longo dele fica onde está: um fio, uma fileira de lanternas, uma pessoa que vigia. É para isso que serve a [[Novelo de Lã Vermelha|lã vermelha]] de Odila. Se as pessoas disserem que vão desenrolando o fio, anote. No fim, isso conta.
+      Os caminhos mudam de lugar quando ninguém está olhando. Um caminho com alguma coisa ao longo dele fica onde está: um fio, uma fileira de lanternas, uma pessoa que vigia. É para isso que serve a [[Novelo de Lã Vermelha|lã vermelha]] de Audrey. Se as pessoas disserem que vão desenrolando o fio, anote. No fim, isso conta.
 
       ## O tempo
       Um dia lá dentro pode ser uma hora aqui fora, ou uma semana. Use para causar estranheza, nunca como castigo: quando o grupo sair, passou o tempo de que a história precisa.
 
       ## Os anos
-      Quem come à mesa de Mãe Espinheira paga **dezesseis anos por colherada**. Os anos só mudam a aparência e o barulho dos joelhos; nenhum número da ficha muda. Eles ficam em um pote com o nome da pessoa e voltam para o dono quando alguém abre a tampa.
+      Quem come à mesa de Mãe Briar paga **dezesseis anos por colherada**. Os anos só mudam a aparência e o barulho dos joelhos; nenhum número da ficha muda. Eles ficam em um pote com o nome da pessoa e voltam para o dono quando alguém abre a tampa.
 
       ## O fogo e o machado
       O fogo assusta a mata, e ela lembra quem acendeu. Uma fogueira em chão limpo não tem problema. Uma árvore em chamas atrai 1d4 [[Arbusto desperto|arbustos despertos]] antes de passar uma hora, com musgo molhado e más intenções.
@@ -122,8 +122,8 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       ## O que pode acontecer
       - **A serra grande** é para dois. As duplas disputam quem corta um tronco primeiro: Força (Atletismo) contra um bônus de +3, melhor de três. Quem ganha leva uma coroa de folhas e a primeira fatia da torta.
       - As crianças tiram a sorte com uma cantiga. Leia quando alguém prestar atenção.
-      - [[Plebeu|Cotovia]] tira alguém para dançar. Dança bem, mas sempre meia batida atrasada, como se seguisse outra música.
-      - [[Plebeu|Germano]] está sentado de costas para a floresta. É o mestre dos lenhadores e devia começar a serrar. Diz que está com dor no ombro.
+      - [[Plebeu|Clara]] tira alguém para dançar. Dança bem, mas sempre meia batida atrasada, como se seguisse outra música.
+      - [[Plebeu|Garrick]] está sentado de costas para a floresta. É o mestre dos lenhadores e devia começar a serrar. Diz que está com dor no ombro.
 
       > “Uma é a mão que te deu, duas é o pão que partiu, três é o nome que trouxe, e fora a raposa que fugiu!”
 
@@ -142,9 +142,9 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       Quem perguntar por aí, ou passar a torta de cebola, ouve uma destas.
 
       - “O último toco mudou de lugar. No outono passado eu almocei sentado nele, do lado de cá do riacho. Agora ele está do lado de lá. Então, onde foi que a gente cortou essa tora?”
-      - “Barnabé foi procurar o machado bom dele há dois dias. Disse que não estava preocupado. Disse isso há dois dias.”
-      - “O Jovem Neco voltou. Não fique olhando quando encontrar com ele. E não chame de Velho Neco, que ele chora.”
-      - “Cotovia ficou três dias perdida na primavera. Germano entrou lá com um martelo e trouxe a menina antes do jantar. Um **martelo**. Quem procura a filha com um martelo?”
+      - “Barnaby foi procurar o machado bom dele há dois dias. Disse que não estava preocupado. Disse isso há dois dias.”
+      - “O Jovem Ned voltou. Não fique olhando quando encontrar com ele. E não chame de Velho Ned, que ele chora.”
+      - “Clara ficou três dias perdida na primavera. Garrick entrou lá com um martelo e trouxe a menina antes do jantar. Um **martelo**. Quem procura a filha com um martelo?”
       - “Tem fumaça na mata, umas noites. De chaminé, eu acho. Ninguém mora lá. Tem cheiro de bolo.”
       - “Minha avó conhecia a cantiga de tirar a sorte. A avó dela também. Ela dizia que não é para sortear, é para lembrar. Do quê, ela não lembrava.”
 
@@ -164,7 +164,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
 
       ## A luta, em ondas
       - **Primeiro**, os arbustos entram correndo como cachorros. Vão atrás das tochas e da fogueira e jogam terra em cima. Só arranham quem estiver no caminho.
-      - **Na segunda rodada**, uma [[Raiz Espinheira|raiz espinheira]] rompe o chão ao lado das mesas e agarra o serrador. Quando for cortada, ou duas rodadas depois, a outra brota ao lado de Cotovia. Segura a moça pelo pulso, com delicadeza, e puxa na direção do portão.
+      - **Na segunda rodada**, uma [[Raiz Espinheira|raiz espinheira]] rompe o chão ao lado das mesas e agarra o serrador. Quando for cortada, ou duas rodadas depois, a outra brota ao lado de Clara. Segura a moça pelo pulso, com delicadeza, e puxa na direção do portão.
       - **Na quarta rodada**, chega a [[Árvore desperta|árvore desperta]]. Anda devagar e não olha para ninguém. Para no meio do portão e começa a criar raízes. Se ainda estiver ali depois de três rodadas, o portão nunca mais fecha.
 
       ## A vila ajuda
@@ -177,18 +177,18 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       - **O portão** fica aberto em toda Noite da Tora há noventa anos, e as dobradiças gostam assim. Força CD 15 para fechar, com vantagem para quem se lembrar da manteiga em cima da mesa.
 
       ## A carta
-      > Há um papel amarrado em um galho, com barbante e um laço caprichado. A letra é linda. “Prezado Germano, está ficando frouxo. Mande-me a mão que cravou, ou a mais parecida com ela, antes da lua nova. Do contrário, iremos todos jantar aí. Com estima, M. E.”
+      > Há um papel amarrado em um galho, com barbante e um laço caprichado. A letra é linda. “Prezado Garrick, está ficando frouxo. Mande-me a mão que cravou, ou a mais parecida com ela, antes da lua nova. Do contrário, iremos todos jantar aí. Com estima, M. E.”
 
-      Germano lê, não diz nada e vai para casa. Cotovia fica olhando. Se as árvores vencerem, ninguém morre: elas levam a tora, derrubam a paliçada e deixam a carta em cima da mesa.
+      Garrick lê, não diz nada e vai para casa. Clara fica olhando. Se as árvores vencerem, ninguém morre: elas levam a tora, derrubam a paliçada e deixam a carta em cima da mesa.
     `,
   },
   ned: {
     chapter: VILLAGE,
-    title: '3. O Jovem Neco',
+    title: '3. O Jovem Ned',
     text: prose`
       > Um velho está sentado à janela com uma manta nos joelhos. A calça ficou curta e a camisa ficou larga. Quando vê vocês, ele se levanta de um pulo, se arrepende e segura na mesa. “Vocês foram lá e lutaram com elas! Eu também teria ido. Sou o corredor mais rápido de Último Toco. **Era**. Na terça-feira.”
 
-      [[Plebeu|Neco]] entrou na mata às sete da manhã, com vinte e dois anos, para procurar um freixo reto que desse um bom cabo. Saiu às quatro da tarde. Conta tudo com gosto, porque mais ninguém tem coragem de perguntar.
+      [[Plebeu|Ned]] entrou na mata às sete da manhã, com vinte e dois anos, para procurar um freixo reto que desse um bom cabo. Saiu às quatro da tarde. Conta tudo com gosto, porque mais ninguém tem coragem de perguntar.
 
       ## O que ele conta
       - O caminho ia para onde queria, e queria ir para uma casa. Ela tem um jardim sem uma única erva daninha e fumaça na chaminé.
@@ -198,7 +198,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       - O gato o acompanhou até a porta. Fez que sim com a cabeça.
 
       ## O que ele pode dar
-      [[Almoço do Jovem Neco|O almoço dele]] ainda está na mesa, embrulhado no pano. Ele não tem coragem de comer. “Levem. Se tiverem que se sentar lá, comam **isto**.” É um bom conselho, melhor do que ele imagina: página [[21. O jantar está servido]].
+      [[Almoço do Jovem Ned|O almoço dele]] ainda está na mesa, embrulhado no pano. Ele não tem coragem de comer. “Levem. Se tiverem que se sentar lá, comam **isto**.” É um bom conselho, melhor do que ele imagina: página [[21. O jantar está servido]].
 
       ## O que ele pede
       Que tragam o pote dele de volta. Se rirem dele, ele ri também, um instante atrasado. Se alguém perguntar o que faria com quarenta e oito anos, responde que estava pensando em ir falar com a moça que vende velas.
@@ -208,19 +208,19 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     chapter: VILLAGE,
     title: '4. O martelo na bancada',
     text: prose`
-      > A casa de Germano Toral é a mais arrumada da vila. Cada ferramenta tem o seu prego, com o contorno desenhado na parede atrás dela. Um dos contornos está vazio: um martelo grande. Em cima da bancada há uma coisa pesada, debaixo de um pano.
+      > A casa de Garrick Thorne é a mais arrumada da vila. Cada ferramenta tem o seu prego, com o contorno desenhado na parede atrás dela. Um dos contornos está vazio: um martelo grande. Em cima da bancada há uma coisa pesada, debaixo de um pano.
 
-      Germano está de pé diante da lareira apagada. Cotovia está lá em cima, ou finge que está. A porta não está trancada, e ele não se vira.
+      Garrick está de pé diante da lareira apagada. Clara está lá em cima, ou finge que está. A porta não está trancada, e ele não se vira.
 
       ## O que há para achar
-      - Debaixo do pano está o [[Martelo de Germano]]. Revele. Inteligência (Natureza) CD 12: as farpas negras no ferro não vêm de nenhuma árvore do vale.
+      - Debaixo do pano está o [[Martelo de Garrick]]. Revele. Inteligência (Natureza) CD 12: as farpas negras no ferro não vêm de nenhuma árvore do vale.
       - Uma farpa dentro da mão pulsa, no mesmo ritmo do som que vem de baixo do chão.
-      - Na parede, a lápis, estão a altura de Cotovia em cada aniversário e **três riscos** em abril, um para cada dia em que ela sumiu.
+      - Na parede, a lápis, estão a altura de Clara em cada aniversário e **três riscos** em abril, um para cada dia em que ela sumiu.
 
       ## O que ele fez
       Ele conta a quem for gentil, ou a quem puser o martelo na frente dele. Carisma (Persuasão) CD 13 se o grupo não fizer nem uma coisa nem outra.
 
-      > “Eu teria dado qualquer coisa. Ela disse que não toma nada de ninguém, meu bem, só peço um favor. Um prego para bater. Preto, do comprimento do meu braço. Na primeira martelada eu soube que era errado. A árvore… ela **puxou o ar**. Eu dei mais nove. E Cotovia estava em casa antes do jantar.”
+      > “Eu teria dado qualquer coisa. Ela disse que não toma nada de ninguém, meu bem, só peço um favor. Um prego para bater. Preto, do comprimento do meu braço. Na primeira martelada eu soube que era errado. A árvore… ela **puxou o ar**. Eu dei mais nove. E Clara estava em casa antes do jantar.”
 
       ## O que ele sabe
       - A árvore tem um oco debaixo das raízes, onde cabe uma carroça, e lá dentro há um coração. O prego está nele.
@@ -228,7 +228,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       - A velha podia ter feito aquilo sozinha, ele acha. Era forte. Mas estendeu o espinho para ele e **esperou até que ele pegasse**.
 
       ## O que fazer com ele
-      Ele se oferece para ir. Estaria perdido antes do meio-dia: os caminhos o conhecem. Se o grupo o fizer contar para a vila, há gritos, depois Odila põe um prato na frente dele, e acabou. Se o grupo guardar o segredo, ele fica devendo. De um jeito ou de outro, alguém devia pedir a ele que tome conta da **ponta do fio vermelho**. Siga para [[A moça no caminho]].
+      Ele se oferece para ir. Estaria perdido antes do meio-dia: os caminhos o conhecem. Se o grupo o fizer contar para a vila, há gritos, depois Audrey põe um prato na frente dele, e acabou. Se o grupo guardar o segredo, ele fica devendo. De um jeito ou de outro, alguém devia pedir a ele que tome conta da **ponta do fio vermelho**. Siga para [[A moça no caminho]].
     `,
   },
   dawn: {
@@ -239,7 +239,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
 
       > Há neblina no campo de tocos. Uma moça caminha por ele com as botas boas e uma trouxinha no ombro. Não corre. À frente dela, as árvores vão abrindo caminho, uma depois da outra, como gente que segura a porta para alguém passar.
 
-      Cotovia leu a carta. Disse sim para a mata, em voz alta, da janela: ela vai, e a vila fica em paz.
+      Clara leu a carta. Disse sim para a mata, em voz alta, da janela: ela vai, e a vila fica em paz.
 
       ## A perseguição
       O caminho se fecha atrás dela. Quem for atrás faz três testes e escolhe a cada vez: Força (Atletismo) para abrir passagem, Destreza (Acrobacia) para se esgueirar ou Sabedoria (Sobrevivência) para ver onde o caminho vai estar. CD 12.
@@ -253,9 +253,9 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       Se as pessoas vencerem, deixe que vençam: Carisma (Persuasão) CD 15, ou um plano melhor que o dela. Então ela espera na taverna, e você a tira dos dois últimos mapas. Do contrário, as árvores se põem no meio, com toda a educação, e ela some.
 
       ## O que a vila dá
-      Odila traz o que tem atrás do balcão. Revele no mapa: quatro [[Poção de Cura|poções de cura]] e o [[Novelo de Lã Vermelha]]. “Ia ser um cobertor. Amarrem uma ponta na minha porta e não larguem a outra. Um caminho não tem como fugir se estiver **amarrado**.”
+      Audrey traz o que tem atrás do balcão. Revele no mapa: quatro [[Poção de Cura|poções de cura]] e o [[Novelo de Lã Vermelha]]. “Ia ser um cobertor. Amarrem uma ponta na minha porta e não larguem a outra. Um caminho não tem como fugir se estiver **amarrado**.”
 
-      A vila promete 100 po por Cotovia e tem 60. **Todos chegam ao 2º nível.** Siga para [[Um caminho que muda de ideia]].
+      A vila promete 100 po por Clara e tem 60. **Todos chegam ao 2º nível.** Siga para [[Um caminho que muda de ideia]].
     `,
   },
   thread: {
@@ -279,7 +279,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       Um pedaço de chão limpo com um círculo de cinza velha: outras pessoas já dormiram aqui. Se ninguém ficar de guarda, de manhã as árvores estão em um círculo apertado em volta do acampamento, ao alcance da mão, todas **inclinadas para dentro**. Não fazem nada. Leva uma hora para se espremer e sair.
 
       ## Achar o caminho
-      Quem vai na frente rola Sabedoria (Sobrevivência) CD 12. Com o fio, uma falha custa uma hora. Sem ele, o grupo encontra as próprias pegadas, e cada um descobre que falta uma coisa na mochila: uma colher, uma vela, uma meia. Mãe Espinheira não pegou nada. As coisas **caíram**, e ninguém percebeu.
+      Quem vai na frente rola Sabedoria (Sobrevivência) CD 12. Com o fio, uma falha custa uma hora. Sem ele, o grupo encontra as próprias pegadas, e cada um descobre que falta uma coisa na mochila: uma colher, uma vela, uma meia. Mãe Briar não pegou nada. As coisas **caíram**, e ninguém percebeu.
     `,
   },
   pine: {
@@ -288,12 +288,12 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     text: prose`
       > Um tronco atravessa um riacho, e alguém talhou degraus nele. Do outro lado há um pinheiro alto, sozinho. Dos galhos pende uma bota, com um pé dentro. “Psiu!”, diz o pinheiro. “Ela já foi?”
 
-      É [[Plebeu|Barnabé]], que foi procurar o machado bom dele. Está lá em cima há dois dias e tem certeza de que foi uma hora. Só estranha a fome.
+      É [[Plebeu|Barnaby]], que foi procurar o machado bom dele. Está lá em cima há dois dias e tem certeza de que foi uma hora. Só estranha a fome.
 
       ## Como tirá-lo de lá
       Ele não sai enquanto não o convencerem de que a fera foi embora. Ela não foi.
 
-      - Subir: Força (Atletismo) CD 10. Os galhos são firmes; os braços de Barnabé são mais.
+      - Subir: Força (Atletismo) CD 10. Os galhos são firmes; os braços de Barnaby são mais.
       - Conversar: Carisma (Persuasão) CD 12, ou um pedaço da torta da véspera, sem rolar nada.
       - Ele escorrega no último galho. Alguém pode segurá-lo, com uma salvaguarda de Força CD 12. Se ninguém segurar, ele manca, reclama e está ótimo.
 
@@ -354,11 +354,11 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       - **Tirar a farpa.** Destreza (Prestidigitação) ou Sabedoria (Medicina) CD 13, com uma ação, ao lado dela. Quando a farpa sai, ela se senta, faz cara de surpresa e pega no sono.
 
       ## O que há para achar
-      - A [[Farpa Negra]]. Revele. Ela combina com os riscos do [[Martelo de Germano]] e pulsa dentro da mão.
+      - A [[Farpa Negra]]. Revele. Ela combina com os riscos do [[Martelo de Garrick]] e pulsa dentro da mão.
       - Uma [[Mochila]] que foi de alguém que fazia mapas, com 35 po, uma poção e [[Botas Élficas]]. O último mapa tem a mesma clareira nove vezes.
 
       ## Mais tarde
-      Se o grupo a ajudou, ela aparece mais uma vez, quando a coisa estiver feia: na estrada para o pântano, ou no jardim de Mãe Espinheira, onde atravessa a sebe em linha reta. Se a mataram, há dois ovos na toca, ainda mornos. Isso fica para as pessoas resolverem.
+      Se o grupo a ajudou, ela aparece mais uma vez, quando a coisa estiver feia: na estrada para o pântano, ou no jardim de Mãe Briar, onde atravessa a sebe em linha reta. Se a mataram, há dois ovos na toca, ainda mornos. Isso fica para as pessoas resolverem.
 
       Quando as pedras abrirem o caminho, **todos chegam ao 3º nível**. Siga para [[A estrada dos alces]].
     `,
@@ -372,7 +372,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       Até a ravina é um dia de caminhada. Os elfos passavam por aqui montados em alces, e um dos alces continua por perto.
 
       ## O pedágio
-      Um [[Sátiro|sátiro]] chamado **Bardana** está sentado em um arco e cobra pedágio: uma canção que ninguém nunca cantou para ele, ou uma piada. Carisma (Atuação) CD 13, ou uma piada boa contada à mesa, que sempre basta. Ele ri alto demais. Todos os amigos dele foram embora da mata, e faz uma semana que está ali sozinho.
+      Um [[Sátiro|sátiro]] chamado **Burke** está sentado em um arco e cobra pedágio: uma canção que ninguém nunca cantou para ele, ou uma piada. Carisma (Atuação) CD 13, ou uma piada boa contada à mesa, que sempre basta. Ele ri alto demais. Todos os amigos dele foram embora da mata, e faz uma semana que está ali sozinho.
 
       Ele paga a boa companhia com bons conselhos:
       - “As aranhas engordaram neste verão. Vão por cima, não por baixo. E sem barulho.”
@@ -445,7 +445,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     text: prose`
       > Um elfo de verde está junto ao parapeito, de costas para vocês, muito ereto. A lamparina está acesa, e cheia de óleo. Em cima da mesa há meia maçã, ainda branca. “Vocês estão atrasados”, ele diz, sem se virar. “Eu já estava achando que tinham me esquecido. Senha?”
 
-      [[Batedor|Faelin]] assumiu a vigia há duzentos anos e está ali, pelas contas dele, há cinco horas. Nesta plataforma o tempo não passa. Foi um presente do Avô aos elfos, para que nenhum vigia ficasse cansado.
+      [[Batedor|Lucian]] assumiu a vigia há duzentos anos e está ali, pelas contas dele, há cinco horas. Nesta plataforma o tempo não passa. Foi um presente do Avô aos elfos, para que nenhum vigia ficasse cansado.
 
       ## A senha
       Ninguém vivo a conhece. Era “solstício”, por causa do baile. O que funciona:
@@ -454,7 +454,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       - A verdade. Ele ri. Depois olha para a ponte atrás do grupo, e para o estado dela, e para de rir.
 
       ## O que ele sabe
-      - A corte fica a sudeste, onde o riacho termina. Hoje é o baile da **Dama Silvaine**. Ele lamenta não poder ir.
+      - A corte fica a sudeste, onde o riacho termina. Hoje é o baile da **Dama Evangeline**. Ele lamenta não poder ir.
       - “Uma velhinha passou por aqui ao pôr do sol. Vende ervas. Pediu que a gente prometesse deixar as portas abertas esta noite, por causa dos joelhos ruins dela, e a minha senhora deu a palavra. Muito educada.”
       - Daqui de cima ele vê fumaça a leste. Ontem não havia casa nenhuma ali.
 
@@ -473,7 +473,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     chapter: RAVINE,
     title: '11. A despensa',
     text: prose`
-      > Há um tronco oco ao lado do riacho. Dele pendem embrulhos brancos, em uma fila bem arrumada, do menor para o maior. Um deles está cantarolando. Outro diz: “Eu já falei, Teca, **essa** de novo não.”
+      > Há um tronco oco ao lado do riacho. Dele pendem embrulhos brancos, em uma fila bem arrumada, do menor para o maior. Um deles está cantarolando. Outro diz: “Eu já falei, Tess, **essa** de novo não.”
 
       É aqui que as tecelãs guardam o que pegaram. Um [[Ettercap|ettercap]] toma conta, com duas [[Aranha-lobo gigante|aranhas-lobo gigantes]] que ele trata como cachorros.
 
@@ -488,7 +488,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       ## Nos embrulhos
       Revele os dois que estão vivos. Eles saem com uma ação e alguma coisa afiada.
 
-      - [[Plebeu|Teca]], que saiu para buscar lenha no verão. Acha que ainda é verão. Já cantou duas vezes todas as músicas que conhece.
+      - [[Plebeu|Tess]], que saiu para buscar lenha no verão. Acha que ainda é verão. Já cantou duas vezes todas as músicas que conhece.
       - Um [[Plebeu|mascate]], gordo, alegre e sem um pingo de vergonha. O [[Saco|saco]] dele está atrás do tronco, com 45 po, uma poção e dois frascos de [[Antitoxina (frasco)|antitoxina]]. Ele oferece metade. Se insistirem, tudo.
       - Os outros são um veado, uma bota muito velha e um javali que **não** fica agradecido.
 
@@ -532,12 +532,12 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       > O riacho fica mais lento e mais largo, e depois deixa de ser riacho. Há água preta entre as árvores. Faz frio, e está tudo muito quieto, e de algum lugar, por cima da água, vem uma música de baile.
 
       ## O gato
-      Em cima de um toco, seco e limpo, está sentado um [[Gato|gato]] preto. Ele olha para cada um, um depois do outro, e faz que sim com a cabeça, como quem conta. Depois vai embora por cima da água, de raiz em raiz. É **Fuligem**. A partir desta noite, Mãe Espinheira sabe quantos pratos pôr na mesa.
+      Em cima de um toco, seco e limpo, está sentado um [[Gato|gato]] preto. Ele olha para cada um, um depois do outro, e faz que sim com a cabeça, como quem conta. Depois vai embora por cima da água, de raiz em raiz. É **Sable**. A partir desta noite, Mãe Briar sabe quantos pratos pôr na mesa.
 
       Se alguém lhe der alguma coisa para comer, ele aceita, pensa no assunto e não esquece. É um gato, mas é um gato justo.
 
       ## O pescador de enguias
-      Um [[Povo-lagarto|homem-lagarto]] chamado **Lodo** mora aqui, em um barco virado. Ele não liga para gente, e isso, vindo dele, é um elogio. Ele troca:
+      Um [[Povo-lagarto|homem-lagarto]] chamado **Tobin** mora aqui, em um barco virado. Ele não liga para gente, e isso, vindo dele, é um elogio. Ele troca:
       - **Sapatos de lama** feitos de junco, um par para cada um: com eles se anda no pântano como em uma estrada. Quer uma história que tenha peixe, ou 5 po.
       - **Enguia defumada**. É ótima.
       - **Um conselho**, de graça: “Quem segura lanterna é mão. Procure a mão. Sem mão, não é lanterna.”
@@ -557,7 +557,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       > Lajes brancas avançam sobre a água, algumas delas um palmo abaixo. Do outro lado estão as paredes de um grande salão sem teto, com árvores saindo pelas janelas. Música. Risadas. À esquerda e à direita do caminho balançam duas lanternas, como se alguém viesse receber vocês.
 
       ## As lanternas
-      São [[Fogo-fátuo|fogos-fátuos]], e no mapa parecem lanternas. Sabedoria (Intuição) CD 14, ou o conselho de Lodo: não há mão nenhuma.
+      São [[Fogo-fátuo|fogos-fátuos]], e no mapa parecem lanternas. Sabedoria (Intuição) CD 14, ou o conselho de Tobin: não há mão nenhuma.
 
       - Eles não atacam. Eles **convidam**. Vão se afastando devagar, por cima da água funda, sempre um pouco mais. Quem estiver sozinho ou ficar olhando faz uma salvaguarda de Sabedoria CD 12 ou dá dez passos na direção deles, para fora das lajes.
       - A água bate no peito, e nela há convidados que chegaram tarde demais: revele os dois [[Zumbi|zumbis]] quando alguém cair ou entrar. Eles agarram e seguram. São lentos e não sobem nas lajes.
@@ -569,7 +569,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       - **Com os sapatos de lama**, rindo.
 
       ## Uma luz na garrafa
-      Quem estender um pote ou uma garrafa vazia para um fogo-fátuo e olhar para o outro lado, assobiando, talvez o pegue: Destreza (Prestidigitação) CD 16. É uma lamparina muito zangada. Os sapos aceitam trocar por alguma coisa: [[15. O cofre inundado]]. Ou dá para soltar na despensa de Mãe Espinheira, o que seria um golpe baixo.
+      Quem estender um pote ou uma garrafa vazia para um fogo-fátuo e olhar para o outro lado, assobiando, talvez o pegue: Destreza (Prestidigitação) CD 16. É uma lamparina muito zangada. Os sapos aceitam trocar por alguma coisa: [[15. O cofre inundado]]. Ou dá para soltar na despensa de Mãe Briar, o que seria um golpe baixo.
 
       A porta do salão está aberta. Está aberta há duzentos anos: [[14. O salão dos convidados]].
     `,
@@ -597,9 +597,9 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       Ela começa quando a música para, quando alguém saca uma arma ou quando alguém diz que eles estão mortos.
       - Os espectros vão para cima de quem disse. Os esqueletos formam pares e empurram as pessoas para as poças.
       - Se alguém pegar um instrumento e continuar a tocar, Carisma (Atuação) CD 14 com uma ação, os esqueletos voltam a dançar.
-      - Eles não saem do salão. Quem estiver com o [[Anel da Dama Silvaine]] ou vier com Faelin nem é atacado.
+      - Eles não saem do salão. Quem estiver com o [[Anel da Dama Evangeline]] ou vier com Lucian nem é atacado.
 
-      Ao sul, uns degraus descem para a água: [[15. O cofre inundado]]. A leste está a senhora: [[16. O trono da Dama Silvaine]].
+      Ao sul, uns degraus descem para a água: [[15. O cofre inundado]]. A leste está a senhora: [[16. O trono da Dama Evangeline]].
     `,
   },
   vault: {
@@ -631,14 +631,14 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
   },
   throne: {
     chapter: COURT,
-    title: '16. O trono da Dama Silvaine',
+    title: '16. O trono da Dama Evangeline',
     text: prose`
       > O trono não foi construído. Ele cresceu. Uma mulher de luz pálida está sentada nele, muito ereta, com folhas de prata no cabelo e água escorrendo das mangas. A água nunca chega ao chão. Ela olha para vocês como se olha para quem se atrasou. Ela espera.
 
-      A [[Fantasma|Dama Silvaine]] foi testemunha quando o Avô deixou a bruxa entrar. É a única que pode dizer o nome em voz alta. Mas está dando um baile, e há regras.
+      A [[Fantasma|Dama Evangeline]] foi testemunha quando o Avô deixou a bruxa entrar. É a única que pode dizer o nome em voz alta. Mas está dando um baile, e há regras.
 
       ## As regras
-      Faelin conhece todas. Sem ele, Sabedoria (Intuição) CD 13 revela, a cada vez, o que ela está esperando.
+      Lucian conhece todas. Sem ele, Sabedoria (Intuição) CD 13 revela, a cada vez, o que ela está esperando.
       - **Dizer quem é antes que ela pergunte.** Ela gosta de nomes compridos e de bons títulos, mesmo inventados.
       - **Trazer alguma coisa que cresceu.** Uma flor, uma maçã, uma cenoura. Um cogumelo a faz sorrir.
       - **Nunca dizer que dia é hoje**, que eles se afogaram ou que acabou.
@@ -647,17 +647,17 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       Ela responde a três perguntas. O que ela sabe:
       - As três promessas, e que estão gravadas na mesa da sala ao lado.
       - Por que o nome importa: “Quem entra na mata como hóspede tem que **responder ao nome** com que chegou. Se vocês a chamarem, ela vai ter que se virar.”
-      - O próprio nome. “Ela era tão pequena. Tinha andado a noite toda. Disse: me chamam de **Urtiguinha**. Eu ri. Não devia ter rido.”
+      - O próprio nome. “Ela era tão pequena. Tinha andado a noite toda. Disse: me chamam de **Ivy**. Eu ri. Não devia ter rido.”
 
       ## Se fizerem errado
       O primeiro erro esfria a sala. O segundo faz com que ela se levante. Depois do terceiro, ela mostra o rosto de afogada e luta: toma o corpo da pessoa mais forte e sai dançando com ele. Para assim que alguém fizer uma reverência e pedir desculpas, e então dá **uma** resposta.
 
       ## A verdade
-      Alguém pode dizer a ela que a noite acabou. Com Faelin ao lado, ou com Carisma (Persuasão) CD 15 e uma voz gentil, ela escuta até o fim.
+      Alguém pode dizer a ela que a noite acabou. Com Lucian ao lado, ou com Carisma (Persuasão) CD 15 e uma voz gentil, ela escuta até o fim.
 
       > “Eu sei”, ela diz. “Eu sempre soube. Mas eles dançam tão bem.”
 
-      Então ela entrega o [[Anel da Dama Silvaine|anel]]. Revele. Pede uma coisa só: que alguém a avise quando tudo estiver feito, para que ela possa mandar os músicos para casa.
+      Então ela entrega o [[Anel da Dama Evangeline|anel]]. Revele. Pede uma coisa só: que alguém a avise quando tudo estiver feito, para que ela possa mandar os músicos para casa.
     `,
   },
   table: {
@@ -673,7 +673,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       ## A palavra que falta
       A bruxa fez um convidado raspar o nome, pedindo com jeito. Mas a mesa foi gravada **dos dois lados**, para que a árvore também pudesse ler.
       - Na água, debaixo da borda da mesa, dá para ver o reflexo do lado de baixo. A palavra está lá, de trás para a frente. Quem procurar encontra, ou Inteligência (Investigação) CD 12.
-      - Quem mergulhar e passar os dedos descobre na hora: **Urtiguinha**.
+      - Quem mergulhar e passar os dedos descobre na hora: **Ivy**.
       - Se anotarem, ou copiarem esfregando carvão em um papel, revele [[As Palavras da Pedra]].
 
       ## O que as palavras querem dizer
@@ -692,7 +692,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     text: prose`
       > De manhã há um caminho. Ontem ele não estava aqui. Está varrido. Atravessa a mata em linha reta, com uma pedra branca de cada lado a cada dez passos, e tem cheiro de pão fresco. Um gato preto está sentado na primeira pedra. Olha para vocês, um depois do outro, e faz que sim com a cabeça.
 
-      Mãe Espinheira quer que eles venham. Eles têm o martelo, ou sabem com quem está, e ela gosta de companhia. O caminho chega ao portão em duas horas, não importa como andem.
+      Mãe Briar quer que eles venham. Eles têm o martelo, ou sabem com quem está, e ela gosta de companhia. O caminho chega ao portão em duas horas, não importa como andem.
 
       ## Se saírem do caminho
       Ninguém impede. Sabedoria (Sobrevivência) CD 14 leva o grupo até a sebe, no ponto que escolherem, sem o gato. Se falharem, saem outra vez no caminho, e o gato finge que não reparou.
@@ -704,12 +704,12 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       - **Os dois.** Alguns comem, devagar, e os outros são rápidos. É o melhor plano, e o que dá errado dos jeitos mais interessantes.
 
       ## O que eles querem lá dentro
-      - **Cotovia**, se ela foi. Está pondo a mesa.
-      - **O pote de Neco**, e os outros.
+      - **Clara**, se ela foi. Está pondo a mesa.
+      - **O pote de Ned**, e os outros.
       - **O caminho até o Avô.** Fica debaixo da casa: ela construiu em cima, para que mais ninguém usasse.
 
-      ## O que Mãe Espinheira quer
-      Cotovia vai com ela esta noite, quando a lua subir, e dá a última martelada no espinho com um martelo da casa. Com o de **Germano** seria melhor. Por ele, ela pagaria.
+      ## O que Mãe Briar quer
+      Clara vai com ela esta noite, quando a lua subir, e dá a última martelada no espinho com um martelo da casa. Com o de **Garrick** seria melhor. Por ele, ela pagaria.
     `,
   },
   garden: {
@@ -729,7 +729,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       - A [[Trompa da Última Vigia|trompa]] faz a sebe inteira se deitar por um minuto. Também avisa todo mundo em um raio de um quilômetro e meio.
 
       ## O guinchador
-      Fica ao lado do caminho que vai para o norte. Grita com luz e com tudo o que se mexe a até 9 m. Um balde na cabeça resolve, e há um no poço. Se ele gritar, Mãe Espinheira chama da cozinha: “Pelos canteiros não, meus bens! Por aqui!” Agora ela põe a mesa também para os que estão faltando.
+      Fica ao lado do caminho que vai para o norte. Grita com luz e com tudo o que se mexe a até 9 m. Um balde na cabeça resolve, e há um no poço. Se ele gritar, Mãe Briar chama da cozinha: “Pelos canteiros não, meus bens! Por aqui!” Agora ela põe a mesa também para os que estão faltando.
 
       ## O poço
       A água é boa. No fundo há colheres, dezenas delas. Alguns convidados jogaram ali depois de ver as próprias mãos.
@@ -739,7 +739,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     chapter: HOUSE,
     title: '19. Os canteiros e as colmeias',
     text: prose`
-      > Dedaleiras, beladona, cogumelos vermelhos em fila, como botões. No canteiro mais ao sul há repolhos, e cada um tem uma plaquinha de madeira, com um nome. “Odila.” “O serrador.” “Gêmeos.” É a vila inteira de Último Toco. Um dos repolhos está cantarolando.
+      > Dedaleiras, beladona, cogumelos vermelhos em fila, como botões. No canteiro mais ao sul há repolhos, e cada um tem uma plaquinha de madeira, com um nome. “Audrey.” “O serrador.” “Gêmeos.” É a vila inteira de Último Toco. Um dos repolhos está cantarolando.
 
       Ela não fez nada com eles. Ela **se planeja**. O número de repolhos está certo até hoje, e duas mudinhas esperam o casamento de alguém.
 
@@ -764,7 +764,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     text: prose`
       > É aqui que um jardim arrumado põe o resto. O monte é mais alto que vocês. Solta vapor. Há folhas nele, cascas de ovo, um chapéu, meia roda de carroça, muitos e muitos sapatos. Uma trilha batida vem da porta da cozinha e termina, por respeito, cinco passos antes.
 
-      O monte é um [[Monte errante|monte errante]]. Revele quando ele acordar. Há sessenta anos recebe comida duas vezes por dia, e para ele Mãe Espinheira quer dizer **hora do jantar**.
+      O monte é um [[Monte errante|monte errante]]. Revele quando ele acordar. Há sessenta anos recebe comida duas vezes por dia, e para ele Mãe Briar quer dizer **hora do jantar**.
 
       ## Quando ele acorda
       Alguém cava nele, sobe nele, luta a menos de dez passos dele, ou anoitece e ninguém trouxe os restos.
@@ -787,21 +787,21 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     text: prose`
       > A cozinha é quente e dourada. Panelas de cobre, um tapete roxo, um pão que ainda solta vapor. A mesa está posta, e há **exatamente tantos pratos quantos são vocês**. Uma velha de avental branco se vira do fogão, com uma concha na mão e farinha na bochecha. “Chegaram! Tirem os sapatos, meus bens. A sopa não espera.”
 
-      [[Mãe Espinheira]] é gentil, curiosa e cozinha muito bem. Pergunta a cada um pela mãe. Se a chamarem de bruxa, fica magoada; se a chamarem de ladra, fica **furiosa**: “Eu nunca peguei uma coisa na vida que não me tivessem posto na mão!”
+      [[Mãe Briar]] é gentil, curiosa e cozinha muito bem. Pergunta a cada um pela mãe. Se a chamarem de bruxa, fica magoada; se a chamarem de ladra, fica **furiosa**: “Eu nunca peguei uma coisa na vida que não me tivessem posto na mão!”
 
       ## A sopa e o pão
       - Cada colherada de sopa custa **dezesseis anos**, e uma fatia de pão também. Ela diz isso se perguntarem diretamente, e só assim. O cabelo embranquece, as mãos ficam manchadas. Nenhum número muda.
       - Quem comeu é **hóspede dela até o nascer do sol**: ela não pode feri-lo, nem na luta final, a não ser que ele a fira primeiro.
       - Fingir que come: Carisma (Enganação) ou Destreza (Prestidigitação) contra a Intuição dela, +6. Se ela perceber, só suspira, e a sopa é servida de novo, mais quente.
 
-      ## O almoço de Neco
-      É permitido trazer a própria comida; é só um pouco indelicado. Mas se alguém puser o [[Almoço do Jovem Neco|pão de Neco]] na **cesta dela**, e ela passar a cesta pela mesa, é pão da mesa dela. Aí vale, e não custa nem um dia. Destreza (Prestidigitação) CD 14, ou qualquer boa distração.
+      ## O almoço de Ned
+      É permitido trazer a própria comida; é só um pouco indelicado. Mas se alguém puser o [[Almoço do Jovem Ned|pão de Ned]] na **cesta dela**, e ela passar a cesta pela mesa, é pão da mesa dela. Aí vale, e não custa nem um dia. Destreza (Prestidigitação) CD 14, ou qualquer boa distração.
 
-      ## Cotovia
+      ## Clara
       Ela serve a sopa, pálida e decidida, e não come. Cantarola. Se alguém lhe mostrar a farpa ou contar para que serve o martelo, ela pousa a tigela bem devagar. Agora quer ir embora.
 
       ## Se alguém atacar
-      A mesa voa pela sala, o fogo se apaga, e todos fazem uma salvaguarda de Destreza CD 14 ou sofrem 2d6 de dano de concussão. Ela não luta aqui, no meio da louça. Leva no máximo dois golpes, entra nas sarças da janela e some. Quem achar o alçapão sabe para onde. Se Cotovia não tiver mudado de ideia, vai também.
+      A mesa voa pela sala, o fogo se apaga, e todos fazem uma salvaguarda de Destreza CD 14 ou sofrem 2d6 de dano de concussão. Ela não luta aqui, no meio da louça. Leva no máximo dois golpes, entra nas sarças da janela e some. Quem achar o alçapão sabe para onde. Se Clara não tiver mudado de ideia, vai também.
 
       Se preferirem conversar, siga para [[O que ela oferece]].
     `,
@@ -813,8 +813,8 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       Ela gosta mais de negociar que de ganhar. Interprete-a sem pressa. Ela põe a chaleira no fogo. Toda oferta é sincera, e em cada uma há alguma coisa errada.
 
       ## As ofertas
-      - **O pote de Neco pelo martelo.** Uma troca honesta. Ela precisa do martelo porque a última pancada entra melhor com o mesmo ferro.
-      - **Cotovia por Germano.** “Foi ele que começou, meu bem. Ele que termine.”
+      - **O pote de Ned pelo martelo.** Uma troca honesta. Ela precisa do martelo porque a última pancada entra melhor com o mesmo ferro.
+      - **Clara por Garrick.** “Foi ele que começou, meu bem. Ele que termine.”
       - **A vila por uma promessa.** Ela deixa Último Toco em paz para sempre se eles forem para casa e nunca contarem do espinho a ninguém. “Para sempre” acaba com o Avô: aí não é mais a floresta que vem, é **ela**.
       - **Um desejo para cada um.** Pergunte a cada pessoa de que o seu personagem mais sente falta. Ela tem, ou tem algo muito parecido, por dez anos, pagos agora.
 
@@ -828,7 +828,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       - **O nome.** Quem o usar aqui faz com que ela responda a uma pergunta com a verdade. Aí o jantar acabou, e ela desce até a árvore na mesma hora, **sem** a pancada que queria. Não é uma troca ruim.
 
       ## Quando acaba
-      Quando a lua nasce, ela tira o avental, dobra e agradece a companhia. A mesa está limpa, o alçapão está aberto, e o gato fica. Se Cotovia ainda estiver do lado dela, vão juntas. Quem continuar ali tem a casa só para si, por um quarto de hora.
+      Quando a lua nasce, ela tira o avental, dobra e agradece a companhia. A mesa está limpa, o alçapão está aberto, e o gato fica. Se Clara ainda estiver do lado dela, vão juntas. Quem continuar ali tem a casa só para si, por um quarto de hora.
     `,
   },
   jars: {
@@ -838,21 +838,21 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       > É o cômodo mais claro da casa, e não há nenhuma lamparina nele. A luz vem das prateleiras. Pote ao lado de pote, amarrados com barbante, cheios de uma coisa grossa e dourada que se mexe um pouco quando vocês se mexem. Cada um tem um rótulo, em uma letra linda. Um nome. Um número.
 
       ## O que há na prateleira
-      O [[Pote de Anos|pote]] bem da frente diz “Neco, 48”. Há mais nove com nomes, e em Último Toco ainda se lembram de alguns. Quem comeu aqui encontra um novo, com a tinta ainda molhada.
+      O [[Pote de Anos|pote]] bem da frente diz “Ned, 48”. Há mais nove com nomes, e em Último Toco ainda se lembram de alguns. Quem comeu aqui encontra um novo, com a tinta ainda molhada.
 
       Os potes da prateleira comprida não têm nome. Só dizem “**A.**” e um número, de 1 a 38. Para o resto há um barril.
 
       ## Abrir um pote
       - Quando a tampa sai, os anos voltam para casa, onde quer que o dono esteja.
-      - Faz um som: por uma respiração, todos no cômodo ouvem **o melhor verão daquela pessoa**. O de Neco tem um riacho, e uma moça que ri.
-      - Mãe Espinheira também ouve. Chega depois de 1d4 rodadas ou, se estiver à mesa com convidados, para no meio de uma frase e sorri só com a boca.
+      - Faz um som: por uma respiração, todos no cômodo ouvem **o melhor verão daquela pessoa**. O de Ned tem um riacho, e uma moça que ri.
+      - Mãe Briar também ouve. Chega depois de 1d4 rodadas ou, se estiver à mesa com convidados, para no meio de uma frase e sorri só com a boca.
       - Levados fechados, os potes ficam quietos. Todos juntos enchem duas mochilas.
 
       ## Uma colherada
       Dá para comer de um pote. Cura 4d8 pontos de vida e tem gosto de mel e da infância de outra pessoa. Aquela de quem eram os anos nunca os recebe de volta. Se alguém fizer isso, descreva exatamente do que se lembra depois.
 
       ## Os potes do Avô
-      Abrir um deles ajuda a árvore: o coração bate uma vez, com clareza, e a casa inteira se mexe. Para cada três que forem abertos, até nove, Mãe Espinheira começa a luta final com **10 pontos de vida a menos**. É uma ação para cada um, e ela percebe o primeiro.
+      Abrir um deles ajuda a árvore: o coração bate uma vez, com clareza, e a casa inteira se mexe. Para cada três que forem abertos, até nove, Mãe Briar começa a luta final com **10 pontos de vida a menos**. É uma ação para cada um, e ela percebe o primeiro.
 
       ## As entradas
       A porta norte dá para o jardim e só tem um trinco. A porta oeste dá para a cozinha e range: Destreza (Furtividade) CD 13, ou uma gota de sopa nas dobradiças.
@@ -866,7 +866,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
 
       ## O que há para achar
       - O [[Baú|baú]] não está trancado. Quem ia roubar dela? Dentro há 300 po, duas poções fortes e a [[Vassoura Voadora|vassoura]], que quer dar uma volta. Bate na tampa quando alguém chega perto.
-      - **Debaixo do travesseiro** há um bordado feito por uma criança: pontos tortos, um sol amarelo, uma urtiga com rosto. “Isto é da URTIGUI” e aí a linha acabou. Para grupos que não descobriram o nome na corte, isso basta para adivinhar.
+      - **Debaixo do travesseiro** há um bordado feito por uma criança: pontos tortos, um sol amarelo, uma folha de hera com rosto. “Isto é da IV” e aí a linha acabou. Para grupos que não descobriram o nome na corte, isso basta para adivinhar.
       - **A bacia de água** mostra a última pessoa em quem ela pensou. No momento, mostra o grupo.
       - **Os sapatinhos** são dela. Veio andando até aqui com eles. Quem os estiver segurando e a chamar pelo nome na luta final não gasta, na primeira vez, a chamada do dia.
 
@@ -894,10 +894,10 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       - Quem puser a mão na madeira e pedir passa. Ele é velho e está com dor, mas tem modos.
 
       ## O que ele mostra
-      Há nós na parede do tamanho de janelas, e cada um guarda uma cena, como uma gota de âmbar: uma loba com filhotes, elfos montados em alces, um rapaz que entalha duas letras em um tronco. A última é **um homem com um martelo, chorando**. Se Germano estiver ali, ele para diante dela.
+      Há nós na parede do tamanho de janelas, e cada um guarda uma cena, como uma gota de âmbar: uma loba com filhotes, elfos montados em alces, um rapaz que entalha duas letras em um tronco. A última é **um homem com um martelo, chorando**. Se Garrick estiver ali, ele para diante dela.
 
-      ## Germano
-      É agora que o fio compensa. Se o grupo foi desenrolando a lã vermelha desde a vila, alguém a seguiu: Germano Toral está sentado no fim do corredor, sem fôlego, com uma lanterna e as mãos vazias. “Segurei a ponta, como vocês pediram. Aí pensei: um fio tem **duas**.”
+      ## Garrick
+      É agora que o fio compensa. Se o grupo foi desenrolando a lã vermelha desde a vila, alguém a seguiu: Garrick Thorne está sentado no fim do corredor, sem fôlego, com uma lanterna e as mãos vazias. “Segurei a ponta, como vocês pediram. Aí pensei: um fio tem **duas**.”
 
       Ele é um [[Plebeu|plebeu]] com 4 pontos de vida e braços de urso. Não veio para lutar. Sabe como o espinho entrou. Revele-o no mapa quando precisar dele.
 
@@ -925,7 +925,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       - **Há trezentos e um**: neve. Uma criança de sapatos furados está do lado de fora, no frio, verde, feia, meio morta de fome, e bate em uma árvore.
       - **No meio**: uma bolota. Está muito escuro, e alguém não tem medo.
 
-      Quem viu a terceira sabe o que Mãe Espinheira foi antes de virar o que é. Isso não muda o que ela fez. Dá a eles alguma coisa para dizer a ela: página [[A luta com Mãe Espinheira]].
+      Quem viu a terceira sabe o que Mãe Briar foi antes de virar o que é. Isso não muda o que ela fez. Dá a eles alguma coisa para dizer a ela: página [[A luta com Mãe Briar]].
 
       ## Por onde seguir
       Ao norte há grades de madeira viva, e luz: [[26. A dríade no âmbar]]. Ao sul, alguma coisa arranha: [[27. O ninho das brocas]]. A leste está o coração: [[28. O coração do Avô]].
@@ -937,7 +937,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     text: prose`
       > Uma salinha redonda atrás de quatro grades de madeira. No meio há um bloco de âmbar da altura de uma pessoa, e há uma pessoa dentro: uma mulher de pele como casca de bétula, com uma das mãos erguida e a boca aberta. Estava no meio de uma palavra. Vocês acham que era “**não**”.
 
-      [[Dríade|Amarílis]] é tão velha quanto a árvore. Pediram que ela entregasse a chave do coração dele. Ela disse não, então ninguém podia tomá-la, e aí pediram à seiva que corresse um pouco mais depressa.
+      [[Dríade|Laurel]] é tão velha quanto a árvore. Pediram que ela entregasse a chave do coração dele. Ela disse não, então ninguém podia tomá-la, e aí pediram à seiva que corresse um pouco mais depressa.
 
       ## Para entrar
       As grades fazem parte do Avô. Abrem-se para quem pedir a ele, para a [[Trompa da Última Vigia|trompa]] ou com Força (Atletismo) CD 16, o que dói nele: o coração pula uma batida, e todos sentem.
@@ -989,7 +989,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     text: prose`
       > O salão é grande como uma igreja, e dourado do chão ao teto. No meio, por cima de um anel de escuridão, está o coração: um nó de madeira do tamanho de uma carroça, com luz em todas as rachaduras. Ele bate. A luz vem, e vai, e vocês esperam, e começam a achar que não volta mais. Do lado dele sai um espinho negro, comprido como uma espada. Em volta do espinho, a madeira morreu.
 
-      [[Mãe Espinheira]] está ao lado. Tirou o avental. Sem ele é mais alta, e tem casca nos braços, e os dedos não terminam onde dedos deviam terminar. “Eu pedi que ficassem para o jantar”, ela diz.
+      [[Mãe Briar]] está ao lado. Tirou o avental. Sem ele é mais alta, e tem casca nos braços, e os dedos não terminam onde dedos deviam terminar. “Eu pedi que ficassem para o jantar”, ela diz.
 
       ## O lugar
       - **O vão** em volta do coração tem 12 m de fundura, com seiva grossa embaixo: 3d6 de dano de concussão, e subir leva dois turnos, ou um com uma corda.
@@ -998,18 +998,18 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       - **As poças de seiva** são dele. Quem beber de uma recupera 2d8 + 2 pontos de vida, uma vez por pessoa. Ninguém paga por isso. Ele dá.
       - **As raízes em volta do coração** são [[Raiz Espinheira|raízes espinheiras]]. Duas estão à vista. As outras duas brotam na segunda rodada: revele.
 
-      ## Cotovia
+      ## Clara
       Se ainda acreditar na bruxa, revele-a na raiz do oeste, com uma marreta na mão. Está esperando o coração bater, para doer menos. Uma frase verdadeira sobre o espinho basta, de qualquer um que tenha ajudado a ela ou ao pai. Se ninguém achar essa frase, ela bate na terceira rodada: o coração pula uma batida, e o primeiro puxão não vai contar.
 
       ## Antes do primeiro golpe
-      Ela gostaria de conversar. Cada minuto é bom para ela, e ela sabe disso. Quem comeu à mesa dela pode passar ao lado e ir até o coração, e ela só pode olhar. **Deixe que tenham esse momento.** Depois siga para [[A luta com Mãe Espinheira]].
+      Ela gostaria de conversar. Cada minuto é bom para ela, e ela sabe disso. Quem comeu à mesa dela pode passar ao lado e ir até o coração, e ela só pode olhar. **Deixe que tenham esse momento.** Depois siga para [[A luta com Mãe Briar]].
     `,
   },
   fight: {
     chapter: TREE,
-    title: 'A luta com Mãe Espinheira',
+    title: 'A luta com Mãe Briar',
     text: prose`
-      Abra a ficha de [[Mãe Espinheira]] e deixe esta página ao lado.
+      Abra a ficha de [[Mãe Briar]] e deixe esta página ao lado.
 
       ## Como ela luta
       - Começa com **Chamar as Raízes** onde houver mais gente, e depois fica perto do espinho.
@@ -1022,10 +1022,10 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       - **O primeiro:** o coração respira fundo. Ela não recupera mais pontos de vida.
       - **O segundo:** as raízes espinheiras soltam todo mundo e ficam quietas, e ela não consegue chamar outras.
       - **O terceiro:** saiu. Ela perde 30 pontos de vida e a casca dos braços, e ele acorda.
-      - A mão de Germano, ou a de Cotovia, conta como **dois** sucessos. O [[Martelo de Germano|martelo dele]], usado como alavanca, dá vantagem. Ácido também, e uma corda com duas pessoas puxando.
+      - A mão de Garrick, ou a de Clara, conta como **dois** sucessos. O [[Martelo de Garrick|martelo dele]], usado como alavanca, dá vantagem. Ácido também, e uma corda com duas pessoas puxando.
 
       ## O nome dela
-      Quem a chamar de **Urtiguinha** gasta uma ação bônus, e cada pessoa pode fazer isso uma vez. Ela tem que se virar e responder. Se quem chamar disser também alguma coisa verdadeira sobre aquela criança, ela fica um momento parada: o próximo ataque contra ela, ou o próximo puxão, tem vantagem.
+      Quem a chamar de **Ivy** gasta uma ação bônus, e cada pessoa pode fazer isso uma vez. Ela tem que se virar e responder. Se quem chamar disser também alguma coisa verdadeira sobre aquela criança, ela fica um momento parada: o próximo ataque contra ela, ou o próximo puxão, tem vantagem.
 
       ## Quando chega à metade dos pontos de vida
       > “Eu cumpri a minha palavra!”, ela grita. “Toda a minha palavra, por trezentos anos! Quem de **vocês** pode dizer isso?”
@@ -1034,7 +1034,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
 
       ## Se der tudo errado
       - Ela não mata quem ainda pode pagar. Quem cair acorda na cozinha dela, muito velho, com um prato na frente, e os potes estão no cômodo ao lado.
-      - A ursa-coruja, Faelin ou Amarílis podem chegar agora, conforme com quem o grupo foi bom.
+      - A ursa-coruja, Lucian ou Laurel podem chegar agora, conforme com quem o grupo foi bom.
       - Se o coração parar, a mata começa a andar naquela noite. São três dias até Último Toco. Ainda dá tempo de mais uma tentativa.
 
       ## O fim dela
@@ -1055,13 +1055,13 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       - Os caminhos ficam quietos. O que vai para a vila leva **meio dia**.
 
       ## As pessoas no caminho
-      - **A Dama Silvaine** já soube. O salão está vazio quando eles passam, e a música parou. No trono há uma folha de prata e, debaixo dela, um bilhete: “Foi uma noite adorável.” Se Faelin estiver ali, ele pega a lamparina e fecha as portas.
+      - **A Dama Evangeline** já soube. O salão está vazio quando eles passam, e a música parou. No trono há uma folha de prata e, debaixo dela, um bilhete: “Foi uma noite adorável.” Se Lucian estiver ali, ele pega a lamparina e fecha as portas.
       - **A ravina** é só uma ravina. As aranhas voltaram ao tamanho de uma mão e estão muito sem graça.
       - **A ursa-coruja** dá a volta. O grupo também. É assim que se faz entre vizinhos.
-      - **Barnabé** está em cima de um pinheiro. Desta vez é por causa da vista.
+      - **Barnaby** está em cima de um pinheiro. Desta vez é por causa da vista.
 
       ## A bruxa
-      Se estiver viva, está presa ao que prometeu, palavra por palavra: talvez as próprias pessoas da mesa tenham escrito. Se estiver morta, uma urtiga pequena nasceu junto ao coração, onde ela caiu. O Avô não a arrancou. A mata é dele.
+      Se estiver viva, está presa ao que prometeu, palavra por palavra: talvez as próprias pessoas da mesa tenham escrito. Se estiver morta, uma hera pequena nasceu junto ao coração, onde ela caiu. O Avô não a arrancou. A mata é dele.
 
       Siga para [[O portão continua aberto]].
     `,
@@ -1073,20 +1073,20 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       > O campo de tocos voltou a ser um campo, e alguém pôs o último toco de volta no lugar, no meio da estrada, com um jarro de flores em cima. O portão está aberto. Ao lado da fogueira está sentado um rapaz com uma calça que serve. Ele se levanta, corre até vocês, sem motivo nenhum, e volta correndo.
 
       ## Em Último Toco
-      - **Neco** tem vinte e dois anos. Ficou com a manta. Amanhã vai comprar velas, mais do que alguém pode precisar.
-      - **Odila** vai passando o fio vermelho pelas mãos até achar a ponta. Ele ficou bem mais comprido do que era. Ela vai tricotar o cobertor, afinal, com lugar para todo mundo.
-      - **Cotovia** não cantarola mais. Mas vai todo fim de tarde até a beira da mata e conta a ela como foi o dia.
+      - **Ned** tem vinte e dois anos. Ficou com a manta. Amanhã vai comprar velas, mais do que alguém pode precisar.
+      - **Audrey** vai passando o fio vermelho pelas mãos até achar a ponta. Ele ficou bem mais comprido do que era. Ela vai tricotar o cobertor, afinal, com lugar para todo mundo.
+      - **Clara** não cantarola mais. Mas vai todo fim de tarde até a beira da mata e conta a ela como foi o dia.
       - **Os outros potes** têm nomes. Alguns donos estão sentados à mesa. De outros, só há netos. Pergunte às pessoas o que elas fazem com esses.
 
-      ## Germano
-      Agora todo mundo sabe. A vila se sentou em círculo e quer ouvir o grupo antes de dizer qualquer coisa, porque foi ele que esteve lá. Não há teste para isso. O que disserem é o que acontece. Se não disserem nada, Cotovia se levanta, pega a serra grande e estende a outra ponta para o pai.
+      ## Garrick
+      Agora todo mundo sabe. A vila se sentou em círculo e quer ouvir o grupo antes de dizer qualquer coisa, porque foi ele que esteve lá. Não há teste para isso. O que disserem é o que acontece. Se não disserem nada, Clara se levanta, pega a serra grande e estende a outra ponta para o pai.
 
       ## O que eles ganham
       - As 100 po, inteiras. Ninguém diz de onde vieram as outras 40. O mascate olha para o teto.
       - Uma casa na beira da vila, a que tem a melhor vista para as árvores, pelo tempo que quiserem.
       - **Um lugar na cantiga.** As crianças já trocaram o último verso. Deixe que as pessoas da mesa escrevam.
 
-      > Este ano não há tora. Houve uma votação. Odila traz a torta, alguém acha a rabeca, e quando a fogueira está baixa vocês ouvem, todos vocês, vindo lá de baixo do chão: lento, fundo e muito satisfeito.
+      > Este ano não há tora. Houve uma votação. Audrey traz a torta, alguém acha a rabeca, e quando a fogueira está baixa vocês ouvem, todos vocês, vindo lá de baixo do chão: lento, fundo e muito satisfeito.
 
       Dê a cada pessoa um momento para contar o que o seu personagem faz naquela noite, e de manhã.
     `,
@@ -1099,10 +1099,10 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
 
       - **O rio.** Alguém o convenceu a afogar uma corte. Prometeram alguma coisa em troca, e ninguém pagou. Nesta primavera ele saiu do leito e está vindo cobrar.
       - **As outras freguesas.** O mascate vendeu potes para mais três cozinhas. Tem os endereços. Não se orgulha disso.
-      - **O trono vazio.** Faelin encontrou uma carta dos elfos que foram embora antes do baile. Eles têm netos. Querem voltar para casa, e há um homem-lagarto morando no barco.
+      - **O trono vazio.** Lucian encontrou uma carta dos elfos que foram embora antes do baile. Eles têm netos. Querem voltar para casa, e há um homem-lagarto morando no barco.
       - **A bolota.** Ela quer ser plantada. Todo mundo que ouve falar dela conhece o lugar perfeito, e dois desses trouxeram soldados.
       - **Os repolhos.** Uma plaquinha do jardim tinha o nome de um dos personagens. A data nela é de **trinta anos atrás**.
-      - **Outra estrada.** O sátiro Bardana ouviu falar de uma montanha que solta fumaça e de uma vila com três carvalhos. É “O Dragão do Monte Cinza”, outra campanha pronta. Ela começa no 1º nível, então deixe as lutas mais difíceis, ou comece de novo com outros heróis.
+      - **Outra estrada.** O sátiro Burke ouviu falar de uma montanha que solta fumaça e de uma vila com três carvalhos. É “O Dragão do Monte Cinza”, outra campanha pronta. Ela começa no 1º nível, então deixe as lutas mais difíceis, ou comece de novo com outros heróis.
     `,
   },
 };

@@ -6,7 +6,7 @@ import type { ReadyCharacter } from '../ready-campaign.js';
 /** Four first level characters with a reason to be at the edge of the forest. */
 export const PARTY = inEachLanguage<readonly ReadyCharacter[]>((say) => [
   {
-    name: say('Urda Stillwater', 'Urda Água-Mansa'),
+    name: 'Ursula Stillwater',
     look: 'half-orc-paladin',
     color: '#ffd166',
     sheet: {
@@ -65,7 +65,7 @@ export const PARTY = inEachLanguage<readonly ReadyCharacter[]>((say) => [
     spells: [],
   },
   {
-    name: say('Maelis Underleaf', 'Maelis Sobrefolha'),
+    name: 'Meredith Underwood',
     look: 'elf-druid',
     color: '#5fe0a5',
     sheet: {
@@ -125,7 +125,7 @@ export const PARTY = inEachLanguage<readonly ReadyCharacter[]>((say) => [
     ],
   },
   {
-    name: say('Jory Longstride', 'Joca Passo-Largo'),
+    name: 'Joel Langford',
     look: 'halfling-ranger',
     color: '#c5d88c',
     sheet: {
@@ -184,7 +184,7 @@ export const PARTY = inEachLanguage<readonly ReadyCharacter[]>((say) => [
     spells: [],
   },
   {
-    name: say('Ambrose Viol', 'Ambrósio Viola'),
+    name: 'Ambrose Vale',
     look: 'tiefling-bard',
     color: '#ff8fc4',
     sheet: {

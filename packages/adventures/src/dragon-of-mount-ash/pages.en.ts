@@ -17,7 +17,7 @@ export const PAGES = {
 
       The dragon didn’t forget. **Emberwing** slept, grew, and woke up this spring, with a wing that still hurts and a hill of gold that looks too small.
 
-      Now it sends others to do the work. An orc chief, **Urgat Stonefist**, has taken the old dwarven gate on the mountain road and gathers the dragon’s tribute there. A band of goblins, led by a “king”, **Grolk**, robs the wagons in the woods and sends its share up.
+      Now it sends others to do the work. An orc chief, **Ulric Stonefist**, has taken the old dwarven gate on the mountain road and gathers the dragon’s tribute there. A band of goblins, led by a “king”, **Grimshaw**, robs the wagons in the woods and sends its share up.
 
       Threeoaks has just received its own message: **all its gold by the full moon, or fire**. There are ten days left, and nobody in the village knows how to fight.
 
@@ -60,16 +60,16 @@ export const PAGES = {
     title: 'Who is who',
     text: prose`
       ## In Threeoaks
-      - **Bertha Fullmug**, the innkeeper. Loud voice, big heart, accurate accounts. She knows everyone and hears everything.
+      - **Bertha Langley**, the innkeeper. Loud voice, big heart, accurate accounts. She knows everyone and hears everything.
       - **Bram Hollis**, the blacksmith. He was a boy when the dragon came, and still has the burn on his arm. He wants to go with the group and is afraid of wanting it.
       - **Sister Helen**, who looks after the chapel. She is seventy and washed Sir Aldric’s body herself. She has kept his secret for thirty years.
       - **Oswin Reed**, the reeve. A good man in a job that has become too big. He is already collecting the gold to pay.
-      - **Tobias Cork**, a wine merchant. Talks a lot, pays his debts. The goblins have him.
+      - **Tobias Crane**, a wine merchant. Talks a lot, pays his debts. The goblins have him.
 
       ## On the other side
-      - **Grolk the First**, King of the Woods. A goblin with a crown made of spoons and a bugbear for a bodyguard. Vain, cruel, and scared to death of the dragon.
-      - **Flea**, a goblin the others make fun of. He would rather be somewhere else.
-      - **Urgat Stonefist**, chief of the orcs. He serves the dragon because he saw what it did to the last chief.
+      - **Grimshaw the First**, King of the Woods. A goblin with a crown made of spoons and a bugbear for a bodyguard. Vain, cruel, and scared to death of the dragon.
+      - **Fenn**, a goblin the others make fun of. He would rather be somewhere else.
+      - **Ulric Stonefist**, chief of the orcs. He serves the dragon because he saw what it did to the last chief.
       - **Emberwing**, the young red dragon. Vain, greedy, and still in pain. It talks before it bites, because it loves to hear itself.
     `,
   },
@@ -98,7 +98,7 @@ export const PAGES = {
     text: prose`
       Anyone who asks around, or buys someone a drink, hears one of these.
 
-      - “Tobias Cork should have been here two days ago with the wine. He’s never late. Not when there’s money in it.”
+      - “Tobias Crane should have been here two days ago with the wine. He’s never late. Not when there’s money in it.”
       - “There are goblins in the woods again. They took my goat. They left the bell.”
       - “The mountain is smoking. My grandmother said it only does that when **she** is awake.” The old man won’t say who she is.
       - “Ask Sister Helen about the knight. She won’t tell you. But look at her face.”
@@ -140,7 +140,7 @@ export const PAGES = {
 
       > “ALL THE GOLD OF THREEOAKS. AT THE OLD GATE, BY THE FULL MOON. OR I WILL COME AND GET IT.” Below, instead of a name, there is the mark of a claw, as long as a forearm.
 
-      It is Tobias Cork’s wagon. Oswin, the reeve, sits down slowly and tells the truth: this is the second message. He has collected 312 gold pieces, some spoons, and a wedding ring. It isn’t enough. It never would be.
+      It is Tobias Crane’s wagon. Oswin, the reeve, sits down slowly and tells the truth: this is the second message. He has collected 312 gold pieces, some spoons, and a wedding ring. It isn’t enough. It never would be.
 
       Everyone starts talking at once. **Bram** asks who will go after Tobias. Nobody answers, and people start looking at the table where the characters are.
 
@@ -207,7 +207,7 @@ export const PAGES = {
       - The barrels are full of stolen ale. Goblins who have been drinking all afternoon have disadvantage on Wisdom (Perception) checks.
       - Kicking the fire: each creature within 5 feet makes a DC 12 Dexterity saving throw or takes 3 (1d6) fire damage, and the cave goes dark.
 
-      When two goblins fall, the others run to the [[6. King Grolk’s court|throne room]], shouting for their king.
+      When two goblins fall, the others run to the [[6. King Grimshaw’s court|throne room]], shouting for their king.
 
       ## Stolen goods
       The ale and the wine (Bertha gives 20 gp for them), 34 gp in a [[Old Boot|boot]], and a [[Small Silver Mirror|small silver mirror]] worth 25 gp. The [[Wedding Dress|dress]] belongs to the reeve’s daughter, who gets married in a month.
@@ -225,31 +225,31 @@ export const PAGES = {
 
       One [[Goblin|goblin]] on guard, asleep. Taking the keys: Dexterity (Sleight of Hand) DC 12.
 
-      **Tobias Cork** has bruises and an opinion about everything. He has seen the goblins send a chest “up to the gate” every week, and heard Grolk say that “the Big Red counts it herself”. Two farmers taken with him were sent up too, to work for the orcs.
+      **Tobias Crane** has bruises and an opinion about everything. He has seen the goblins send a chest “up to the gate” every week, and heard Grimshaw say that “the Big Red counts it herself”. Two farmers taken with him were sent up too, to work for the orcs.
 
-      **Flea** is in a cage because he let a prisoner drink water. If they are kind to him, he tells them that:
-      - The king isn’t the dangerous one. His bodyguard, **Thump**, is. Thump hasn’t been paid since winter.
-      - There is a back passage from here to the [[6. King Grolk’s court|throne room]]. Whoever comes that way arrives **behind** him.
+      **Fenn** is in a cage because he let a prisoner drink water. If they are kind to him, he tells them that:
+      - The king isn’t the dangerous one. His bodyguard, **Brock**, is. Brock hasn’t been paid since winter.
+      - There is a back passage from here to the [[6. King Grimshaw’s court|throne room]]. Whoever comes that way arrives **behind** him.
       - The cape he wears is magic. It was meant for the dragon, and nobody has dared tell her.
 
-      Flea can go free, go to the village (Bertha puts him to washing mugs, and he is happy), or follow the group. He doesn’t fight, but he is very good at hiding.
+      Fenn can go free, go to the village (Bertha puts him to washing mugs, and he is happy), or follow the group. He doesn’t fight, but he is very good at hiding.
     `,
   },
   grolk: {
     chapter: GOBLINS,
-    title: '6. King Grolk’s court',
+    title: '6. King Grimshaw’s court',
     text: prose`
-      > A purple rug, a real bed, and a throne made out of half a barrel and a velvet cushion. On it sits a goblin in a fur cape three sizes too big, with a crown of bent spoons. Beside him, something enormous and hairy is cleaning its nails with a knife. “Kneel,” says the goblin. “Or Thump will help you kneel.”
+      > A purple rug, a real bed, and a throne made out of half a barrel and a velvet cushion. On it sits a goblin in a fur cape three sizes too big, with a crown of bent spoons. Beside him, something enormous and hairy is cleaning its nails with a knife. “Kneel,” says the goblin. “Or Brock will help you kneel.”
 
-      [[King Grolk]], his bodyguard **Thump**, who is a [[Bugbear|bugbear]], and one [[Goblin|goblin]] who holds the cape.
+      [[King Grimshaw]], his bodyguard **Brock**, who is a [[Bugbear|bugbear]], and one [[Goblin|goblin]] who holds the cape.
 
       ## The fight
-      - Grolk gives orders from behind the throne and lets the others fight.
-      - Thump hits hard. But if someone offers him **25 gp**, or simply asks when he was last paid, he sits down to think about it for a round. With a DC 13 Charisma (Persuasion) check, he goes home.
+      - Grimshaw gives orders from behind the throne and lets the others fight.
+      - Brock hits hard. But if someone offers him **25 gp**, or simply asks when he was last paid, he sits down to think about it for a round. With a DC 13 Charisma (Persuasion) check, he goes home.
       - When he is alone, the king takes off his crown and offers it in exchange for his life, along with what he knows.
 
       ## What he knows
-      “It’s a dragon, all right? A **dragon**. Red. I send the chest to Urgat, at the old gate, and Urgat sends it up. If I don’t, she eats me. If you go up there, she eats you. That’s politics. She’s got a bad wing and a worse temper, and nothing you’re carrying will even scratch her.”
+      “It’s a dragon, all right? A **dragon**. Red. I send the chest to Ulric, at the old gate, and Ulric sends it up. If I don’t, she eats me. If you go up there, she eats you. That’s politics. She’s got a bad wing and a worse temper, and nothing you’re carrying will even scratch her.”
 
       ## Treasure
       - In the chest: 85 gp, a [[Potion of Healing]], and a **[[Map of Mount Ash|map of the mountain]]** with the gate and the crater marked in charcoal.
@@ -391,7 +391,7 @@ export const PAGES = {
       - **Through the ogre**: let him out and wait.
 
       ## If the alarm is given
-      Everyone in the yard comes. Urgat doesn’t: he closes the door of the hall and waits. Give the group time for a short rest in one of the towers, if they win.
+      Everyone in the yard comes. Ulric doesn’t: he closes the door of the hall and waits. Give the group time for a short rest in one of the towers, if they win.
 
       In the tents: 48 gp, dice made of bone, and a [[Potion of Climbing]].
     `,
@@ -402,14 +402,14 @@ export const PAGES = {
     text: prose`
       > Behind a fence that wouldn’t hold a cow, an ogre sits in the straw with a chain around his ankle. He is thin, for an ogre. He is drawing in the dirt with a bone. It seems to be a chicken.
 
-      His name is **Mug**. He is an [[Ogre|ogre]], and the orcs keep him hungry so that he fights better.
+      His name is **Mason**. He is an [[Ogre|ogre]], and the orcs keep him hungry so that he fights better.
 
       ## Making a friend
       - Food for four people makes him listen. No check needed.
       - Charisma (Persuasion) or Wisdom (Animal Handling) DC 12, and he does one thing for whoever fed him. “Hit the orcs” is the thing he likes best.
       - The chain breaks with a DC 16 Strength check or 10 damage (AC 15).
 
-      Set free, Mug fights on the group’s side in the yard, and then goes home, down the mountain, taking the straw. He doesn’t go into the hall: the ceiling is low.
+      Set free, Mason fights on the group’s side in the yard, and then goes home, down the mountain, taking the straw. He doesn’t go into the hall: the ceiling is low.
 
       ## If they fight him
       The orcs let him out when the fight in the yard is going badly. He attacks whoever is closest, whatever side they are on. Being hungry, he can be stopped with a ham in the middle of the battle, and it is a scene to remember.
@@ -417,19 +417,19 @@ export const PAGES = {
   },
   chief: {
     chapter: GATE,
-    title: '13. Urgat’s hall',
+    title: '13. Ulric’s hall',
     text: prose`
       > Stone dwarves hold up the ceiling, each with its face hacked off. At the end of a red carpet, on a chair too big for anyone, an orc with a gray stone hand is counting coins. He finishes the pile before looking up. “She said someone would come,” he says. “She said to keep the bones.”
 
-      [[Urgat Stonefist]] and two [[Orc|orcs]]. It is the hardest fight so far: make sure the group is rested.
+      [[Ulric Stonefist]] and two [[Orc|orcs]]. It is the hardest fight so far: make sure the group is rested.
 
       ## The fight
-      - Urgat gets up, shouts **Forward!**, and goes for whoever is carrying Aldric’s sword. He knows what it is.
+      - Ulric gets up, shouts **Forward!**, and goes for whoever is carrying Aldric’s sword. He knows what it is.
       - The table can be turned over for cover. The banners burn.
       - When his two warriors have fallen and he has 20 hit points or fewer, he stops and listens. He serves the dragon out of fear, and can be offered something better: his life, and the road down.
 
       ## The prisoners
-      Behind the bars to the south are four farmers and a young dwarf, **Runa**, who came looking for the hall of her ancestors. She knows the way up: the door behind the throne leads to the **kobold tunnels**, and those to the lair.
+      Behind the bars to the south are four farmers and a young dwarf, **Rowena**, who came looking for the hall of her ancestors. She knows the way up: the door behind the throne leads to the **kobold tunnels**, and those to the lair.
 
       ## The tribute
       In the room to the north, ready to go up: 640 gp, [[Silver of the Tribute|silver]] worth 200 gp, two [[Potion of Healing|potions of healing]], and a [[Potion of Resistance|potion of fire resistance]]. It belongs to a dozen villages. What the group does with it says a lot about them.
@@ -450,7 +450,7 @@ export const PAGES = {
       - The kobolds laugh when it works, and that gives them away.
 
       ## Talking
-      Their leader, **Snik**, is six years old and very serious. Charisma (Persuasion or Intimidation) DC 13, or Draconic spoken politely, and he shows them the **crawlway** in the north: it comes out behind the rocks of the lair, close to the bridge of planks. Whoever arrives that way isn’t seen.
+      Their leader, **Corwin**, is six years old and very serious. Charisma (Persuasion or Intimidation) DC 13, or Draconic spoken politely, and he shows them the **crawlway** in the north: it comes out behind the rocks of the lair, close to the bridge of planks. Whoever arrives that way isn’t seen.
 
       ## In the larder
       Smoked meat, barrels of water, and the armor of a knight nobody remembers. Whoever soaks themself with a barrel of water has advantage on the **first** saving throw against the dragon’s breath.
@@ -497,7 +497,7 @@ export const PAGES = {
 
       ## If things go badly
       - Emberwing doesn’t finish off the fallen: it wants an audience.
-      - Snik and the kobolds may choose this moment to change sides and pull someone behind a rock.
+      - Corwin and the kobolds may choose this moment to change sides and pull someone behind a rock.
       - If everyone falls, they wake up in the larder, without weapons, reserved for dinner. It isn’t the end.
 
       When it falls, go on to [[Coming home]].
@@ -515,7 +515,7 @@ export const PAGES = {
       - The [[Bell of the Threeoaks Chapel|bell of the Threeoaks chapel]], stolen thirty years ago. It is heavy. It is worth carrying.
 
       ## In the village
-      > You see the smoke from the chimneys, and then the people, all of them, standing in the road. Nobody says anything. Then Bertha Fullmug climbs on a barrel, lifts eight mugs at once, and shouts so loudly that they must have heard it on the mountain: “**It’s on the house!**”
+      > You see the smoke from the chimneys, and then the people, all of them, standing in the road. Nobody says anything. Then Bertha Langley climbs on a barrel, lifts eight mugs at once, and shouts so loudly that they must have heard it on the mountain: “**It’s on the house!**”
 
       - **Bram** hangs up a new sign: the boar is now riding a dragon.
       - **Sister Helen** rings the bell herself. She asks what Edric said, and listens until the end.
@@ -531,8 +531,8 @@ export const PAGES = {
     text: prose`
       The characters are heroes of 5th level, and the region has noticed.
 
-      - **The hall of the dwarves.** Runa wants to reopen it. The door at the bottom has been locked from this side, and something is knocking.
-      - **The egg.** Under the gold there was an empty place, round and warm. Snik and the kobolds left in the night, carrying something very carefully.
+      - **The hall of the dwarves.** Rowena wants to reopen it. The door at the bottom has been locked from this side, and something is knocking.
+      - **The egg.** Under the gold there was an empty place, round and warm. Corwin and the kobolds left in the night, carrying something very carefully.
       - **The gold of a dozen villages.** Now everyone knows who has it. A baron with old papers says that it is his.
       - **The dragon’s teacher.** Someone showed Emberwing how to write, and how to ask for tribute instead of just burning. The handwriting on the leather is elegant.
       - **A night of rest.** A week away, in Waterstone, a mill has been turning without wind. It is “The Windless Mill”, another ready campaign. It was made for 1st level, so double the number of enemies.

@@ -30,7 +30,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     title: 'Como jogar sozinho(a)',
     text: prose`
       ## Preparar
-      - Escolha quem você é quando o mapa abrir: um dos quatro personagens ou um seu de 1º nível. Dá para trocar depois em **Fichas**. Com Magno é mais fácil; com Beatriz e Lineu é preciso pensar; com Zuleica é preciso pensar depressa.
+      - Escolha quem você é quando o mapa abrir: um dos quatro personagens ou um seu de 1º nível. Dá para trocar depois em **Fichas**. Com Magnus é mais fácil; com Beatrice e Lionel é preciso pensar; com Vivian é preciso pensar depressa.
       - Deixe **Ver como jogador(a)** ligado, nas ferramentas da mesa: “Jogar sozinho(a)” já o ligou. A névoa esconde o que você ainda não descobriu.
       - Os trechos borrados entregam surpresas. Clique em um só depois de fazer aquela escolha ou passar por aquilo.
 
@@ -97,17 +97,17 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     text: prose`
       > A Gansa Dorminhoca é a última estalagem antes do rio, e hoje está cheia. Névoa nas janelas, fogo aceso, um ensopado que está na panela desde terça. Todo mundo no salão reclama dos pés. Só o acendedor de lampiões, na sua mesa, não reclama: anda a noite inteira, diz ele, e os pés nunca estiveram melhores.
 
-      O acendedor é **Crispim**, que se sentou com você porque não havia outra cadeira. Acabou de perder uma aposta para você e paga com o que tem: **três pregos de bronze**, arrancados da própria bota com um garfo. Vem a calhar. O salto da sua bota esquerda está solto desde a última ladeira, e um dos pregos já está segurando. “Foram um presente”, diz ele. “Desde que tenho isso, vejo coisas à meia-noite que um homem da minha idade não devia ver.”
+      O acendedor é **Crispin**, que se sentou com você porque não havia outra cadeira. Acabou de perder uma aposta para você e paga com o que tem: **três pregos de bronze**, arrancados da própria bota com um garfo. Vem a calhar. O salto da sua bota esquerda está solto desde a última ladeira, e um dos pregos já está segurando. “Foram um presente”, diz ele. “Desde que tenho isso, vejo coisas à meia-noite que um homem da minha idade não devia ver.”
 
-      > Meia-noite. Em algum lugar além da névoa, uma orquestra começa a tocar uma valsa. Crispim larga a colher, se levanta, faz uma reverência para o cabideiro e fecha os olhos.
+      > Meia-noite. Em algum lugar além da névoa, uma orquestra começa a tocar uma valsa. Crispin larga a colher, se levanta, faz uma reverência para o cabideiro e fecha os olhos.
 
       > E todo mundo dança. Os jogadores de cartas, dois a dois, ainda com as cartas na mão. Atrás do balcão, a dona da casa serve cerveja no compasso, um, dois, três, por cima da borda, por cima do balcão, até a jarra se esvaziar. Estão todos dormindo. Você também ouve a valsa, mas por baixo dela há outra coisa, seca e miúda, como um tear: um, dois, três. Vem do seu salto, e os seus pés ficam onde estão.
 
       Os três pregos são de [[Prego de Bronze|bronze]], e quem tem um no salto não dança. Anote. Um é seu. O que fazer com os outros está em [[Três pregos]], e ainda não há pressa.
 
       ## O que dá para fazer aqui
-      - **Tentar acordar alguém.** ||Grito, água, beliscão: nada. Se você fica no caminho, eles valsam em volta. A dona da casa, **Filipa**, sorri dormindo. O jogador de cartas tem quatro ases.||
-      - **Olhar o bornal de Crispim.** ||Está ao lado da cadeira dele: abra e pegue o que há dentro. Ele emprestaria. Também estaria acordado, se não tivesse perdido aquela aposta.||
+      - **Tentar acordar alguém.** ||Grito, água, beliscão: nada. Se você fica no caminho, eles valsam em volta. A dona da casa, **Philippa**, sorri dormindo. O jogador de cartas tem quatro ases.||
+      - **Olhar o bornal de Crispin.** ||Está ao lado da cadeira dele: abra e pegue o que há dentro. Ele emprestaria. Também estaria acordado, se não tivesse perdido aquela aposta.||
       - **Olhar pela janela.** Sabedoria (Percepção) CD 12: ||através da névoa, dois lampiões amarelos atravessam o rio. Param no fim da praça. Nem casco, nem voz.||
       - **Pegar o dinheiro atrás do balcão.** ||**Revele** o pote. São 6 po, e ninguém jamais vai saber. Só você.||
 
@@ -124,15 +124,15 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
 
       > O cozinheiro passa valsando de olhos fechados, de rosto colado com um queijo. Pela mesa e pela prateleira, alguma coisa está tendo a melhor noite da vida: um rato do tamanho de um cachorro. Em um canto, em cima de um saco de farinha, uma gansa branca de pescoço esticado defende a posição sozinha.
 
-      É um [[Rato gigante|rato gigante]], e ele não quer ir embora. A gansa é [[Madame]], que dá nome à casa, e bicho não liga para valsa.
+      É um [[Rato gigante|rato gigante]], e ele não quer ir embora. A gansa é [[Augusta]], que dá nome à casa, e bicho não liga para valsa.
 
       ## O rato
       - **Lutar.** Ele luta a sério, mas foge para a toca com 2 pontos de vida ou menos.
       - **Negociar.** Sabedoria (Lidar com Animais) CD 12, com um queijo inteiro na mão: ||ele aceita o queijo e o leva embora com dignidade.||
-      - **Sair.** ||O cozinheiro perde o queijo, e Madame perde o respeito por você. Ela não vai junto.||
+      - **Sair.** ||O cozinheiro perde o queijo, e Augusta perde o respeito por você. Ela não vai junto.||
 
       ## Depois
-      - Dê a Madame um pedaço de pão. ||De agora em diante ela está com você. Move-se logo depois de você e não serve para lutar, mas uma vez por luta pode grasnar: está na ficha dela. Se alguém a derrubar, ela fica de mal até a noite seguinte.||
+      - Dê a Augusta um pedaço de pão. ||De agora em diante ela está com você. Move-se logo depois de você e não serve para lutar, mas uma vez por luta pode grasnar: está na ficha dela. Se alguém a derrubar, ela fica de mal até a noite seguinte.||
       - Olhe a prateleira e a mesa. Inteligência (Investigação) CD 11: ||**Revele** uma latinha. É [[Lustra-Prata]], para os talheres bons. Leia o item.||
 
       Siga para [[3. A praça]].
@@ -153,7 +153,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
 
       ## Para onde ir
       - Três dos que dançam aqui podem ser úteis acordados: [[Três pregos]].
-      - Crispim mora aqui, na casa estreita com lampiões na janela: [[4. A casa estreita]].
+      - Crispin mora aqui, na casa estreita com lampiões na janela: [[4. A casa estreita]].
       - Até a carruagem: [[5. Perto da ponte]].
     `,
   },
@@ -164,9 +164,9 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       São três [[Prego de Bronze|pregos de bronze]]. Cada personagem usa um no salto. Os que sobram podem acordar alguém: enfie o prego no salto da pessoa quando ela passar dançando e deixe que termine o giro em que está.
 
       ## Quem dança na praça
-      - **Sargento Lança**, da guarda da cidade, ao lado da fonte, em posição de sentido. Um [[Guarda|guarda]] de escudo e voz grossa. ||Uma vez por luta, se ele está ao seu lado quando um ataque acerta você, o golpe fica com ele.||
-      - **Jurema**, nos braços do vendedor de flores, com a mão no bolso dele. Luta como uma [[Bandido|bandida]]. ||Enquanto ela está com você, você tem vantagem nos testes de Destreza (Furtividade), e ela abre qualquer fechadura comum sem rolar. Também abre algumas que você não pediu.||
-      - **Irmã Clemência**, no altarzinho, com uma vela como par. Uma [[Acólito|acólita]] de sessenta anos, curiosa com tudo. ||Ela lança [[Curar Ferimentos]] três vezes por noite. Fala o tempo inteiro.||
+      - **Sargento Pike**, da guarda da cidade, ao lado da fonte, em posição de sentido. Um [[Guarda|guarda]] de escudo e voz grossa. ||Uma vez por luta, se ele está ao seu lado quando um ataque acerta você, o golpe fica com ele.||
+      - **Judith**, nos braços do vendedor de flores, com a mão no bolso dele. Luta como uma [[Bandido|bandida]]. ||Enquanto ela está com você, você tem vantagem nos testes de Destreza (Furtividade), e ela abre qualquer fechadura comum sem rolar. Também abre algumas que você não pediu.||
+      - **Irmã Clemence**, no altarzinho, com uma vela como par. Uma [[Acólito|acólita]] de sessenta anos, curiosa com tudo. ||Ela lança [[Curar Ferimentos]] três vezes por noite. Fala o tempo inteiro.||
 
       ## Para quem joga sozinho(a)
       - Só **uma** pessoa vai com você de cada vez. Ela se move e luta logo depois de você, e quem decide é você.
@@ -188,7 +188,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
 
       ## Olhar em volta
       - Dois frascos de óleo de lampião ao lado dos barris. Leve, se estiver com vontade de fogo.
-      - Na mesa, debaixo do prato. Inteligência (Investigação) CD 10: ||**Revele** o [[Recibo do Bronze]] e **leia o item**. Alguém chamado Sossego encomendou um cilindro novo para uma orquestra, com bronze do fundo do rio. E quem assina I. R. sabia para que serviam os pregos.||
+      - Na mesa, debaixo do prato. Inteligência (Investigação) CD 10: ||**Revele** o [[Recibo do Bronze]] e **leia o item**. Alguém chamado Blackwood encomendou um cilindro novo para uma orquestra, com bronze do fundo do rio. E quem assina I. M. sabia para que serviam os pregos.||
       - Debaixo da cama. Sabedoria (Percepção) CD 13: ||**Revele** um frasquinho, uma [[Poção de Cura]], embrulhada em uma carta do médico da cidade que diz “para emergências, não para segundas-feiras”.||
       - A cama está feita, a porta fecha, e aqui dá para fazer um descanso curto. Você sabe quanto custa.
 
@@ -204,17 +204,17 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     text: prose`
       > Ele sai da névoa com alguém no ombro, cuidadoso como um garçom com a bandeja. Os pés de quem ele carrega continuam dançando no ar. Luvas brancas, casaco roxo, uma peruca com laço. Entre a peruca e a gola há só uma caveira. Ele para, consulta um papel, consulta você e vira o papel para ver se você está no verso.
 
-      **Revele** o lacaio e o casaco vazio no banco do cocheiro. É um [[Esqueleto|esqueleto]] bem-vestido, e quem ele carrega é **Crispim**: traga o token dele para cá. A porta da carruagem está aberta. No banco, o casaco vazio espera e não olha para trás.
+      **Revele** o lacaio e o casaco vazio no banco do cocheiro. É um [[Esqueleto|esqueleto]] bem-vestido, e quem ele carrega é **Crispin**: traga o token dele para cá. A porta da carruagem está aberta. No banco, o casaco vazio espera e não olha para trás.
 
       ## O que fazer
-      - **Lutar.** ||Primeiro ele põe Crispim no chão, onde ele continua a valsar, e tira o pó dele. Depois luta até o fim. O casaco vazio não se mete: no fim da terceira rodada, estala o chicote e vai embora, com Crispim dentro se o lacaio ainda estiver de pé.||
-      - **Mudar a lista.** Destreza (Prestidigitação) CD 13 ou Carisma (Enganação) CD 13: ||ele lê o que você manda, dobra o papel, faz uma reverência e leva Crispim de volta para o cabideiro. Tenta. É o cabideiro errado. Se falhar, ele balança a caveira, educado: escolha outra coisa.||
+      - **Lutar.** ||Primeiro ele põe Crispin no chão, onde ele continua a valsar, e tira o pó dele. Depois luta até o fim. O casaco vazio não se mete: no fim da terceira rodada, estala o chicote e vai embora, com Crispin dentro se o lacaio ainda estiver de pé.||
+      - **Mudar a lista.** Destreza (Prestidigitação) CD 13 ou Carisma (Enganação) CD 13: ||ele lê o que você manda, dobra o papel, faz uma reverência e leva Crispin de volta para o cabideiro. Tenta. É o cabideiro errado. Se falhar, ele balança a caveira, educado: escolha outra coisa.||
       - **Entrar na carruagem no lugar dele.** ||A porta não fecha com alguém acordado dentro. O lacaio pega você pelo cotovelo e ajuda a descer, com toda a educação. Dá para tentar outra coisa, mas agora o casaco vazio se lembra de você, e mudar a lista ficou mais difícil: CD 15.||
       - **Deixar que vão.** ||A carruagem vira para o rio, bem ao lado da última ponte, onde não há ponte nenhuma. E não cai.||
 
       ## Depois
-      - Se Crispim foi na carruagem, ou se você caiu aqui, ||**some um** e oculte o token dele. Na cadeira dele, na Gansa, só há uma colher.||
-      - Se Crispim ficou, ||continua dançando até a hora acabar, e vai acordar com a marca de um gancho de casaco na bochecha.||
+      - Se Crispin foi na carruagem, ou se você caiu aqui, ||**some um** e oculte o token dele. Na cadeira dele, na Gansa, só há uma colher.||
+      - Se Crispin ficou, ||continua dançando até a hora acabar, e vai acordar com a marca de um gancho de casaco na bochecha.||
       - No bolso do casaco roxo, se você conseguiu olhar: ||a lista. Os nomes desta noite, em tinta violeta, na letra mais caprichada que você já viu. No fim: “Precisa-se de 13. Presentes: 4.”||
 
       Leia [[Uma da manhã]].
@@ -245,12 +245,12 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     chapter: SECOND,
     title: 'Café da manhã na Gansa',
     text: prose`
-      > Manhã. Filipa enxuga um lago de cerveja e não sabe explicar de onde veio. O cozinheiro perdeu um queijo e achou uma bolha no pé. Lá fora, a cidade inteira manca. A fila do sapateiro dobra a esquina, e as pessoas dizem umas às outras que já não se fazem sapatos como antigamente.
+      > Manhã. Philippa enxuga um lago de cerveja e não sabe explicar de onde veio. O cozinheiro perdeu um queijo e achou uma bolha no pé. Lá fora, a cidade inteira manca. A fila do sapateiro dobra a esquina, e as pessoas dizem umas às outras que já não se fazem sapatos como antigamente.
 
       ## O que a cidade acha
       - Duas pessoas foram embora desde o verão, sem se despedir. De cada uma chegou a mesma carta: “Viagem repentina. Não se preocupem.”
-      - ||Se Crispim foi levado, a carta dele já chegou: foi visitar a irmã. Crispim não tem irmã.||
-      - ||Se Crispim está aqui, ele escuta você sem rir. Os pregos foram presente do sapateiro do teatro, que também saiu de viagem logo depois. Crispim achava que era ele quem estava ficando louco.||
+      - ||Se Crispin foi levado, a carta dele já chegou: foi visitar a irmã. Crispin não tem irmã.||
+      - ||Se Crispin está aqui, ele escuta você sem rir. Os pregos foram presente do sapateiro do teatro, que também saiu de viagem logo depois. Crispin achava que era ele quem estava ficando louco.||
 
       ## Perguntar por aí
       Você tem um dia. Escolha **uma** destas e role.
@@ -293,7 +293,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
 
       ## Os guarda-chuvas
       Uma mulher vende guarda-chuvas, chapéus e sapatos sem par. Acha tudo de manhã no cais, bem debaixo do lugar onde não há ponte.
-      - Inteligência (Investigação) CD 11: ||um dos guarda-chuvas tem um nome no cabo, “E. Roldana”, e não é velho. Se você leu o recibo na casa de Crispim, as letras I. R. podem ser da mesma família. Ela dá o guarda-chuva a você: ninguém quer um que tenha nome.||
+      - Inteligência (Investigação) CD 11: ||um dos guarda-chuvas tem um nome no cabo, “E. Marlowe”, e não é velho. Se você leu o recibo na casa de Crispin, as letras I. M. podem ser da mesma família. Ela dá o guarda-chuva a você: ninguém quer um que tenha nome.||
 
       ## As chaves
       Um homem vende chaves sem fechadura. “Todas abrem alguma coisa”, diz ele. “Só não sei o quê.”
@@ -301,7 +301,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
 
       ## Os segredos
       Um velho com uma balança vende segredos por peso. Só aceita segredos. Cada um que você contar compra um dele, até dois. Escolha sem olhar:
-      - O primeiro. ||“O secretário da cidade, Sossego, comprou mais tinta violeta neste verão do que nos dez anos anteriores. Escreve cartas por gente que não está lá para escrever.”||
+      - O primeiro. ||“O secretário da cidade, Blackwood, comprou mais tinta violeta neste verão do que nos dez anos anteriores. Escreve cartas por gente que não está lá para escrever.”||
       - O segundo. ||“O que atravessa o rio de noite não consegue atravessar o rio sozinho. Por isso manda a carruagem. Roda não conta.”||
       - O terceiro. ||“No teatro fechado, uma mulher dá corda em alguma coisa toda noite, e chora. O marido fez uma viagem repentina.”||
 
@@ -351,7 +351,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       Alguma coisa brilha na beira da poça, entre os ossos. ||**Revele** uma lata de [[Lustra-Prata]]. Para pegar, Destreza (Prestidigitação) CD 12, ou 1d4 de dano de frio e ela é sua do mesmo jeito.||
 
       ## O cofre
-      - É uma caixa de ferro. Abra aqui mesmo: ferramentas de ladrão CD 12, Força CD 14 com algo que sirva de alavanca, ou Jurema e um grampo.
+      - É uma caixa de ferro. Abra aqui mesmo: ferramentas de ladrão CD 12, Força CD 14 com algo que sirva de alavanca, ou Judith e um grampo.
       - Ou leve até Mabel, que tem chave para tudo. É pesado, mas não é longe.
       - ||Dentro há 40 po em moedas que ninguém vê há cem anos, uma [[Poção de Cura]], a [[Carta da Oitava Ponte]] e, em um envelope escrito “achados e perdidos”, um [[Pedaço da Última Página]]. **Leia os dois itens.** Cada linha da carta ainda vale, e uma delas pode salvar a sua vida.||
 
@@ -391,7 +391,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       ## O que ela dá
       - A [[Capa de Retalhos]], se você trouxe o cofre. **Revele** a capa ao lado da cadeira.
       - O barco, quando precisar, se você trouxe o cofre. Ela anota isso na manga.
-      - Um nome, com cofre ou sem cofre: ||**Isolda Roldana**, que constrói as máquinas da Lua Pintada, o velho teatro. Ela fez a coisa que toca, e o marido fez os pregos.||
+      - Um nome, com cofre ou sem cofre: ||**Isolde Marlowe**, que constrói as máquinas da Lua Pintada, o velho teatro. Ela fez a coisa que toca, e o marido fez os pregos.||
 
       ## Antes de dormir
       - A carruagem, ou quem a conduz, tinha outras ruas. **Some um.**
@@ -407,7 +407,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     text: prose`
       De dia o teatro está fechado, e ninguém atende a porta. Mas há outra pessoa que vale a visita, e ela atende o público das duas às quatro. Se preferir não ir, pule para [[11. A porta dos artistas]].
 
-      > O escritório do secretário da cidade tem cem gavetas, e cada uma tem uma etiqueta. O senhor Sossego é um homem magro, de cinza, com mãos muito limpas e a ponta de um dedo violeta. Oferece uma cadeira, chá e um formulário.
+      > O escritório do secretário da cidade tem cem gavetas, e cada uma tem uma etiqueta. O senhor Blackwood é um homem magro, de cinza, com mãos muito limpas e a ponta de um dedo violeta. Oferece uma cadeira, chá e um formulário.
 
       > “Dor nos pés? Metade da cidade tem. Eu diria que é o calçamento.” Endireita uma pena que já estava reta. “Mas conte, conte. Eu coleciono detalhes.”
 
@@ -434,7 +434,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
 
       ## Entrar
       - **Bater e dizer o que está no recibo.** ||“Bronze para três pregos.” A corda para. Um ferrolho corre, e quando você olha para dentro não há ninguém. Ela já voltou correndo para onde estava.||
-      - **Abrir a fechadura.** Ferramentas de ladrão CD 13, ou Jurema: ||acaba dando certo. Se falhar, também dá, mas agora já é meia-noite e alguém lá dentro sabe que você vem.||
+      - **Abrir a fechadura.** Ferramentas de ladrão CD 13, ou Judith: ||acaba dando certo. Se falhar, também dá, mas agora já é meia-noite e alguém lá dentro sabe que você vem.||
       - **Entrar pela janela.** Força (Atletismo) ou Destreza (Acrobacia) CD 13: ||você entra, por cima de um mar pintado, e o guarda-roupa é logo ao lado. Se falhar, 1d6 de dano de concussão: a primeira janela era pintada na parede. A segunda era de verdade.||
 
       Então chega a meia-noite, e a orquestra começa, tão perto que o chão acompanha. Siga para [[12. O guarda-roupa]].
@@ -449,7 +449,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       > Reis, mendigos e as duas metades de um cavalo, tudo em cabides. Em uma das araras há casacos roxos, com luvas brancas nos bolsos, e uma placa: LACAIOS, 12. Você conta quatro. Os outros oito cabides estão vazios.
 
       ## O canto do sapateiro
-      Na mesa há um sapato que alguém deixou pela metade, um par de óculos e uma caixinha com limalha de bronze. ||É aqui que trabalha Edgar Roldana, que faz os sapatos de todos os príncipes da casa. Com o bronze que sobrou ele fez três pregos, experimentou um e viu o teatro inteiro dançar. Deu os três a um amigo que trabalha à noite. Por isso não tinha nenhum quando vieram buscá-lo.||
+      Na mesa há um sapato que alguém deixou pela metade, um par de óculos e uma caixinha com limalha de bronze. ||É aqui que trabalha Edgar Marlowe, que faz os sapatos de todos os príncipes da casa. Com o bronze que sobrou ele fez três pregos, experimentou um e viu o teatro inteiro dançar. Deu os três a um amigo que trabalha à noite. Por isso não tinha nenhum quando vieram buscá-lo.||
 
       ## Olhar em volta
       - Na mesa. Sabedoria (Percepção) CD 11: ||**Revele** um frasquinho, uma [[Poção de Cura]], ao lado da cola. Os dois frascos são iguais. Cheire antes de beber.||
@@ -467,7 +467,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
 
       > Meio navio. Uma cabeça de dragão à espera do corpo. Rodas, roldanas e uma mesa com parafusinhos, separados por tamanho. Atrás de uma porta de ferro a orquestra toca, tão alto que os parafusos pulam na mesa: um, dois, três.
 
-      A porta de ferro não tem fechadura nem maçaneta. Ao lado dela, quatro cordas saem da parede, cada uma com um puxador pintado: um **sol**, uma **onda**, uma **árvore** e uma **lua**. Em cima, a giz: **“Abre do jeito que a peça abre. — I. R.”**
+      A porta de ferro não tem fechadura nem maçaneta. Ao lado dela, quatro cordas saem da parede, cada uma com um puxador pintado: um **sol**, uma **onda**, uma **árvore** e uma **lua**. Em cima, a giz: **“Abre do jeito que a peça abre. — I. M.”**
 
       ## A porta
       Pense, escolha uma ordem, e só então continue a ler.
@@ -491,11 +491,11 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
 
       > “Se eu parar, ele fica com o Edgar”, diz ela, alto demais, quando vê você. “Se eu quebrar isto, ele fica com o Edgar para sempre. Então largue isso, por favor.”
 
-      É **Isolda Roldana**, que constrói tudo o que se mexe neste teatro. Há um martelo ao lado dela. Ela não vai usar.
+      É **Isolde Marlowe**, que constrói tudo o que se mexe neste teatro. Há um martelo ao lado dela. Ela não vai usar.
 
       ## Conversar com ela
       Mostre um prego, o guarda-chuva com o nome do marido, ou simplesmente assuma a manivela por um tempo. Não precisa de teste: ||há três meses ninguém pergunta nada a ela.||
-      - ||Sossego trouxe a partitura velha e o bronze. Ela fez o cilindro que a orquestra segue. No primeiro ensaio, todos na casa se levantaram e dançaram dormindo, menos ela, que estava com cera nos ouvidos por causa das marteladas. Quis quebrar tudo. Aí chegou uma carta de Edgar, sobre uma viagem repentina, com o nome de Edgar escrito errado.||
+      - ||Blackwood trouxe a partitura velha e o bronze. Ela fez o cilindro que a orquestra segue. No primeiro ensaio, todos na casa se levantaram e dançaram dormindo, menos ela, que estava com cera nos ouvidos por causa das marteladas. Quis quebrar tudo. Aí chegou uma carta de Edgar, sobre uma viagem repentina, com o nome de Edgar escrito errado.||
       - ||Enquanto a orquestra toca, a oitava ponte está lá de novo, e na casa que há nela alguém toca a mesma valsa. Edgar está lá dentro, dançando. Se a orquestra quebrar, a ponte nunca mais volta, com todos os que estão nela. Então primeiro as pessoas precisam sair.||
       - ||E a valsa não acaba. A corda se esgota, e na noite seguinte tudo recomeça. Faltava a última página da partitura.||
 
@@ -521,7 +521,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       - **4, a lua.** ||Ela desce pela corda, bem atrás dele. Quem usar uma ação para empurrá-la, Força (Atletismo) CD 12, acerta o Maestro com ela: 2d6 de dano de concussão, e ele vai ao chão (condição: caído).||
 
       ## O que fazer
-      - **Lutar.** ||Ele luta até se desmontar. É uma pena, e Isolda vai precisar de um dia inteiro para montar tudo de novo.||
+      - **Lutar.** ||Ele luta até se desmontar. É uma pena, e Isolde vai precisar de um dia inteiro para montar tudo de novo.||
       - **Tirar a batuta.** Bem ao lado dele, uma ação e Destreza (Prestidigitação) CD 14: ||sem ela, os ataques dele têm desvantagem, e o palco não obedece mais.||
       - **Aplaudir.** De qualquer lugar, uma ação e Carisma (Atuação) CD 13: ||é mais forte que ele. Ele se curva e perde o próximo turno. No segundo sucesso continua curvado, muito comovido, e dá para ver a chave entre os ombros. Gire ao contrário, e ele dorme.||
 
@@ -537,7 +537,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     text: prose`
       > No fundo da sala uma porta se abre. Alguém desce pelo corredor, limpa uma poltrona com o lenço e se senta para escutar. Tem uma pasta de couro nos joelhos e um pouco de cera violeta em cada ouvido.
 
-      **Revele** as fileiras de poltronas e, no meio delas, o [[Secretário Sossego]]. ||Ele vem toda semana, ver se a orquestra está bem lubrificada e trazer para Isolda uma carta de Edgar. É ele mesmo quem escreve.||
+      **Revele** as fileiras de poltronas e, no meio delas, o [[Secretário Blackwood]]. ||Ele vem toda semana, ver se a orquestra está bem lubrificada e trazer para Isolde uma carta de Edgar. É ele mesmo quem escreve.||
 
       ## O que fazer
       - **Se esconder e escutar.** Destreza (Furtividade) CD 12: ||ele deixa a carta, fala sozinho, bem mais alto do que imagina (“nove, dez, e depois a Gansa, a Gansa anda cheia”), e vai embora. Esquece a pasta. Se falhar, ele vê você: converse ou lute.||
@@ -546,8 +546,8 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
 
       ## Depois
       - O que ele deixa, da pasta ou da mão. ||**Revele** um [[Convite em Branco]] no chão. Havia mais, mas já estão no correio. Leia o item: **só cabe um nome**. Ele vale para você e para quem for com você.||
-      - Se ele contou alguma coisa: ||o dono da casa se chama Dom Sereno. Quando houver treze dançando no salão dele, os pés marcam o compasso sozinhos, e a música nunca mais precisa parar. Em uma noite sem fim, ninguém envelhece. Sossego tem sessenta e um anos. E um joelho ruim. Bastou isso.||
-      - Anote se Sossego escapou ou está **fora da história**: ||amarrado em um dos próprios armários, em um navio, ou pior.||
+      - Se ele contou alguma coisa: ||o dono da casa se chama Lorde Ravenshaw. Quando houver treze dançando no salão dele, os pés marcam o compasso sozinhos, e a música nunca mais precisa parar. Em uma noite sem fim, ninguém envelhece. Blackwood tem sessenta e um anos. E um joelho ruim. Bastou isso.||
+      - Anote se Blackwood escapou ou está **fora da história**: ||amarrado em um dos próprios armários, em um navio, ou pior.||
 
       Depois leia [[Uma pequena mudança de planos]].
     `,
@@ -556,19 +556,19 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     chapter: THIRD,
     title: 'Uma pequena mudança de planos',
     text: prose`
-      > Uma da manhã. Os músicos baixam os instrumentos, todos juntos, e lá fora uma cidade inteira suspira e volta para casa mancando. Isolda tira a cera dos ouvidos e põe a chaleira no fogo, porque é isso que se faz.
+      > Uma da manhã. Os músicos baixam os instrumentos, todos juntos, e lá fora uma cidade inteira suspira e volta para casa mancando. Isolde tira a cera dos ouvidos e põe a chaleira no fogo, porque é isso que se faz.
 
       ## O que é preciso fazer
-      - ||**Amanhã, a festa.** Você entra pela porta da frente, com o convite. Acha Edgar e os outros, vê quem consegue andar e procura o que ainda falta da última página. “Ela foi arrancada”, diz Isolda. “Quem arranca uma página dessas não joga fora.”||
-      - ||**Na noite seguinte, o fim.** Isolda põe os pinos, e a gente de Mabel carrega a orquestra para uma barcaça. Ele precisa ouvir. Quando você chegar até ele, o final já vai estar a caminho.||
+      - ||**Amanhã, a festa.** Você entra pela porta da frente, com o convite. Acha Edgar e os outros, vê quem consegue andar e procura o que ainda falta da última página. “Ela foi arrancada”, diz Isolde. “Quem arranca uma página dessas não joga fora.”||
+      - ||**Na noite seguinte, o fim.** Isolde põe os pinos, e a gente de Mabel carrega a orquestra para uma barcaça. Ele precisa ouvir. Quando você chegar até ele, o final já vai estar a caminho.||
 
-      ## O que Isolda dá
-      - O [[Diapasão de Isolda|diapasão]] dela: **revele** ao lado da manivela. ||Está afinado na única nota a que a valsa nunca chega.||
+      ## O que Isolde dá
+      - O [[Diapasão de Isolde|diapasão]] dela: **revele** ao lado da manivela. ||Está afinado na única nota a que a valsa nunca chega.||
       - Um conselho: ||“Em uma casa dessas, olhe primeiro os espelhos e veja quem está faltando.”||
       - A chave da porta dos artistas. O teatro é seu, se precisar de um lugar para descansar.
 
       ## Se o Maestro ainda está de pé
-      ||Ele não deixa Isolda chegar perto do cilindro, e não há final enquanto ninguém resolver isso. Dá para voltar a [[15. O Maestro]] agora, ou amanhã, antes da festa.||
+      ||Ele não deixa Isolde chegar perto do cilindro, e não há final enquanto ninguém resolver isso. Dá para voltar a [[15. O Maestro]] agora, ou amanhã, antes da festa.||
 
       ## Antes de dormir
       - A carruagem saiu esta noite também. **Some um.**
@@ -581,7 +581,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     chapter: FOURTH,
     title: 'O que vestir',
     text: prose`
-      > Filipa tem uma arca de coisas que os hóspedes esqueceram. Mabel tem três, de gente que não sabia que estava esquecendo. Ao pôr do sol, todo mundo na Gansa tem uma opinião sobre a sua gola.
+      > Philippa tem uma arca de coisas que os hóspedes esqueceram. Mabel tem três, de gente que não sabia que estava esquecendo. Ao pôr do sol, todo mundo na Gansa tem uma opinião sobre a sua gola.
 
       ## O convite
       Uma linha, um nome. Escreva agora: faz diferença.
@@ -590,7 +590,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       - **O de ninguém.** ||Deixe em branco e guarde: um cartão desses pode servir para outra coisa. Há outro jeito de atravessar, para quem leu a [[Carta da Oitava Ponte]].||
 
       ## Quem vai com você
-      Quem tiver um prego, em traje de gala. O Sargento Lança parece um armário com laço. Jurema fica melhor que você. Irmã Clemência vai de Irmã Clemência, e ninguém vai notar.
+      Quem tiver um prego, em traje de gala. O Sargento Pike parece um armário com laço. Judith fica melhor que você. Irmã Clemence vai de Irmã Clemence, e ninguém vai notar.
 
       ## A regra da casa: os olhares
       Esta noite você está entre gente que não pode reparar em você. Guarde um segundo número, os **olhares**. Ele começa em zero. Quando uma página mandar, some um. Quando chegar a **três**, pare o que estiver fazendo: ||alguém toca no seu ombro. Leia [[A última dança]].||
@@ -630,7 +630,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       - **Ficar com elas.** Destreza (Prestidigitação) ou Carisma (Enganação) CD 12: ||é uma bengala, naturalmente. Se falhar, você fica com elas mesmo assim, mas **um olhar**.||
 
       ## Os casacos
-      Na parede da chapelaria estão pendurados os casacos de todos os que estão aqui. ||Conte os novos, e você tem o número que vem anotando. Os outros saíram de moda há cem anos, e nos bolsos deles só há pó.|| Um deles é de um acendedor de lampiões, se Crispim foi levado. ||Nele há um sanduíche, ainda fresco. Deste lado da porta o tempo não passa.||
+      Na parede da chapelaria estão pendurados os casacos de todos os que estão aqui. ||Conte os novos, e você tem o número que vem anotando. Os outros saíram de moda há cem anos, e nos bolsos deles só há pó.|| Um deles é de um acendedor de lampiões, se Crispin foi levado. ||Nele há um sanduíche, ainda fresco. Deste lado da porta o tempo não passa.||
 
       ## Para onde ir
       - Em frente, até a música: [[19. O salão de baile]].
@@ -646,7 +646,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
 
       > Eles dançam muito bem, e todos têm os olhos fechados. O ajudante do padeiro, de avental; um juiz, de camisolão; uma mulher de um sapato só. Nos espelhos altos dá para ver cada um deles girando. No meio, um homem de preto gira sozinho, sem ninguém nos braços, com a cabeça inclinada. Nos espelhos, naquele lugar, não há nada.
 
-      É [[Dom Sereno]]. ||Ele acena com a cabeça, como se faz com um convidado que ainda não se conhece, e continua a dançar. Nunca interrompe uma valsa.||
+      É [[Lorde Ravenshaw]]. ||Ele acena com a cabeça, como se faz com um convidado que ainda não se conhece, e continua a dançar. Nunca interrompe uma valsa.||
 
       ## Acordar alguém
       Esta noite dá para tirar daqui **três** pessoas, no máximo. Mais do que isso, alguém nota.
@@ -655,7 +655,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       - **Com aquilo de que gostam.** Dance com alguém e converse, Carisma (Atuação ou Persuasão) CD 13. ||Se der certo, a pessoa sai sem abrir os olhos e acorda no cais: **tire um**. Se não der, **um olhar**.||
 
       ## Quem é quem ali
-      - **Crispim**, se foi levado, dança com uma escada invisível. ||**Revele** Crispim e diga a ele que um lampião se apagou. Sem teste: ele já foi resolver. **Tire um.**||
+      - **Crispin**, se foi levado, dança com uma escada invisível. ||**Revele** Crispin e diga a ele que um lampião se apagou. Sem teste: ele já foi resolver. **Tire um.**||
       - **Edgar**, um homem grande de barba curta, dança de cabeça baixa, como se olhasse os sapatos dos outros através das pálpebras. ||Diga que uma sola descolou. Sem teste. **Tire um.** Antes de ir, ele conta que alguém nesta casa coleciona sapatos: quem gasta um par ganha outro novo, e o velho ganha uma etiqueta.||
       - Os outros você não conhece, menos o rapaz dos chapéus, se ele foi levado. Com eles é preciso um prego, um cartão ou uma dança.
 
@@ -672,7 +672,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     text: prose`
       > Ela toca com as costas muito retas e não olha para as teclas. Vestido cinza, cabelo cinza, mãos cinzentas, e através das mãos se veem as teclas. Quando chega ao fim da página, para por menos de um suspiro e recomeça do início. Faz isso há cem anos.
 
-      É **Cordélia**, e a valsa é dela. ||É um fantasma, não uma prisioneira como os outros: morreu aqui, no dia dos martelos, no meio do último baile.||
+      É **Cordelia**, e a valsa é dela. ||É um fantasma, não uma prisioneira como os outros: morreu aqui, no dia dos martelos, no meio do último baile.||
 
       > “Não me faça parar”, diz ela, quase sem mexer os lábios. “Se eu paro, ele conta os convidados. Ele queria uma valsa que ninguém quisesse deixar, e eu escrevi. Mas dei a ela um final, porque uma hora as pessoas têm que ir para casa. Ele arrancou a página na minha frente.”
 
@@ -684,7 +684,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       ||Se falhar em uma, tente a outra. Se falhar nas duas, ela balança a cabeça e continua, e você recebe **um olhar**.||
 
       ## O que ela promete
-      ||Se uma das duas deu certo: “Amanhã eu toco até o fim. Diga ele o que disser.” Anote: a **promessa de Cordélia**.||
+      ||Se uma das duas deu certo: “Amanhã eu toco até o fim. Diga ele o que disser.” Anote: a **promessa de Cordelia**.||
 
       ## E mais uma coisa
       ||Ele rasgou a página em três. Um pedaço voou pela janela e caiu no rio. Um ficou na partitura. O terceiro ele guardou. “Ele não consegue jogar nada fora”, diz ela. “Está na galeria. Atrás de mim.” Ela diz isso sentada no salão de baile, de costas para uma parede.||
@@ -706,7 +706,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       - **Lutar.** ||Ela luta em silêncio, e você também deveria. A luta em si não custa nada, mas, se durar mais de quatro rodadas, **um olhar**. Se a sua Força chegar a 0, você também não morre: leia [[Se você cair]].||
 
       ## Debaixo do pano
-      ||Uma mulher ao cravo, rindo tanto que o pintor não conseguiu acertar a boca. É Cordélia, na noite em que tocou a valsa pela primeira vez, com o final. Foi ele quem mandou pintar. Foi ele quem cobriu, também.||
+      ||Uma mulher ao cravo, rindo tanto que o pintor não conseguiu acertar a boca. É Cordelia, na noite em que tocou a valsa pela primeira vez, com o final. Foi ele quem mandou pintar. Foi ele quem cobriu, também.||
 
       ||Atrás da moldura, dobrado bem pequeno, há um [[Pedaço da Última Página]]. **Revele** o papel. As dobras estão quase rompidas, como se alguém o abrisse toda noite e fechasse de novo.||
 
@@ -725,7 +725,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
 
       ## A mesa
       - **Comer alguma coisa.** ||Tem gosto da melhor ceia da sua vida, exatamente aquela. Você fica ali um momento, de olhos fechados. Salvaguarda de Sabedoria CD 12: se falhar, foi um momento longo, e **um olhar**.||
-      - **Levar uma colher.** ||É de prata, e está fria. Seis delas valem 12 po, e, se Jurema está com você, as outras sete já estão com ela.||
+      - **Levar uma colher.** ||É de prata, e está fria. Seis delas valem 12 po, e, se Judith está com você, as outras sete já estão com ela.||
       - **Ler os cartõezinhos.** ||Treze lugares, cada um com um nome. Os das cadeiras vazias já estão escritos também. Um deles é o seu, escrito certo, não importa o que você pôs no convite.||
 
       ## A cozinha
@@ -743,18 +743,18 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     chapter: FOURTH,
     title: '23. O gabinete',
     text: prose`
-      Ferramentas de ladrão CD 13, ou Jurema, ou entre como se a sala fosse sua: Carisma (Enganação) CD 13. ||Se falhar, a porta se abre mesmo assim, e range: **um olhar**.|| **Revele** o gabinete, e o salão pequeno, se veio por lá.
+      Ferramentas de ladrão CD 13, ou Judith, ou entre como se a sala fosse sua: Carisma (Enganação) CD 13. ||Se falhar, a porta se abre mesmo assim, e range: **um olhar**.|| **Revele** o gabinete, e o salão pequeno, se veio por lá.
 
       > Uma escrivaninha, um lampião e estantes cheias de álbuns: cardápios, cadernetas de baile, flores secas, cem anos disso, cada um com uma data e uma lista de convidados. Há uma coluna para a hora em que chegaram. Há uma coluna para a hora em que saíram, e nela ninguém nunca escreveu nada.
 
-      ||Se Sossego escapou de você no teatro, ele está aqui: **revele** o secretário atrás da escrivaninha. Não está armado para uma luta, só para uma discussão. Deixa você olhar o livro em troca de uma promessa: que você diga que ele ajudou. Se você recusar, ele chama alguém, e são **dois olhares**.||
+      ||Se Blackwood escapou de você no teatro, ele está aqui: **revele** o secretário atrás da escrivaninha. Não está armado para uma luta, só para uma discussão. Deixa você olhar o livro em troca de uma promessa: que você diga que ele ajudou. Se você recusar, ele chama alguém, e são **dois olhares**.||
 
       ## O livro na escrivaninha
-      É o [[Livro de Convidados]]. **Leia o item.** ||Com treze nomes, a música nunca mais precisa parar. Dom Sereno não quer a sua morte, nem a cidade. Quer que a festa não termine.||
+      É o [[Livro de Convidados]]. **Leia o item.** ||Com treze nomes, a música nunca mais precisa parar. Lorde Ravenshaw não quer a sua morte, nem a cidade. Quer que a festa não termine.||
       - **Riscar um nome.** ||Dá para fazer uma vez: a tinta ainda está fresca. Escolha qualquer um da última página. No salão de baile, alguém para no meio de um giro e vai procurar o casaco. **Tire um**, e **um olhar**.||
 
       ## O baú
-      Está trancado. A chave pequena de fita roxa abre, se você a comprou. Se não, ferramentas de ladrão CD 15, ou Jurema.
+      Está trancado. A chave pequena de fita roxa abre, se você a comprou. Se não, ferramentas de ladrão CD 15, ou Judith.
       - ||Dentro há 60 po, uma [[Poção de Cura]], mais um [[Convite em Branco]] e um [[Manto da Proteção]], que é o manto que uma convidada esqueceu no ano em que a sua avó nasceu.||
 
       O convite está em branco. ||Há alguém no salão de baile que esteja sendo esperado em outro lugar?||
@@ -786,7 +786,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     chapter: FOURTH,
     title: 'A última dança',
     text: prose`
-      > “Permite?” Dom Sereno está diante de você, com a mão estendida, como se sempre tivesse estado ali. De perto, não é nem jovem nem velho. Cheira a violetas e a rio. “Olhos abertos, enfim. Não imagina como é maçante ser anfitrião de quem dorme.”
+      > “Permite?” Lorde Ravenshaw está diante de você, com a mão estendida, como se sempre tivesse estado ali. De perto, não é nem jovem nem velho. Cheira a violetas e a rio. “Olhos abertos, enfim. Não imagina como é maçante ser anfitrião de quem dorme.”
 
       Dance com ele. É só uma valsa, e é falta de educação recusar. Se quiser dançar bem, Destreza (Acrobacia) ou Carisma (Atuação) CD 13: ||ele ri, alto, surpreso consigo mesmo, e em troca responde a mais uma pergunta.||
 
@@ -820,7 +820,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       Se Edgar voltou, ||ele também está aqui, debaixo da mesa, consertando os sapatos de todo mundo sem ninguém ter pedido.||
 
       ## O plano
-      ||A gente de Mabel tirou a orquestra do teatro e pôs em uma barcaça. No caminho só sumiu uma trompa, e já foi devolvida. Isolda pôs o final no cilindro: o que você achou da página e, no resto, o que os dedos dela mandaram. À meia-noite a barcaça começa a descer na direção da casa, com a pressa que as barcaças têm.|| Você vai na frente, no barco que Mabel prometeu. A sua parte é chegar até ele e fazer com que ele fique até o fim. Se você nunca levou o cofre para ela, ela empresta o barco do mesmo jeito, e reclama.
+      ||A gente de Mabel tirou a orquestra do teatro e pôs em uma barcaça. No caminho só sumiu uma trompa, e já foi devolvida. Isolde pôs o final no cilindro: o que você achou da página e, no resto, o que os dedos dela mandaram. À meia-noite a barcaça começa a descer na direção da casa, com a pressa que as barcaças têm.|| Você vai na frente, no barco que Mabel prometeu. A sua parte é chegar até ele e fazer com que ele fique até o fim. Se você nunca levou o cofre para ela, ela empresta o barco do mesmo jeito, e reclama.
 
       ||Se o Maestro ainda vigia o cilindro, a orquestra fica no teatro e toca o que sempre toca. Aí você só tem o que levar.||
 
@@ -828,15 +828,15 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       Confira esta lista e anote o que for verdade. Você vai precisar disso em [[29. A última valsa]].
       - Você tem um [[Pedaço da Última Página]], ou dois, ou os três.
       - Você tem a [[Rosa do Meio-Dia]].
-      - Você tem o [[Diapasão de Isolda|diapasão]] de Isolda.
+      - Você tem o [[Diapasão de Isolde|diapasão]] de Isolde.
       - O Maestro está dormindo ou em pedaços, e a **orquestra** está a caminho.
-      - Você tem a **promessa de Cordélia**.
+      - Você tem a **promessa de Cordelia**.
       - Você tem a ficha 13 da chapelaria, ou pelo menos um cobre.
 
       ||Nada disso é preciso para vencer. Cada coisa ajuda. Se não tiver nenhuma, durma bem e coma muito.||
 
       ## Quem vai com você
-      Escolha pela última vez. ||Quem fica vai estar no cais à meia-noite com cobertores e com cera nos ouvidos, todos, até os que você nunca acordou. Filipa fez sopa, por via das dúvidas.||
+      Escolha pela última vez. ||Quem fica vai estar no cais à meia-noite com cobertores e com cera nos ouvidos, todos, até os que você nunca acordou. Philippa fez sopa, por via das dúvidas.||
 
       ## Se a conta está em treze
       ||O sol se põe no meio da tarde. Ninguém parece achar estranho. Algumas pessoas já estão marcando o compasso com o pé.||
@@ -886,7 +886,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       - **Lutar.** ||Eles lutam de costas um para o outro, atrás do balcão. Derrube a arara de casacos (uma ação, sem teste) e por uma rodada eles não atacam: catam tudo do chão. É mais forte que eles.||
       - **Passar como se fosse um deles.** Carisma (Enganação) ou Destreza (Furtividade) CD 13: ||um casaco molhado no braço, um aceno de cabeça, e você segue em frente. Se falhar, lute.||
 
-      ||Se Sossego escapou e você não prometeu nada a ele no gabinete, **revele** o secretário também, no fim da primeira rodada. Ele vem pelas tábuas com os sapatos na mão, vê como estão as coisas e se senta no baú até acabar. Depois pergunta quem ganhou.||
+      ||Se Blackwood escapou e você não prometeu nada a ele no gabinete, **revele** o secretário também, no fim da primeira rodada. Ele vem pelas tábuas com os sapatos na mão, vê como estão as coisas e se senta no baú até acabar. Depois pergunta quem ganhou.||
 
       ## O baú
       Fica atrás do balcão, aberto para quem conseguir levantar a tampa: 75 po, duas [[Poção de Cura|poções de cura]] e os cobres de cem anos. ||Destes, pegue **um**. Você vai ver por quê.||
@@ -906,7 +906,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
 
       ## Amarrar os cadarços
       Cada par leva um instante, e dá coices.
-      - Os **dois** primeiros são fáceis. ||Para cada um, **tire um** da conta, e [[Dom Sereno]] começa com 3 pontos de vida a menos.||
+      - Os **dois** primeiros são fáceis. ||Para cada um, **tire um** da conta, e [[Lorde Ravenshaw]] começa com 3 pontos de vida a menos.||
       - Depois disso, quantos você tiver coragem de amarrar. Para cada um, role 1d6. ||De 3 a 6 dá certo, como nos dois primeiros. Com 1 ou 2 o cadarço arrebenta: pare aí. O dono perdeu aquela noite para sempre, e o par sai correndo pelas tábuas para contar o que você fez. **Revele** mais um lacaio entre os casacos, se você ainda não passou por lá.||
 
       ## O seu
@@ -944,7 +944,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     text: prose`
       **Revele** o pedaço maior, a leste.
 
-      > O assoalho tem quatro buracos, e o lustre despencou e continua aceso. E eles dançam. Passam de olhos fechados ao lado dos buracos, ao lado das velas, e ninguém nunca erra um passo. No meio está Dom Sereno, de braços abertos, como se assim pudesse segurar as paredes. Quase não há mais paredes.
+      > O assoalho tem quatro buracos, e o lustre despencou e continua aceso. E eles dançam. Passam de olhos fechados ao lado dos buracos, ao lado das velas, e ninguém nunca erra um passo. No meio está Lorde Ravenshaw, de braços abertos, como se assim pudesse segurar as paredes. Quase não há mais paredes.
 
       > “Você demorou”, diz ele. “Não. O que estou dizendo? Chegou cedo. Ainda não acabou.”
 
@@ -957,8 +957,8 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       - **O assoalho**: no fim de cada rodada, role 1d4: 1 noroeste, 2 nordeste, 3 sudoeste, 4 sudeste. ||Aquele buraco cresce. Quem está ao lado faz uma salvaguarda de Destreza CD 12, ou sofre 1d6 de dano de frio e gasta metade do próximo movimento para sair da água.||
       - **O rio**: se ele está ao lado de um buraco, uma ação e Força (Atletismo) CD 14 o empurram para dentro. ||Ele sofre 3d6 de dano radiante e sobe do mesmo lado.||
       - **A luz do meio-dia**, se o espelho foi virado: ele sofre 1d6 de dano radiante no começo de cada turno dele e não recupera pontos de vida. Uma ação em um dos espelhos da parede, com Destreza CD 13: ||a luz volta para cima dele, e daí em diante são 2d6.||
-      - **A [[Rosa do Meio-Dia]] e o [[Diapasão de Isolda|diapasão]]**: ||cada um faz o que diz o item, uma vez.||
-      - **A promessa de Cordélia**: ||no fim da segunda rodada, ela chega ao fim da página e não volta ao começo. Ele vira a cabeça para escutar. Perde o próximo turno.||
+      - **A [[Rosa do Meio-Dia]] e o [[Diapasão de Isolde|diapasão]]**: ||cada um faz o que diz o item, uma vez.||
+      - **A promessa de Cordelia**: ||no fim da segunda rodada, ela chega ao fim da página e não volta ao começo. Ele vira a cabeça para escutar. Perde o próximo turno.||
       - **A orquestra**, se está a caminho: ||no fim da terceira rodada, ou da quarta se o Maestro ficou em pedaços, a barcaça sai da névoa, e uma orquestra de latão toca o final. Tudo treme. Não lhe resta outro ataque além da mão fria, e ele não recupera pontos de vida.||
 
       ## Quando ele chegar a 0 pontos de vida
@@ -971,9 +971,9 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     text: prose`
       Esta página é só para quem tem pelo menos um [[Pedaço da Última Página]].
 
-      ||Você mostra o que tem a Cordélia, por cima do cravo. Ela olha por exatamente três tempos.||
+      ||Você mostra o que tem a Cordelia, por cima do cravo. Ela olha por exatamente três tempos.||
 
-      > ||“Não”, diz Dom Sereno. E depois, porque teve boa educação: “Por favor.” Você estende a mão para ele. “Permite?”, você diz.||
+      > ||“Não”, diz Lorde Ravenshaw. E depois, porque teve boa educação: “Por favor.” Você estende a mão para ele. “Permite?”, você diz.||
 
       ||A quarta linha da carta: quando a música acaba, todos vão para casa, inclusive o anfitrião. Ele mesmo assinou. Em cem anos, ninguém pediu a ele a última dança.||
 
@@ -984,7 +984,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       - **A reverência.** Carisma (Persuasão): ||diga que a festa foi linda. Diga como se diz à porta, já de casaco.||
 
       ## Como acaba
-      - **Dois sucessos, ou três.** ||Cordélia toca o último compasso. É muito simples. Ele fica parado, a música acabou, e nada de ruim acontece. “Ah”, diz ele. “É só isso?” Não há luta. **Tire dois**, e leia [[A manhã]].||
+      - **Dois sucessos, ou três.** ||Cordelia toca o último compasso. É muito simples. Ele fica parado, a música acabou, e nada de ruim acontece. “Ah”, diz ele. “É só isso?” Não há luta. **Tire dois**, e leia [[A manhã]].||
       - **Menos.** ||Ele solta a sua mão. “Do começo, por favor”, diz, e puxa a espada sem pressa. Lute, em [[29. A última valsa]]. Ele tem 10 pontos de vida a menos, porque não está com vontade, e, com metade deles, pergunta como era mesmo aquela reverência. Você pode mostrar: vale por dois sucessos.||
     `,
   },
@@ -995,14 +995,14 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       > Silêncio. Neste verão inteiro nunca houve tanto silêncio a esta hora. No assoalho quebrado, as pessoas abrem os olhos, olham umas para as outras, olham para o próprio camisolão e soltam as mãos. Alguém diz: “Com licença.” Sobre os telhados, a névoa vai ficando cinza, e depois amarela.
 
       ## Voltar para casa
-      Os pedaços da casa vão encostando no cais, um depois do outro, como barcos que conhecem o caminho. ||Duram até o último convidado descer. Se você tem a promessa de Cordélia, ela fecha a tampa do teclado, olha as próprias mãos, e então só há a tampa.||
+      Os pedaços da casa vão encostando no cais, um depois do outro, como barcos que conhecem o caminho. ||Duram até o último convidado descer. Se você tem a promessa de Cordelia, ela fecha a tampa do teclado, olha as próprias mãos, e então só há a tampa.||
 
       ||Se o Maestro ainda vigiava o cilindro: no último compasso, baixou a batuta por conta própria. Está na Lua Pintada há quarenta anos, e sabia que faltava alguma coisa.||
 
       ## O anfitrião
       - **Se você o venceu:** ||o que fica é um fraque preto, muito bem escovado. No bolso há uma lista, na letra dele: velas, flores, gelo. E embaixo, riscado muitas vezes: “Perguntar se alguém gostaria de ficar para o café.”||
       - **Se você dançou com ele até o fim:** ||ele desce em terra de braço dado com você e dá boa-noite a todos, um por um. Na primeira pedra do cais, para. “É sempre assim?”, pergunta, e está falando do céu. “Todo dia”, você diz. Ele procura o chapéu, põe na cabeça, e então só há o chapéu.||
-      - **Se a hora acabou sem você:** ||a corda se esgotou, como toda noite, e desta vez ninguém girou de novo: Isolda jogou a manivela no rio. Isso salvou todos vocês. Ele ainda está lá embaixo, no que sobrou da casa, e ninguém pediu a ele a última dança.||
+      - **Se a hora acabou sem você:** ||a corda se esgotou, como toda noite, e desta vez ninguém girou de novo: Isolde jogou a manivela no rio. Isso salvou todos vocês. Ele ainda está lá embaixo, no que sobrou da casa, e ninguém pediu a ele a última dança.||
 
       ## O cilindro
       Edgar arranca os pinos, quatro mil, um por um, com paciência de sapateiro. ||Até o inverno, há um prego de bronze em cada salto de Setepontes. Por via das dúvidas.||
@@ -1014,7 +1014,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     chapter: MORNING,
     title: 'Quem voltou',
     text: prose`
-      Olhe o seu número pela última vez. Se você tem a **promessa de Cordélia**, ||tire mais dois (não vale se a hora acabou sem você).||
+      Olhe o seu número pela última vez. Se você tem a **promessa de Cordelia**, ||tire mais dois (não vale se a hora acabou sem você).||
 
       ## A conta
       - **Até cinco.** ||Todos. Estão no cais de cobertor, de vestido de baile, de camisolão, com os pés em petição de miséria. O juiz pergunta se falou alguma bobagem. Nenhum deles perdeu mais do que uma noite, e alguém já começou a tocar a valsa, com a última página.||
@@ -1023,8 +1023,8 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       - **Treze.** ||A música acabou, mas nem todos ouviram. Três cadeiras da Gansa continuam vazias. E às vezes, por volta da meia-noite, com névoa grossa, quem fica bem quieto no cais repara que um dos pés está marcando o compasso.||
 
       ## Os outros
-      - **Crispim** voltou a acender os lampiões. ||Todos, e desde aquela noite mais um: no fim do cais, onde não há ponte, “para o caso de alguém querer voltar para casa”.||
-      - **Sossego**, ||se escapou, manda o pedido de demissão, em três vias e sem nenhum erro. Se está em um armário, alguém devia abrir.||
+      - **Crispin** voltou a acender os lampiões. ||Todos, e desde aquela noite mais um: no fim do cais, onde não há ponte, “para o caso de alguém querer voltar para casa”.||
+      - **Blackwood**, ||se escapou, manda o pedido de demissão, em três vias e sem nenhum erro. Se está em um armário, alguém devia abrir.||
       - **O Cocheiro**: ||Mabel tem um casaco novo. Diz que esquenta muito, e que às vezes abre a porta para ela.||
 
       Por fim, leia [[O que você leva]].
@@ -1034,12 +1034,12 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     chapter: MORNING,
     title: 'O que você leva',
     text: prose`
-      > Café da manhã na Gansa Dorminhoca. Por todo o salão, as pessoas põem os pés no chão, com muito cuidado, e esperam. Não dói nada. Filipa põe mais um prato na mesa e não diz para quem.
+      > Café da manhã na Gansa Dorminhoca. Por todo o salão, as pessoas põem os pés no chão, com muito cuidado, e esperam. Não dói nada. Philippa põe mais um prato na mesa e não diz para quem.
 
       ## O que é seu
       - O que você achou pelo caminho. Os [[Prego de Bronze|pregos]] não batem mais o compasso, mas o seu salto nunca esteve tão firme.
       - A cidade encontra **100 po** para você em uma das gavetas do secretário. Tinha etiqueta: “Imprevistos”.
-      - Madame, se você deu comida a ela, ||que decidiu que você é dela. Até a saída da cidade. Ela tem uma estalagem para cuidar.||
+      - Augusta, se você deu comida a ela, ||que decidiu que você é dela. Até a saída da cidade. Ela tem uma estalagem para cuidar.||
       - Quem passou por isso chega ao 5º nível: abra a ficha e escolha **Subir para o nível 5**.
       - Para jogar com este personagem em outras histórias, escolha **Guardar nos meus personagens** na ficha.
 
@@ -1056,15 +1056,15 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     text: prose`
       Se você está jogando sozinho(a), pare aqui: esta página conta tudo.
 
-      ||Há cem anos, Setepontes tinha **oito** pontes, e no meio da oitava ficava a casa de **Dom Sereno**, que dava os melhores bailes da cidade. Era um vampiro, e um vampiro bem particular: o que ele bebe não é sangue, são **noites**. As pessoas saíam da casa dele mais velhas, sem saber dizer o que tinha sido tão bom.||
+      ||Há cem anos, Setepontes tinha **oito** pontes, e no meio da oitava ficava a casa de **Lorde Ravenshaw**, que dava os melhores bailes da cidade. Era um vampiro, e um vampiro bem particular: o que ele bebe não é sangue, são **noites**. As pessoas saíam da casa dele mais velhas, sem saber dizer o que tinha sido tão bom.||
 
-      ||O que ele não suportava era a hora em que o primeiro convidado procura o casaco. Então encomendou à musicista **Cordélia** uma valsa que ninguém quisesse deixar. Ela escreveu, e deu a ela um final. Ele arrancou a página, em três pedaços, e ela teve que recomeçar, e recomeçar, por três dias. No terceiro, ao meio-dia, a cidade derrubou a ponte com a casa em cima. Desde então, a água corrente o prende no fundo, na hora que ele não tinha terminado.||
+      ||O que ele não suportava era a hora em que o primeiro convidado procura o casaco. Então encomendou à musicista **Cordelia** uma valsa que ninguém quisesse deixar. Ela escreveu, e deu a ela um final. Ele arrancou a página, em três pedaços, e ela teve que recomeçar, e recomeçar, por três dias. No terceiro, ao meio-dia, a cidade derrubou a ponte com a casa em cima. Desde então, a água corrente o prende no fundo, na hora que ele não tinha terminado.||
 
-      ||Neste verão o secretário, **Sossego**, que lê papéis velhos e tem medo de envelhecer, achou a partitura. Entregou à orquestra mecânica do teatro, junto com bronze da ponte velha. Desde então ela toca à meia-noite, até a corda se esgotar. Nessa hora, quem ouve dança dormindo, a casa responde com a mesma valsa, e a ponte está lá.||
+      ||Neste verão o secretário, **Blackwood**, que lê papéis velhos e tem medo de envelhecer, achou a partitura. Entregou à orquestra mecânica do teatro, junto com bronze da ponte velha. Desde então ela toca à meia-noite, até a corda se esgotar. Nessa hora, quem ouve dança dormindo, a casa responde com a mesma valsa, e a ponte está lá.||
 
       ||Ele manda buscar convidados: quase nenhum nas primeiras semanas, e agora um ou mais por noite. Com **treze** no salão, os passos marcam o compasso sozinhos: ele não precisa mais da orquestra, e a hora não acaba. É esse o número que os jogadores anotam.||
 
-      ||**Isolda** construiu o cilindro sem saber o que ele faria. **Edgar**, o marido, sapateiro do teatro, fez três pregos com o bronze que sobrou: quem tem um no salto ouve a máquina, e não a valsa. Deu os três a Crispim, que trabalha à noite. Quando Isolda quis parar, levaram Edgar.||
+      ||**Isolde** construiu o cilindro sem saber o que ele faria. **Edgar**, o marido, sapateiro do teatro, fez três pregos com o bronze que sobrou: quem tem um no salto ouve a máquina, e não a valsa. Deu os três a Crispin, que trabalha à noite. Quando Isolde quis parar, levaram Edgar.||
 
       ## Como pode acabar
       - ||**Com uma luta.** Tudo o que juntaram pelo caminho ajuda nela.||
@@ -1078,21 +1078,21 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       Se você está jogando sozinho(a), pare aqui: você vai conhecer todos eles.
 
       ## Acordados
-      - ||**Crispim Círio**, o acendedor de lampiões, sessenta anos. Pede desculpa a cada lampião que apaga e dança melhor dormindo do que acordado.||
+      - ||**Crispin Ward**, o acendedor de lampiões, sessenta anos. Pede desculpa a cada lampião que apaga e dança melhor dormindo do que acordado.||
       - ||**Mabel**, a Rainha dos Trapos, setenta. Rouba de todos e não deixa ninguém passar fome. A avó dela segurava um dos martelos.||
-      - ||**Isolda Roldana**, que constrói as máquinas do teatro, quarenta e cinco. Faz uma tempestade com três tábuas, e há três meses não dorme.||
+      - ||**Isolde Marlowe**, que constrói as máquinas do teatro, quarenta e cinco. Faz uma tempestade com três tábuas, e há três meses não dorme.||
       - ||**Edgar**, o marido dela, o sapateiro. Esquece os rostos e nunca esquece um pé.||
-      - ||[[Madame]], uma gansa. Ela tem razão.||
+      - ||[[Augusta]], uma gansa. Ela tem razão.||
 
       ## Os três da praça
-      - ||**Sargento Lança** segue as regras e fica feliz quando há alguma. Sussurra mais alto do que os outros gritam.||
-      - ||**Jurema** só rouba de quem não iria notar, e se ofende quando notam.||
-      - ||**Irmã Clemência** esperou quarenta anos para acontecer alguma coisa no plantão da noite.||
+      - ||**Sargento Pike** segue as regras e fica feliz quando há alguma. Sussurra mais alto do que os outros gritam.||
+      - ||**Judith** só rouba de quem não iria notar, e se ofende quando notam.||
+      - ||**Irmã Clemence** esperou quarenta anos para acontecer alguma coisa no plantão da noite.||
 
       ## A casa
-      - ||[[Dom Sereno]]. O anfitrião mais atencioso do mundo, com medo de uma sala vazia. Nunca levanta a voz e nunca mente. Só não escuta quando alguém dá boa-noite.||
-      - ||[[Secretário Sossego]]. Não é cruel, só minucioso. Já tem pronto um formulário para o fim do mundo.||
-      - ||**Cordélia**, a musicista. Um fantasma de postura perfeita. Teve cem anos para pensar em quatro compassos.||
+      - ||[[Lorde Ravenshaw]]. O anfitrião mais atencioso do mundo, com medo de uma sala vazia. Nunca levanta a voz e nunca mente. Só não escuta quando alguém dá boa-noite.||
+      - ||[[Secretário Blackwood]]. Não é cruel, só minucioso. Já tem pronto um formulário para o fim do mundo.||
+      - ||**Cordelia**, a musicista. Um fantasma de postura perfeita. Teve cem anos para pensar em quatro compassos.||
       - ||[[O Cocheiro]] e os lacaios. Carregam gente como quem carrega sopa.||
     `,
   },
@@ -1111,14 +1111,14 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       - Arranje uma valsa. Toque à meia-noite e pare no meio de um compasso.
 
       ## Se eles empacarem
-      - ||Isolda sabe o que é preciso fazer, e Mabel sabe a quem perguntar. Uma das duas pode aparecer na Gansa na hora do café.||
+      - ||Isolde sabe o que é preciso fazer, e Mabel sabe a quem perguntar. Uma das duas pode aparecer na Gansa na hora do café.||
       - ||O convite sempre pode ser trocado pela carta, e a carta pela janela da cozinha.||
       - ||Um pedaço da página que ficou para trás pode passar boiando: a gente de Mabel pesca de tudo no rio.||
 
       ## Se eles forem espertos demais
-      - ||**Quebram logo a orquestra.** Isolda impede, com o martelo se for preciso: Edgar está do outro lado.||
+      - ||**Quebram logo a orquestra.** Isolde impede, com o martelo se for preciso: Edgar está do outro lado.||
       - ||**Vão à casa já na primeira noite.** Sem convite e sem cobre, o casaco vazio fecha o caminho. Se tiverem um cobre, deixe que entrem e mude o resto de lugar: é um erro maravilhoso.||
-      - ||**Tapam os ouvidos com cera.** Funciona, como para Isolda. Mas quem não ouve nada também não ouve passos: quem vem por trás sempre pega o grupo de surpresa.||
+      - ||**Tapam os ouvidos com cera.** Funciona, como para Isolde. Mas quem não ouve nada também não ouve passos: quem vem por trás sempre pega o grupo de surpresa.||
 
       ## O tom
       ||A casa é triste e bonita antes de dar medo, e a cidade que dança é engraçada antes de ser as duas coisas. Ninguém na casa tem pressa. Deixe que os jogadores sejam os únicos a correr.||
@@ -1138,10 +1138,10 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       - ||O pilar velho: um [[Zumbi|zumbi]], e até mais dois. Cada um quer um cobre.||
       - ||O cais: [[O Cocheiro]], e até dois lacaios.||
       - ||O palco: o Maestro, uma [[Armadura animada|armadura animada]], e até duas [[Espada voadora|espadas voadoras]], que são arcos de violino.||
-      - ||A plateia: [[Secretário Sossego]], e até dois lacaios.||
+      - ||A plateia: [[Secretário Blackwood]], e até dois lacaios.||
       - ||A galeria: uma [[Sombra|sombra]], e até mais duas. A luz detém todas elas.||
       - ||A chapelaria à deriva: dois lacaios, e até mais dois.||
-      - ||A última valsa: [[Dom Sereno]], e até dois casacos vazios, cada um igual ao [[O Cocheiro|Cocheiro]]. A ficha dele diz quantos ataques e pontos de vida ele tem.||
+      - ||A última valsa: [[Lorde Ravenshaw]], e até dois casacos vazios, cada um igual ao [[O Cocheiro|Cocheiro]]. A ficha dele diz quantos ataques e pontos de vida ele tem.||
 
       ## Com um jogador só
       Use as regras de “Um herói só”, em [[Como jogar sozinho(a)]], e deixe o jogador comandar quem estiver com o prego. Com dois ou três, deixe essas regras de fora.

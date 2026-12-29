@@ -85,7 +85,7 @@ describe('characters at home', () => {
     const gm = await api.person('Mestre');
     const started = await ask<CampaignDetail>(gm, 'POST', '/ready-campaigns/dark-beacon/start');
     const hero = await api.database.character.findFirstOrThrow({
-      where: { campaignId: started.body.id, name: { startsWith: 'Anselmo' } },
+      where: { campaignId: started.body.id, name: { startsWith: 'Anselm' } },
     });
     const save = () => ask<OwnProfile>(gm, 'PUT', `/profiles/me/characters/${hero.id}`);
     const { id } = (await save()).body.characters[0]!;
@@ -116,17 +116,18 @@ describe('the gallery', () => {
     const bia = await api.person('Bia');
     const { ready } = await search(bia, '');
     expect(ready.map(({ id }) => id)).toContain('dwarf-cleric');
-    const [anselmo, ...others] = (await search(bia, 'anselmo')).ready;
+    const [anselm, ...others] = (await search(bia, 'anselm')).ready;
     expect(others).toEqual([]);
-    expect(anselmo).toMatchObject({ id: 'dwarf-cleric', level: 1, by: null, isOwn: false });
-    expect(await opens(bia, anselmo!.portrait!.imageId)).toBe(200);
+    expect(anselm).toMatchObject({ id: 'dwarf-cleric', level: 1, by: null, isOwn: false });
+    expect(await opens(bia, anselm!.portrait!.imageId)).toBe(200);
     const next = await ask<Gallery>(bia, 'GET', '/gallery?page=1');
     expect(next.body.ready).toEqual([]);
 
     const copied = await ask<{ id: string }>(bia, 'POST', '/gallery/ready/dwarf-cleric/copy');
     expect(copied.status).toBe(201);
     const own = await open(bia, copied.body.id);
-    expect(own).toMatchObject({ name: anselmo!.name, inGallery: false, campaignName: null });
+    expect(own).toMatchObject({ name: anselm!.name, inGallery: false, campaignName: null });
+    expect(own.sheet.className).toBe('Clérigo');
     expect(own.state.items.length).toBeGreaterThan(0);
     expect(own.state.spells.length).toBeGreaterThan(0);
     expect(own.state.coins.gold).toBe(10);

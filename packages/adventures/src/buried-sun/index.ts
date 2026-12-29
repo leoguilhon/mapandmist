@@ -51,13 +51,13 @@ export const BURIED_SUN = inEachLanguage<ReadyCampaign>((say, language) => {
         tokens: [
           {
             creature: 'commoner',
-            name: say('Gaspar Halfcup', 'Gaspar Meio-Copo'),
+            name: 'Jasper Holbrook',
             look: 'gaspar-halfcup',
             at: [15, 6],
           },
           {
             creature: 'commoner',
-            name: say('Cosmo Tun', 'Cosmo Tonel'),
+            name: 'Conrad Tate',
             look: 'cosmo-tun',
             at: [8, 4],
           },
@@ -65,18 +65,18 @@ export const BURIED_SUN = inEachLanguage<ReadyCampaign>((say, language) => {
           { creature: 'commoner', name: say('Salt trader', 'Mercador de sal'), at: [6, 6] },
           {
             creature: 'scout',
-            name: say('Talia Rope', 'Tália Corda'),
+            name: 'Talia Rowe',
             look: 'talia-rope',
             at: [16, 9],
           },
           {
             creature: 'commoner',
-            name: say('Joss Thimble', 'Jonas Dedal'),
+            name: 'Joseph Sinclair',
             look: 'joss-thimble',
             at: [12, 11],
           },
           { creature: 'commoner', name: say('Cook', 'Cozinheiro'), at: [20, 4] },
-          { creature: 'camel', name: say('Duchess', 'Duquesa'), at: [7, 16] },
+          { creature: 'camel', name: 'Duchess', at: [7, 16] },
           { creature: 'camel', at: [11, 16] },
           { creature: 'jackal', at: [12, 20], hidden: true },
           { creature: 'jackal', at: [13, 21], hidden: true },
@@ -122,13 +122,13 @@ export const BURIED_SUN = inEachLanguage<ReadyCampaign>((say, language) => {
         tokens: [
           { creature: 'bandit', name: say('Lookout', 'Vigia'), at: [7, 7] },
           { creature: 'scout', at: [6, 4], hidden: true },
-          { creature: 'thug', name: say('Brick', 'Tijolo'), at: [17, 6] },
+          { creature: 'thug', name: 'Duncan', at: [17, 6] },
           { creature: 'bandit', name: say('Cook', 'Cozinheiro'), at: [15, 7] },
           { creature: 'bandit', at: [18, 3] },
-          { creature: 'bandit', name: say('Nod', 'Cochilo'), at: [17, 15] },
+          { creature: 'bandit', name: 'Noah', at: [17, 15] },
           {
             creature: 'bandit-captain',
-            name: say('Rhea Two-Moons', 'Reia Duas-Luas'),
+            name: 'Rhea Calder',
             look: 'rhea-two-moons',
             at: [33, 4],
           },
@@ -172,10 +172,10 @@ export const BURIED_SUN = inEachLanguage<ReadyCampaign>((say, language) => {
           [4, 12],
         ],
         tokens: [
-          { creature: 'camel', name: say('Duchess', 'Duquesa'), at: [1, 11] },
+          { creature: 'camel', name: 'Duchess', at: [1, 11] },
           {
             creature: 'ghost',
-            name: say('Old Farthing', 'Velho Vintém'),
+            name: say('Old Farrow', 'Velho Farrow'),
             look: 'farthing-ghost',
             at: [7, 4],
           },
@@ -198,7 +198,7 @@ export const BURIED_SUN = inEachLanguage<ReadyCampaign>((say, language) => {
           // What the gnolls took and can’t eat.
           { item: 'pouch', at: [21.65, 12.75], size: 0.5, gold: 65 },
           { ...healing(say), at: [15.15, 10.35], size: 0.5 },
-          // Vesk, at the bottom of the pool, and somebody older.
+          // Vance, at the bottom of the pool, and somebody older.
           { item: 'vesks-notebook', at: [26.9, 3.9], size: 0.5, hidden: true },
           {
             ...arc(say('Dusk', 'Ocaso')),
@@ -223,7 +223,7 @@ export const BURIED_SUN = inEachLanguage<ReadyCampaign>((say, language) => {
           [2, 12],
         ],
         tokens: [
-          { creature: 'gynosphinx', name: say('Ninth Hour', 'Nona Hora'), at: [5, 11] },
+          { creature: 'gynosphinx', name: 'Minerva', at: [5, 11] },
           { creature: 'gargoyle', at: [12, 5], hidden: true },
           { creature: 'gargoyle', at: [19, 18], hidden: true },
           {

@@ -18,12 +18,12 @@ export const PAGES = {
 
       She has kept every word, and that is the trouble. **Mother Briar** has never stolen anything. She sells: a supper, a bed, the way out of the wood. The price is always years. Two hundred years ago she asked the elves, very politely, to promise that they would leave their doors open on midsummer night. They promised. Then she talked the river into coming.
 
-      Last spring **Lark**, the daughter of a woodcutter, was lost in the wood for three days. Her father, **Garrick Thole**, met a kind old woman who offered to help. She gave him a black thorn as long as a sword and asked him to hammer it into the oldest tree he could find. He did. A hand gave it, so she could take it: the eight hundred years of the Grandfather have been dripping into her jars ever since. The paths go where she likes. The trees walk.
+      Last spring **Clara**, the daughter of a woodcutter, was lost in the wood for three days. Her father, **Garrick Thorne**, met a kind old woman who offered to help. She gave him a black thorn as long as a sword and asked him to hammer it into the oldest tree he could find. He did. A hand gave it, so she could take it: the eight hundred years of the Grandfather have been dripping into her jars ever since. The paths go where she likes. The trees walk.
 
-      But the tree is pushing the thorn out, and only a hand of the same blood can drive it the last inch. Mother Briar has sent for Lark. When the heart of the Grandfather stops, the whole wood will be hers, and it has already begun to walk toward the valley.
+      But the tree is pushing the thorn out, and only a hand of the same blood can drive it the last inch. Mother Briar has sent for Clara. When the heart of the Grandfather stops, the whole wood will be hers, and it has already begun to walk toward the valley.
 
       ## The road of the heroes
-      - They defend the village of **Last Stump** on the night the trees come for Lark.
+      - They defend the village of **Last Stump** on the night the trees come for Clara.
       - They find a way through a circle of stones, past an owlbear in pain.
       - They cross the ravine of the spiders over the bridges of the elves.
       - They learn the old name of the hag at a court that drowned and is still dancing.
@@ -66,22 +66,22 @@ export const PAGES = {
     title: 'Who is who',
     text: prose`
       ## In Last Stump
-      - **Odile Crumb**, innkeeper of the Blunt Axe. Sixty, round, and unhurried. She feeds people first and asks questions afterwards. She has knitted since the spring and can’t say why.
-      - **Garrick Thole**, master of the woodcutters. The strongest man in the valley, and he has not slept since April. He knows what he did. He hasn’t told anyone.
-      - **Lark**, his daughter, twenty years old. Funny, stubborn, a good climber. Since she was lost she hums under her breath, very slowly, and doesn’t notice.
+      - **Audrey Crawford**, innkeeper of the Blunt Axe. Sixty, round, and unhurried. She feeds people first and asks questions afterwards. She has knitted since the spring and can’t say why.
+      - **Garrick Thorne**, master of the woodcutters. The strongest man in the valley, and he has not slept since April. He knows what he did. He hasn’t told anyone.
+      - **Clara**, his daughter, twenty years old. Funny, stubborn, a good climber. Since she was lost she hums under her breath, very slowly, and doesn’t notice.
       - **Young Ned**, who was twenty-two last week and is seventy now. He still climbs onto tables, and it hurts.
 
       ## In the Oldwood
       - **Barnaby**, a woodcutter up a pine. He believes he has been there for an hour.
-      - **Faelin**, an elf on watch at the high platform. He is waiting to be relieved, and he is two hundred years late for supper.
+      - **Lucian**, an elf on watch at the high platform. He is waiting to be relieved, and he is two hundred years late for supper.
       - **Tess**, who went for firewood in the summer, and a **peddler** who sells to anybody.
-      - **Lady Silvaine**, who gave the last ball of the elven court and hasn’t let it end.
-      - **Amarel**, the dryad of the Grandfather. She said no to Mother Briar.
+      - **Lady Evangeline**, who gave the last ball of the elven court and hasn’t let it end.
+      - **Laurel**, the dryad of the Grandfather. She said no to Mother Briar.
       - **The Grandfather**, the oldest tree. He sleeps, and the whole wood listens to him breathe.
 
       ## In the house with the smoke
-      - **Mother Briar**, a hag. Clean apron, good manners, beautiful handwriting. She is proud of never having broken a promise. She was once called **Little Nettle**, and would rather nobody knew.
-      - **Soot**, her cat. He doesn’t talk. He nods.
+      - **Mother Briar**, a hag. Clean apron, good manners, beautiful handwriting. She is proud of never having broken a promise. She was once called **Ivy**, and would rather nobody knew.
+      - **Sable**, her cat. He doesn’t talk. He nods.
     `,
   },
   forest: {
@@ -91,7 +91,7 @@ export const PAGES = {
       The Oldwood isn’t evil. It is asleep, and somebody else is giving the orders. Use these rules on every road.
 
       ## The paths
-      Paths move when nobody is looking. A path with something along it stays where it is: a thread, a row of lanterns, a person who watches. That is what Odile’s [[Ball of Red Wool|red wool]] is for. If the players say that they are leaving it behind them, make a note. It matters at the end.
+      Paths move when nobody is looking. A path with something along it stays where it is: a thread, a row of lanterns, a person who watches. That is what Audrey’s [[Ball of Red Wool|red wool]] is for. If the players say that they are leaving it behind them, make a note. It matters at the end.
 
       ## The time
       A day in there may be an hour outside, or a week. Use it for strangeness, never as a punishment: when the group comes out, it has been as long as the story needs.
@@ -121,7 +121,7 @@ export const PAGES = {
       ## Things that can happen
       - **The big saw** takes two. Pairs race through a trunk: Strength (Athletics) against a +3 bonus, best of three. The winners get a wreath and the first slice of pie.
       - Children count each other out with a rhyme. Read it when somebody listens.
-      - [[Commoner|Lark]] asks someone to dance. She is good, but always half a beat late, as if she were following other music.
+      - [[Commoner|Clara]] asks someone to dance. She is good, but always half a beat late, as if she were following other music.
       - [[Commoner|Garrick]] sits with his back to the forest. He is the master of the woodcutters and should start the saw. He says that his shoulder hurts.
 
       > “One for the hand that gives you, two for the bread you share, three for the name you came with, and out goes the fox from the lair!”
@@ -143,7 +143,7 @@ export const PAGES = {
       - “The last stump moved. I sat on it last autumn to eat my lunch, on this side of the brook. Now it’s on the other side. So where did we cut that log?”
       - “Barnaby went to look for his good axe two days ago. He’s not worried, he told me. He told me that two days ago.”
       - “Young Ned came back. Don’t stare when you see him. And don’t call him Old Ned, he cries.”
-      - “Lark was lost for three days in spring. Garrick went in with a hammer and brought her back by dinner. A **hammer**. Who looks for his daughter with a hammer?”
+      - “Clara was lost for three days in spring. Garrick went in with a hammer and brought her back by dinner. A **hammer**. Who looks for his daughter with a hammer?”
       - “There’s smoke in the forest some evenings. A chimney, I’d say. Nobody lives in there. It smells of baking.”
       - “My grandmother knew the counting rhyme. So did hers. She said it isn’t for counting, it’s for remembering. She didn’t remember what.”
 
@@ -163,7 +163,7 @@ export const PAGES = {
 
       ## The fight, wave by wave
       - **First**, the shrubs rush in like dogs. They go for the torches and the bonfire and throw earth on them. They only scratch people who are in the way.
-      - **In the second round**, a [[Briar Root|briar root]] breaks out of the ground beside the tables and grabs the sawyer. When it is cut down, or two rounds later, the other one comes up beside Lark. It holds her by the wrist, gently, and pulls toward the gate.
+      - **In the second round**, a [[Briar Root|briar root]] breaks out of the ground beside the tables and grabs the sawyer. When it is cut down, or two rounds later, the other one comes up beside Clara. It holds her by the wrist, gently, and pulls toward the gate.
       - **In the fourth round**, the [[Awakened Tree|awakened tree]] arrives. It walks slowly and doesn’t look at anyone. It stops in the gate and starts to put down roots. If it is still there after three rounds, the gate will never close again.
 
       ## The village helps
@@ -178,7 +178,7 @@ export const PAGES = {
       ## The letter
       > A piece of paper is tied to a branch, with string, in a neat bow. The handwriting is beautiful. “Dear Garrick, it is coming loose. Send me the hand that drove it in, or the one most like it, before the moon is new. Otherwise we shall all come to supper. Kind regards, M. B.”
 
-      Garrick reads it, says nothing, and goes home. Lark watches him go. If the trees win, nobody is killed: they take the log, tear down the palisade, and leave the letter on the table.
+      Garrick reads it, says nothing, and goes home. Clara watches him go. If the trees win, nobody is killed: they take the log, tear down the palisade, and leave the letter on the table.
     `,
   },
   ned: {
@@ -207,19 +207,19 @@ export const PAGES = {
     chapter: VILLAGE,
     title: '4. The hammer on the bench',
     text: prose`
-      > The house of Garrick Thole is the tidiest in the village. Every tool hangs on its own nail, with its shape drawn on the wall behind it. One shape is empty: a big hammer. Something heavy lies on the bench, under a cloth.
+      > The house of Garrick Thorne is the tidiest in the village. Every tool hangs on its own nail, with its shape drawn on the wall behind it. One shape is empty: a big hammer. Something heavy lies on the bench, under a cloth.
 
-      Garrick is standing in front of the cold hearth. Lark is upstairs, or pretends to be. The door isn’t locked, and he doesn’t turn around.
+      Garrick is standing in front of the cold hearth. Clara is upstairs, or pretends to be. The door isn’t locked, and he doesn’t turn around.
 
       ## What there is to find
       - Under the cloth is [[Garrick’s Hammer]]. Reveal it. Intelligence (Nature) DC 12: the black splinters in the iron come from no tree in the valley.
       - A splinter held in the hand beats, in time with the sound from under the ground.
-      - On the wall, in pencil, are Lark’s height on each birthday and **three lines** in April, one for each day she was gone.
+      - On the wall, in pencil, are Clara’s height on each birthday and **three lines** in April, one for each day she was gone.
 
       ## What he did
       He tells it to anyone who is kind, or who puts the hammer in front of him. Charisma (Persuasion) DC 13 if the group is neither.
 
-      > “I’d have given anything. She said she never takes anything, dear, I only ask for a favour. A nail to be driven in. A black one, as long as my arm. I knew it was wrong with the first blow. The tree… it **breathed in**. I gave it nine more. And Lark was home by dinner.”
+      > “I’d have given anything. She said she never takes anything, dear, I only ask for a favour. A nail to be driven in. A black one, as long as my arm. I knew it was wrong with the first blow. The tree… it **breathed in**. I gave it nine more. And Clara was home by dinner.”
 
       ## What he knows
       - The tree has a hollow under its roots, big enough for a cart, and inside there is a heart. The nail is in it.
@@ -227,7 +227,7 @@ export const PAGES = {
       - The old woman could have done it herself, he thinks. She was strong. But she held the thorn out to him and **waited until he took it**.
 
       ## What to do with him
-      He offers to go. He would be lost by noon: the paths know him. If the group makes him tell the village, there is shouting, and then Odile puts a plate in front of him, and it is over. If the group keeps his secret, he owes them. Either way, someone should ask him to look after the **end of the red thread**. Go on to [[The girl on the path]].
+      He offers to go. He would be lost by noon: the paths know him. If the group makes him tell the village, there is shouting, and then Audrey puts a plate in front of him, and it is over. If the group keeps his secret, he owes them. Either way, someone should ask him to look after the **end of the red thread**. Go on to [[The girl on the path]].
     `,
   },
   dawn: {
@@ -238,7 +238,7 @@ export const PAGES = {
 
       > There is mist in the field of stumps. A girl walks through it in her good boots, with a small bag over her shoulder. She doesn’t run. In front of her the trees are stepping aside, one after the other, like people who hold a door open.
 
-      Lark has read the letter. She told the wood yes, out loud, from her window: she goes, and the village is left alone.
+      Clara has read the letter. She told the wood yes, out loud, from her window: she goes, and the village is left alone.
 
       ## The chase
       The path closes behind her. Everyone who follows makes three rolls, and may choose each time: Strength (Athletics) to break through, Dexterity (Acrobatics) to slip between, or Wisdom (Survival) to see where the path will be. DC 12.
@@ -252,9 +252,9 @@ export const PAGES = {
       Let the players win if they win: Charisma (Persuasion) DC 15, or a better plan than hers. Then she waits at the inn, and you leave her out of the last two maps. Otherwise the trees step between them, politely, and she is gone.
 
       ## What the village gives
-      Odile brings out what she has behind the counter. Reveal it on the map: four [[Potion of Healing|potions of healing]] and the [[Ball of Red Wool]]. “It was going to be a blanket. Tie one end to my door and don’t let go of the other. A path can’t wander off if it’s **tied down**.”
+      Audrey brings out what she has behind the counter. Reveal it on the map: four [[Potion of Healing|potions of healing]] and the [[Ball of Red Wool]]. “It was going to be a blanket. Tie one end to my door and don’t let go of the other. A path can’t wander off if it’s **tied down**.”
 
-      The village promises 100 gp for Lark and has 60. **Everyone reaches 2nd level.** Go on to [[A path that changes its mind]].
+      The village promises 100 gp for Clara and has 60. **Everyone reaches 2nd level.** Go on to [[A path that changes its mind]].
     `,
   },
   thread: {
@@ -371,7 +371,7 @@ export const PAGES = {
       It is a day’s walk to the ravine. The elves rode here, on elk, and one of the elk is still about.
 
       ## The toll
-      A [[Satyr|satyr]] named **Burdock** sits on an arch and asks for a toll: a song nobody has ever sung to him, or a joke. Charisma (Performance) DC 13, or a good joke at the table, which is always enough. He laughs too loudly. All his friends have left the wood, and he has been sitting there alone for a week.
+      A [[Satyr|satyr]] named **Burke** sits on an arch and asks for a toll: a song nobody has ever sung to him, or a joke. Charisma (Performance) DC 13, or a good joke at the table, which is always enough. He laughs too loudly. All his friends have left the wood, and he has been sitting there alone for a week.
 
       He pays for good company with good advice:
       - “The spiders got fat this summer. Go over them, not under. Go quietly.”
@@ -444,7 +444,7 @@ export const PAGES = {
     text: prose`
       > An elf in green stands at the railing with his back to you, very straight. His lamp is burning, and the oil in it is full. There is half an apple on the table, still white. “You’re late,” he says without turning around. “I was starting to think that they had forgotten me. Password?”
 
-      [[Scout|Faelin]] took over the watch two hundred years ago and has been standing here for what he believes to be five hours. On this platform there is no time. The Grandfather gave it to the elves so that no sentry would ever get tired.
+      [[Scout|Lucian]] took over the watch two hundred years ago and has been standing here for what he believes to be five hours. On this platform there is no time. The Grandfather gave it to the elves so that no sentry would ever get tired.
 
       ## The password
       Nobody alive knows it. It was “midsummer”, because of the ball. Things that work:
@@ -453,7 +453,7 @@ export const PAGES = {
       - The truth. He laughs. Then he looks at the bridge behind the group, and at the state of it, and stops laughing.
 
       ## What he knows
-      - The court lies to the south-east, where the stream ends. Tonight is the ball of **Lady Silvaine**. He is sorry to miss it.
+      - The court lies to the south-east, where the stream ends. Tonight is the ball of **Lady Evangeline**. He is sorry to miss it.
       - “A little old woman came by at sunset. She sells herbs. She asked us to promise to keep the doors open tonight, because of her bad knees, and my lady gave her word. Nice manners.”
       - From up here he sees smoke in the east. There was no house there yesterday.
 
@@ -531,12 +531,12 @@ export const PAGES = {
       > The stream gets slower and wider, and then it stops being a stream. Black water stands between the trees. It is cold here, and very quiet, and from somewhere, over the water, comes the music of a dance.
 
       ## The cat
-      On a stump, dry and clean, sits a black [[Cat|cat]]. He looks at each of them, one after the other, and nods, as if he were counting. Then he walks away over the water, from root to root. It is **Soot**. From tonight on, Mother Briar knows how many plates to put out.
+      On a stump, dry and clean, sits a black [[Cat|cat]]. He looks at each of them, one after the other, and nods, as if he were counting. Then he walks away over the water, from root to root. It is **Sable**. From tonight on, Mother Briar knows how many plates to put out.
 
       If someone gives him something to eat, he takes it, thinks about it, and remembers. He is a cat, but he is a fair one.
 
       ## The eel-fisher
-      A [[Lizardfolk|lizardfolk]] called **Mudge** lives here in an upturned boat. He doesn’t care about people, and for him that is a compliment. He trades:
+      A [[Lizardfolk|lizardfolk]] called **Tobin** lives here in an upturned boat. He doesn’t care about people, and for him that is a compliment. He trades:
       - **Mud shoes** made of reeds, a pair for each: they walk on the marsh as if on a road. He wants a story with a fish in it, or 5 gp.
       - **Smoked eel**. It is excellent.
       - **Advice**, free of charge: “Lanterns are held by a hand. Look for the hand. No hand, no lantern.”
@@ -556,7 +556,7 @@ export const PAGES = {
       > White slabs lead out over the water, some of them a hand below it. At the other end stand the walls of a great hall without a roof, with trees growing out of the windows. Music. Laughter. To the left and to the right of the path, two lanterns are swaying, as if somebody were coming to meet you.
 
       ## The lanterns
-      They are [[Will-o’-Wisp|will-o’-wisps]], and on the map they look like lanterns. Wisdom (Insight) DC 14, or Mudge’s advice: there is no hand.
+      They are [[Will-o’-Wisp|will-o’-wisps]], and on the map they look like lanterns. Wisdom (Insight) DC 14, or Tobin’s advice: there is no hand.
 
       - They don’t attack. They **invite**. They move away slowly, over deep water, always a little farther. Whoever is alone or stares at them makes a DC 12 Wisdom saving throw or takes ten steps in their direction, off the slabs.
       - The water is deep to the chest, and there are guests in it who arrived too late: reveal the two [[Zombie|zombies]] when somebody falls or wades in. They grab and hold. They are slow, and don’t climb onto the slabs.
@@ -596,9 +596,9 @@ export const PAGES = {
       It starts when the music breaks off, when somebody draws a weapon, or when somebody says that they are dead.
       - The specters go for whoever said it. The skeletons form pairs and drive people toward the pools.
       - If somebody takes up an instrument and goes on playing, Charisma (Performance) DC 14 with an action, the skeletons go back to dancing.
-      - They don’t leave the hall. Whoever has [[Lady Silvaine’s Ring]] or comes with Faelin isn’t attacked at all.
+      - They don’t leave the hall. Whoever has [[Lady Evangeline’s Ring]] or comes with Lucian isn’t attacked at all.
 
-      To the south some steps go down into water: [[15. The flooded vault]]. To the east is the lady: [[16. The throne of Lady Silvaine]].
+      To the south some steps go down into water: [[15. The flooded vault]]. To the east is the lady: [[16. The throne of Lady Evangeline]].
     `,
   },
   vault: {
@@ -630,14 +630,14 @@ export const PAGES = {
   },
   throne: {
     chapter: COURT,
-    title: '16. The throne of Lady Silvaine',
+    title: '16. The throne of Lady Evangeline',
     text: prose`
       > The throne wasn’t built. It grew. A woman of pale light sits on it, very straight, with leaves of silver in her hair and water running from her sleeves. It never reaches the floor. She looks at you as one looks at somebody who is late. She waits.
 
-      [[Ghost|Lady Silvaine]] was the witness when the Grandfather let the hag in. She is the only one who can say the name aloud. But she is giving a ball, and there are rules.
+      [[Ghost|Lady Evangeline]] was the witness when the Grandfather let the hag in. She is the only one who can say the name aloud. But she is giving a ball, and there are rules.
 
       ## The rules
-      Faelin knows them. Without him, Wisdom (Insight) DC 13 tells each time what she is waiting for.
+      Lucian knows them. Without him, Wisdom (Insight) DC 13 tells each time what she is waiting for.
       - **Say who you are before you are asked.** She likes long names and good titles, even invented ones.
       - **Bring something that grew.** A flower, an apple, a carrot. A mushroom makes her smile.
       - **Never say what day it is**, that they drowned, or that it is over.
@@ -646,17 +646,17 @@ export const PAGES = {
       She answers three questions. The things she knows:
       - The three promises, and that they are carved into the table in the next chamber.
       - Why the name matters: “Whoever comes into the wood as a guest must **answer to the name** they came with. If you call her, she has to turn around.”
-      - The name itself. “She was so small. She had walked all night. She said: they call me **Little Nettle**. I laughed. I shouldn’t have.”
+      - The name itself. “She was so small. She had walked all night. She said: they call me **Ivy**. I laughed. I shouldn’t have.”
 
       ## If they do it badly
       The first mistake makes the room cold. The second makes her stand up. After the third she shows them her drowned face, and fights: she takes the body of the strongest person and dances away with it. She stops as soon as somebody bows and apologises, and then she gives **one** answer.
 
       ## The truth
-      Somebody may tell her that the evening is over. With Faelin beside them, or with Charisma (Persuasion) DC 15 and a kind voice, she listens to the end.
+      Somebody may tell her that the evening is over. With Lucian beside them, or with Charisma (Persuasion) DC 15 and a kind voice, she listens to the end.
 
       > “I know,” she says. “I have always known. But they are dancing so well.”
 
-      Then she gives them her [[Lady Silvaine’s Ring|ring]]. Reveal it. She asks for one thing: that somebody tell her when it is done, so that she can send the musicians home.
+      Then she gives them her [[Lady Evangeline’s Ring|ring]]. Reveal it. She asks for one thing: that somebody tell her when it is done, so that she can send the musicians home.
     `,
   },
   table: {
@@ -672,7 +672,7 @@ export const PAGES = {
       ## The word that is missing
       The hag had it scraped off by a guest she had asked nicely. But the table was carved **from both sides**, so that the tree could read it as well.
       - In the water, under the edge of the table, one can see the reflection of the lower side. The word is there, back to front. Anyone who looks for it finds it, or Intelligence (Investigation) DC 12.
-      - Someone who dives in and feels it with their fingers has it at once: **Little Nettle**.
+      - Someone who dives in and feels it with their fingers has it at once: **Ivy**.
       - If they write it down, or take a rubbing with charcoal, reveal [[The Words of the Stone]].
 
       ## What the words mean
@@ -703,12 +703,12 @@ export const PAGES = {
       - **Both.** Some of them eat, slowly, and the others are quick. It is the best plan, and the one that goes wrong in the most interesting ways.
 
       ## What they want in there
-      - **Lark**, if she went. She is laying the table.
+      - **Clara**, if she went. She is laying the table.
       - **Ned’s jar**, and the others.
       - **The way to the Grandfather.** It is under the house: she built on top of it, so that nobody else would use it.
 
       ## What Mother Briar wants
-      Lark goes with her tonight, when the moon is up, and gives the thorn its last blow with a hammer of the house. It would be better with **Garrick’s**. She would pay for that.
+      Clara goes with her tonight, when the moon is up, and gives the thorn its last blow with a hammer of the house. It would be better with **Garrick’s**. She would pay for that.
     `,
   },
   garden: {
@@ -738,7 +738,7 @@ export const PAGES = {
     chapter: HOUSE,
     title: '19. The beds and the hives',
     text: prose`
-      > Foxglove, nightshade, red toadstools in a row like buttons. In the bed farthest south there are cabbages, and each has a small wooden label, with a name. “Odile.” “The sawyer.” “Twins.” It is the whole village of Last Stump. One of the cabbages is humming.
+      > Foxglove, nightshade, red toadstools in a row like buttons. In the bed farthest south there are cabbages, and each has a small wooden label, with a name. “Audrey.” “The sawyer.” “Twins.” It is the whole village of Last Stump. One of the cabbages is humming.
 
       She hasn’t done anything to them. She **plans ahead**. The number of cabbages is right to this day, and two seedlings are waiting for somebody’s wedding.
 
@@ -796,11 +796,11 @@ export const PAGES = {
       ## Ned’s lunch
       It is allowed to bring one’s own food; it is only a little rude. But if someone puts [[Young Ned’s Lunch|Ned’s bread]] into **her basket**, and she passes the basket around, it is bread from her table. Then it counts, and it doesn’t cost a day. Dexterity (Sleight of Hand) DC 14, or any good distraction.
 
-      ## Lark
+      ## Clara
       She serves the soup, pale and determined, and doesn’t eat. She hums. If somebody shows her the splinter or tells her what the hammer is for, she puts the bowl down very slowly. Now she wants to leave.
 
       ## If somebody attacks
-      The table flies through the room, the fire goes out, and everyone makes a DC 14 Dexterity saving throw or takes 2d6 bludgeoning damage. She doesn’t fight here, where the crockery is. She takes two hits at most, steps into the brambles by the window, and is gone. Whoever finds the trapdoor knows where to. If Lark hasn’t changed her mind, she goes too.
+      The table flies through the room, the fire goes out, and everyone makes a DC 14 Dexterity saving throw or takes 2d6 bludgeoning damage. She doesn’t fight here, where the crockery is. She takes two hits at most, steps into the brambles by the window, and is gone. Whoever finds the trapdoor knows where to. If Clara hasn’t changed her mind, she goes too.
 
       If they would rather talk, go on to [[What she offers]].
     `,
@@ -813,7 +813,7 @@ export const PAGES = {
 
       ## Her offers
       - **Ned’s jar for the hammer.** An honest exchange. She needs the hammer because the last blow goes in more easily with the same iron.
-      - **Lark for Garrick.** “He started it, dear. He should finish it.”
+      - **Clara for Garrick.** “He started it, dear. He should finish it.”
       - **The village for a promise.** She leaves Last Stump in peace forever if they go home and never tell anybody about the thorn. “Forever” ends with the Grandfather: then it won’t be the forest any more that comes, it will be **her**.
       - **One wish each.** Ask every player what their character misses most. She has it, or something very much like it, for ten years, payable now.
 
@@ -827,7 +827,7 @@ export const PAGES = {
       - **The name.** Those who use it here make her answer one question with the truth. Then supper is over, and she goes down to the tree at once, **without** the blow she wanted. It isn’t a bad trade.
 
       ## When it ends
-      At moonrise she takes off her apron, folds it, and thanks them for the evening. The table is cleared, the trapdoor is open, and the cat stays. If Lark is still on her side, they go together. Whoever is still here has the house to themselves, for a quarter of an hour.
+      At moonrise she takes off her apron, folds it, and thanks them for the evening. The table is cleared, the trapdoor is open, and the cat stays. If Clara is still on her side, they go together. Whoever is still here has the house to themselves, for a quarter of an hour.
     `,
   },
   jars: {
@@ -865,7 +865,7 @@ export const PAGES = {
 
       ## What there is to find
       - The [[Chest|chest]] isn’t locked. Who would steal from her? Inside are 300 gp, two strong potions, and her [[Broom of Flying|broom]], which wants to go for a ride. It bumps against the lid when somebody comes near.
-      - **Under the pillow** is a piece of embroidery, made by a child: crooked stitches, a yellow sun, a nettle with a face. “This belongs to LITTLE N” and then the thread had run out. For groups that missed the name at the court, this is enough to guess it.
+      - **Under the pillow** is a piece of embroidery, made by a child: crooked stitches, a yellow sun, an ivy leaf with a face. “This belongs to IV” and then the thread had run out. For groups that missed the name at the court, this is enough to guess it.
       - **The bowl of water** shows the last person she thought of. At the moment it shows them.
       - **The small shoes** are hers. She walked here in them. Whoever is holding them and calls her by her name in the last fight doesn’t use up their one call for the day the first time.
 
@@ -896,7 +896,7 @@ export const PAGES = {
       There are knots in the wall as big as windows, and each holds a picture, like a drop of amber: a wolf with cubs, elves on elk, a boy who carves two letters into a trunk. The last one is **a man with a hammer, crying**. If Garrick is there, he stops in front of it.
 
       ## Garrick
-      This is when the thread pays off. If the group left the red wool behind it, all the way from the village, somebody has followed it: Garrick Thole is sitting at the end of the passage, out of breath, with a lantern and bare hands. “I kept hold of the end, like you said. Then I thought, a thread has **two**.”
+      This is when the thread pays off. If the group left the red wool behind it, all the way from the village, somebody has followed it: Garrick Thorne is sitting at the end of the passage, out of breath, with a lantern and bare hands. “I kept hold of the end, like you said. Then I thought, a thread has **two**.”
 
       He is a [[Commoner|commoner]] with 4 hit points and arms like a bear. He isn’t there to fight. He knows how the thorn went in. Reveal him on the map when you need him.
 
@@ -936,7 +936,7 @@ export const PAGES = {
     text: prose`
       > A small round chamber behind four bars of wood. In the middle is a lump of amber, as tall as a person, and there is a person in it: a woman with skin like birch bark, one hand raised, her mouth open. She was in the middle of saying something. You think that it was “**no**”.
 
-      [[Dryad|Amarel]] is as old as the tree. She was asked to hand over the key to his heart. She said no, so nobody could take it from her, and then the sap was asked to run a little faster.
+      [[Dryad|Laurel]] is as old as the tree. She was asked to hand over the key to his heart. She said no, so nobody could take it from her, and then the sap was asked to run a little faster.
 
       ## Getting in
       The bars are part of the Grandfather. They move aside for whoever asks him, for the [[Horn of the Last Watch|horn]], or for Strength (Athletics) DC 16, which hurts him: one heartbeat is skipped, and everybody feels it.
@@ -997,7 +997,7 @@ export const PAGES = {
       - **The pools of sap** are his. Whoever drinks from one gets back 2d8 + 2 hit points, once for each person. Nobody pays for it. He gives it.
       - **The roots around the heart** are [[Briar Root|briar roots]]. Two are visible. The two others come up in the second round: reveal them.
 
-      ## Lark
+      ## Clara
       If she still believes the hag, reveal her on the western root, with a mallet in her hand. She is waiting for the heart to beat, so that it hurts less. One true sentence about the thorn is enough, from anyone who helped her or her father. If nobody finds one, she strikes in the third round: the heart misses a beat, and the first pull will count for nothing.
 
       ## Before the first blow
@@ -1021,10 +1021,10 @@ export const PAGES = {
       - **The first:** the heart takes a deep breath. She no longer regains hit points.
       - **The second:** the briar roots let go and lie still, and she can’t call others.
       - **The third:** it is out. She loses 30 hit points and the bark on her arms, and he wakes up.
-      - Garrick’s hand, or Lark’s, counts as **two** successes. [[Garrick’s Hammer|His hammer]], used as a lever, gives advantage. So do acid and a rope with two people on it.
+      - Garrick’s hand, or Clara’s, counts as **two** successes. [[Garrick’s Hammer|His hammer]], used as a lever, gives advantage. So do acid and a rope with two people on it.
 
       ## Her name
-      Whoever calls her **Little Nettle** uses a bonus action, and each person can do it once. She has to turn around and answer. If the one who calls also says something that was true about that child, she stands still for a moment: the next attack against her, or the next pull, has advantage.
+      Whoever calls her **Ivy** uses a bonus action, and each person can do it once. She has to turn around and answer. If the one who calls also says something that was true about that child, she stands still for a moment: the next attack against her, or the next pull, has advantage.
 
       ## When she is at half
       > “I kept my word!” she screams. “Every word, for three hundred years! Which of **you** can say that?”
@@ -1033,7 +1033,7 @@ export const PAGES = {
 
       ## If it goes wrong
       - She doesn’t kill anyone who can still pay. Those who fall wake up in her kitchen, very old, with a plate in front of them, and the jars are in the next room.
-      - The owlbear, Faelin, or Amarel may come in now, whoever the group was good to.
+      - The owlbear, Lucian, or Laurel may come in now, whoever the group was good to.
       - If the heart stops, the wood begins to walk that night. It is three days to Last Stump. There is still time for one more try.
 
       ## The end of her
@@ -1054,13 +1054,13 @@ export const PAGES = {
       - The paths lie still. The one to the village takes **half a day**.
 
       ## The people on the way
-      - **Lady Silvaine** has already heard. The hall is empty when they come by, and the music has stopped. On the throne lies a silver leaf, and under it a note: “It was a lovely evening.” If Faelin is there, he takes the lamp and closes the doors.
+      - **Lady Evangeline** has already heard. The hall is empty when they come by, and the music has stopped. On the throne lies a silver leaf, and under it a note: “It was a lovely evening.” If Lucian is there, he takes the lamp and closes the doors.
       - **The ravine** is only a ravine. The spiders are the size of a hand again, and very embarrassed.
       - **The owlbear** goes around. So does the group. That is how neighbours do it.
       - **Barnaby** is up a pine. This time it is because of the view.
 
       ## The hag
-      If she is alive, she is bound to what she promised, word for word: the players may have written it themselves. If she is dead, a small nettle is growing by the heart, where she fell. The Grandfather hasn’t pulled it out. It is his wood.
+      If she is alive, she is bound to what she promised, word for word: the players may have written it themselves. If she is dead, a small ivy is growing by the heart, where she fell. The Grandfather hasn’t pulled it out. It is his wood.
 
       Go on to [[The gate stays open]].
     `,
@@ -1073,19 +1073,19 @@ export const PAGES = {
 
       ## In Last Stump
       - **Ned** is twenty-two. He has kept the blanket. Tomorrow he is going to buy candles, more than anybody needs.
-      - **Odile** follows the red thread through her hands until she has the end. It has become a good deal longer than it was. She will knit the blanket after all, with room for everybody.
-      - **Lark** doesn’t hum any more. But she goes out to the edge of the wood every evening, and tells it what happened during the day.
+      - **Audrey** follows the red thread through her hands until she has the end. It has become a good deal longer than it was. She will knit the blanket after all, with room for everybody.
+      - **Clara** doesn’t hum any more. But she goes out to the edge of the wood every evening, and tells it what happened during the day.
       - **The other jars** have names on them. Some of the owners are sitting at the table. For some, there are only grandchildren. Ask the players what they do with those.
 
       ## Garrick
-      Now everybody knows. The village has sat down in a circle and wants to hear the group before it says anything, because they were there. There is no roll for this. Whatever they say, that is what happens. If they say nothing, Lark stands up, takes the big saw, and holds out the other end to her father.
+      Now everybody knows. The village has sat down in a circle and wants to hear the group before it says anything, because they were there. There is no roll for this. Whatever they say, that is what happens. If they say nothing, Clara stands up, takes the big saw, and holds out the other end to her father.
 
       ## What they get
       - The 100 gp, all of it. Nobody says where the other 40 came from. The peddler looks at the ceiling.
       - A house at the edge of the village, the one with the best view of the trees, for as long as they like.
       - **A place in the rhyme.** The children have already changed the last line. Let the players write it.
 
-      > There is no log this year. They have voted on it. Odile brings out the pie, somebody finds the fiddle, and when the fire is low you hear it, all of you, from far below the ground: slow, deep, and quite content.
+      > There is no log this year. They have voted on it. Audrey brings out the pie, somebody finds the fiddle, and when the fire is low you hear it, all of you, from far below the ground: slow, deep, and quite content.
 
       Give each person a moment to tell what their character does that night, and in the morning.
     `,
@@ -1098,10 +1098,10 @@ export const PAGES = {
 
       - **The river.** Someone talked it into drowning a court. It was promised something in return, and nobody has paid. This spring it has left its bed and is on its way to collect.
       - **The other customers.** The peddler sold jars to three more kitchens. He has the addresses. He is not proud of it.
-      - **The empty throne.** Faelin has found a letter from the elves who had left before the ball. They have grandchildren. They want to come home, and there is a lizardfolk living in the boat.
+      - **The empty throne.** Lucian has found a letter from the elves who had left before the ball. They have grandchildren. They want to come home, and there is a lizardfolk living in the boat.
       - **The acorn.** It wants to be planted. Everyone who hears about it knows the perfect place, and two of them have brought soldiers.
       - **The cabbages.** One label in the garden had the name of one of the characters on it. The date on it is **thirty years old**.
-      - **Another road.** Burdock the satyr has heard of a mountain that smokes and a village with three oaks. It is “The Dragon of Mount Ash”, another ready campaign. It begins at 1st level, so make its fights harder, or begin again with new heroes.
+      - **Another road.** Burke the satyr has heard of a mountain that smokes and a village with three oaks. It is “The Dragon of Mount Ash”, another ready campaign. It begins at 1st level, so make its fights harder, or begin again with new heroes.
     `,
   },
 } satisfies Record<string, PageText>;

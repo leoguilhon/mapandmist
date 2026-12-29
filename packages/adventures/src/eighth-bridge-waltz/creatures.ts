@@ -5,7 +5,7 @@ import type { ReadyCreature } from '../ready-campaign.js';
 export const CREATURES = inEachLanguage<readonly ReadyCreature[]>((say) => [
   {
     id: 'madame-goose',
-    name: 'Madame',
+    name: 'Augusta',
     color: '#e8ebe4',
     statBlock: {
       ...newStatBlock(),
@@ -28,8 +28,8 @@ export const CREATURES = inEachLanguage<readonly ReadyCreature[]>((say) => [
         {
           name: say('Light Sleeper', 'Sono Leve'),
           text: say(
-            'Madame can’t be surprised, and nobody within 30 feet of her is surprised either, whether they like it or not.',
-            'Madame não pode ser surpreendida, e ninguém a até 9 m dela é surpreendido, querendo ou não.',
+            'Augusta can’t be surprised, and nobody within 30 feet of her is surprised either, whether they like it or not.',
+            'Augusta não pode ser surpreendida, e ninguém a até 9 m dela é surpreendido, querendo ou não.',
           ),
         },
       ],
@@ -46,8 +46,8 @@ export const CREATURES = inEachLanguage<readonly ReadyCreature[]>((say) => [
         {
           name: say('Honk (Once per Fight)', 'Grasnado (Uma Vez por Luta)'),
           text: say(
-            'When an enemy she can see attacks somebody who has fed her, Madame honks. That attack is made with disadvantage.',
-            'Quando um inimigo que ela vê ataca alguém que já lhe deu comida, Madame grasna. Esse ataque é feito com desvantagem.',
+            'When an enemy she can see attacks somebody who has fed her, Augusta honks. That attack is made with disadvantage.',
+            'Quando um inimigo que ela vê ataca alguém que já lhe deu comida, Augusta grasna. Esse ataque é feito com desvantagem.',
           ),
         },
       ],
@@ -108,7 +108,7 @@ export const CREATURES = inEachLanguage<readonly ReadyCreature[]>((say) => [
   },
   {
     id: 'secretary-hush',
-    name: say('Secretary Hush', 'Secretário Sossego'),
+    name: say('Secretary Blackwood', 'Secretário Blackwood'),
     color: '#5cc8ff',
     statBlock: {
       ...newStatBlock(),
@@ -133,15 +133,15 @@ export const CREATURES = inEachLanguage<readonly ReadyCreature[]>((say) => [
         {
           name: say('Always a Way Out', 'Sempre uma Saída'),
           text: say(
-            'On each of his turns, Hush can use a bonus action to Dash, Disengage, or Hide.',
-            'Em cada um dos seus turnos, Sossego pode usar uma ação bônus para Disparar, Desengajar ou se Esconder.',
+            'On each of his turns, Blackwood can use a bonus action to Dash, Disengage, or Hide.',
+            'Em cada um dos seus turnos, Blackwood pode usar uma ação bônus para Disparar, Desengajar ou se Esconder.',
           ),
         },
         {
           name: say('Not Paid Enough', 'Não Me Pagam para Isso'),
           text: say(
-            'With 9 hit points or fewer, Hush drops the sword, straightens his cuffs, and offers terms.',
-            'Com 9 pontos de vida ou menos, Sossego solta a espada, ajeita os punhos da camisa e propõe um acordo.',
+            'With 9 hit points or fewer, Blackwood drops the sword, straightens his cuffs, and offers terms.',
+            'Com 9 pontos de vida ou menos, Blackwood solta a espada, ajeita os punhos da camisa e propõe um acordo.',
           ),
         },
       ],
@@ -149,8 +149,8 @@ export const CREATURES = inEachLanguage<readonly ReadyCreature[]>((say) => [
         {
           name: say('Multiattack', 'Ataques Múltiplos'),
           text: say(
-            'Hush attacks twice with his thin sword.',
-            'Sossego ataca duas vezes com a espada fina.',
+            'Blackwood attacks twice with his thin sword.',
+            'Blackwood ataca duas vezes com a espada fina.',
           ),
         },
         {
@@ -163,8 +163,8 @@ export const CREATURES = inEachLanguage<readonly ReadyCreature[]>((say) => [
         {
           name: say('Blotting Sand (Recharge 5–6)', 'Areia de Secar Tinta (Recarga 5–6)'),
           text: say(
-            'Hush throws fine sand in the face of one creature within 5 feet of him. It must succeed on a DC 12 Constitution saving throw or be blinded until the end of its next turn.',
-            'Sossego joga areia fina no rosto de uma criatura a até 1,5 m. Ela deve passar em uma salvaguarda de Constituição CD 12 ou fica cega até o fim do próximo turno dela.',
+            'Blackwood throws fine sand in the face of one creature within 5 feet of him. It must succeed on a DC 12 Constitution saving throw or be blinded until the end of its next turn.',
+            'Blackwood joga areia fina no rosto de uma criatura a até 1,5 m. Ela deve passar em uma salvaguarda de Constituição CD 12 ou fica cega até o fim do próximo turno dela.',
           ),
         },
       ],
@@ -172,7 +172,7 @@ export const CREATURES = inEachLanguage<readonly ReadyCreature[]>((say) => [
   },
   {
     id: 'lord-gloam',
-    name: say('Lord Gloam', 'Dom Sereno'),
+    name: say('Lord Ravenshaw', 'Lorde Ravenshaw'),
     color: '#ff7d5c',
     statBlock: {
       ...newStatBlock(),
@@ -201,15 +201,15 @@ export const CREATURES = inEachLanguage<readonly ReadyCreature[]>((say) => [
         {
           name: say('Good Manners', 'Bons Modos'),
           text: say(
-            'Lord Gloam makes as many attacks on his turn as there are characters facing him: one against one, two against two, three against three. He has 45 hit points against one character, 65 against two, and 85 against three.',
-            'Dom Sereno faz, no turno dele, tantos ataques quantos forem os personagens que o enfrentam: um contra um, dois contra dois, três contra três. Tem 45 pontos de vida contra um personagem, 65 contra dois e 85 contra três.',
+            'Lord Ravenshaw makes as many attacks on his turn as there are characters facing him: one against one, two against two, three against three. He has 45 hit points against one character, 65 against two, and 85 against three.',
+            'Lorde Ravenshaw faz, no turno dele, tantos ataques quantos forem os personagens que o enfrentam: um contra um, dois contra dois, três contra três. Tem 45 pontos de vida contra um personagem, 65 contra dois e 85 contra três.',
           ),
         },
         {
           name: say('Borrowed Time', 'Tempo Emprestado'),
           text: say(
-            'Lord Gloam regains 5 hit points at the start of his turn if he has at least 1. He doesn’t if, since his last turn, he took radiant damage, touched running water, or stood in sunlight.',
-            'Dom Sereno recupera 5 pontos de vida no começo do seu turno, se tiver pelo menos 1. Isso não acontece se, desde o último turno dele, ele sofreu dano radiante, tocou em água corrente ou ficou sob a luz do sol.',
+            'Lord Ravenshaw regains 5 hit points at the start of his turn if he has at least 1. He doesn’t if, since his last turn, he took radiant damage, touched running water, or stood in sunlight.',
+            'Lorde Ravenshaw recupera 5 pontos de vida no começo do seu turno, se tiver pelo menos 1. Isso não acontece se, desde o último turno dele, ele sofreu dano radiante, tocou em água corrente ou ficou sob a luz do sol.',
           ),
         },
         {

@@ -15,9 +15,9 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     chapter: BEFORE,
     title: 'A história em uma página',
     text: prose`
-      Há novecentos anos, as Areias Ocas eram verdes, e **Tessaru** era a sua cidade. O último rei, **Ozmereth**, foi amado até ficar velho. Aí jurou que ele, sozinho entre todas as coisas debaixo do céu, não ia se pôr. Mandou que o enterrassem vivo em uma ilha, no lago que alimentava a cidade, com uma promessa: a água o guardaria, e ele voltaria.
+      Há novecentos anos, as Areias Ocas eram verdes, e **Tessaru** era a sua cidade. O último rei, **Osmund**, foi amado até ficar velho. Aí jurou que ele, sozinho entre todas as coisas debaixo do céu, não ia se pôr. Mandou que o enterrassem vivo em uma ilha, no lago que alimentava a cidade, com uma promessa: a água o guardaria, e ele voltaria.
 
-      Funcionou, e esse foi o problema. A astrônoma dele, **Ilvane**, viu o lago baixar um pouco a cada noite. Não podia matá-lo. Então pendurou um grande disco de ouro em cima da cama do rei e levou o sol até lá com espelhos. O **Disco do Sol** não é uma homenagem. É uma **tampa**. Debaixo da luz dele, o rei dorme.
+      Funcionou, e esse foi o problema. A astrônoma dele, **Evelyn**, viu o lago baixar um pouco a cada noite. Não podia matá-lo. Então pendurou um grande disco de ouro em cima da cama do rei e levou o sol até lá com espelhos. O **Disco do Sol** não é uma homenagem. É uma **tampa**. Debaixo da luz dele, o rei dorme.
 
       Há quatro meses, ladrões de túmulos pagos por um mercador de água de **Sete Poços** acharam a pirâmide. O disco era pesado demais, então arrancaram a borda de ouro, em **três arcos**, e fugiram. O disco se apagou. O rei abriu os olhos, e estava com sede.
 
@@ -28,7 +28,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       - Recuperam os três arcos: de um mercador, de uma capitã de bandidos e de um morto.
       - Em um velho observatório, aprendem a conduzir a luz e tornam a borda inteira.
       - Abrem a pirâmide e trazem o sol para baixo, um espelho de cada vez.
-      - Enfrentam Ozmereth na ilha dele e fazem o rei se pôr.
+      - Enfrentam Osmund na ilha dele e fazem o rei se pôr.
     `,
   },
   running: {
@@ -52,8 +52,8 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       - quando a borda está inteira outra vez (5º).
 
       ## Mais ou menos gente
-      - Com três, tire um monstro comum de cada luta e dê 55 pontos de vida ao Copeiro e 100 a Ozmereth.
-      - Com cinco, acrescente um, e dê 95 pontos de vida ao Copeiro e 150 a Ozmereth.
+      - Com três, tire um monstro comum de cada luta e dê 55 pontos de vida ao Copeiro e 100 a Osmund.
+      - Com cinco, acrescente um, e dê 95 pontos de vida ao Copeiro e 150 a Osmund.
 
       ## Descansos
       Um descanso longo entre os capítulos e um curto no meio de cada um. O deserto se atravessa de manhã cedo e no fim da tarde. Ao meio-dia, quem tem juízo está debaixo de alguma coisa.
@@ -67,21 +67,21 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     title: 'Quem é quem',
     text: prose`
       ## Em Sete Poços
-      - **Gaspar Meio-Copo**, dono da Última Sombra. Enche todo copo exatamente até a metade e chama isso de filosofia. Generoso com todo o resto.
-      - **Tália Corda**, zeladora dos poços, como a mãe e a avó. Sabe de cor a profundidade de cada um. Dorme mal, e ultimamente nem isso.
-      - **Cosmo Tonel**, mercador de água. Rico, educado e doente de culpa. Pagou pelo disco, queria um enfeite de parede e ganhou isto.
-      - **Jonas Dedal**, o último dos ladrões de túmulos. Bebeu um gole do lago do rei. Desde então bebe o dia inteiro, e não é ele quem engole.
-      - **Duquesa**, uma camela. Aluga-se por dia. Tem opiniões, e elas estão certas.
+      - **Jasper Holbrook**, dono da Última Sombra. Enche todo copo exatamente até a metade e chama isso de filosofia. Generoso com todo o resto.
+      - **Talia Rowe**, zeladora dos poços, como a mãe e a avó. Sabe de cor a profundidade de cada um. Dorme mal, e ultimamente nem isso.
+      - **Conrad Tate**, mercador de água. Rico, educado e doente de culpa. Pagou pelo disco, queria um enfeite de parede e ganhou isto.
+      - **Joseph Sinclair**, o último dos ladrões de túmulos. Bebeu um gole do lago do rei. Desde então bebe o dia inteiro, e não é ele quem engole.
+      - **Duchess**, uma camela. Aluga-se por dia. Tem opiniões, e elas estão certas.
 
       ## No deserto
-      - **Capitã Reia Duas-Luas**, que rouba a água das caravanas e mais nada. A gente dela é o que sobrou de três vilas cujos poços morreram primeiro.
-      - **Cochilo**, um bandido capaz de dormir em qualquer lugar, e que dorme.
-      - **Velho Vintém**, lojista em Tessaru. Morreu há novecentos anos e ainda não fechou.
-      - **Nona Hora**, uma esfinge. Guarda o observatório e já leu tudo o que há nele. Duas vezes.
+      - **Capitã Rhea Calder**, que rouba a água das caravanas e mais nada. A gente dela é o que sobrou de três vilas cujos poços morreram primeiro.
+      - **Noah**, um bandido capaz de dormir em qualquer lugar, e que dorme.
+      - **Velho Farrow**, lojista em Tessaru. Morreu há novecentos anos e ainda não fechou.
+      - **Minerva**, uma esfinge. Guarda o observatório e já leu tudo o que há nele. Duas vezes.
 
       ## Debaixo dele
       - **O Copeiro**, que serviu o rei em vida e nunca recebeu licença para parar.
-      - **Rei Ozmereth**, que não acha que esteja fazendo nada de errado. Era tudo dele: o lago, os poços, as pessoas. Só está tomando o que é seu.
+      - **Rei Osmund**, que não acha que esteja fazendo nada de errado. Era tudo dele: o lago, os poços, as pessoas. Só está tomando o que é seu.
     `,
   },
   wells: {
@@ -114,9 +114,9 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       Deixe esta página por perto. Tudo o que o grupo aprende vem dar aqui.
 
       ## Os três arcos
-      - **Aurora** está debaixo da cama de Cosmo Tonel, na estalagem: [[5. O que Cosmo comprou]].
-      - **Meio-Dia** está no baú da Capitã Reia, no cânion: [[10. O teto da capitã]].
-      - **Ocaso** está no corpo de Vesk, que chefiava os ladrões, na cidade enterrada: [[15. Os banhos secos]].
+      - **Aurora** está debaixo da cama de Conrad Tate, na estalagem: [[5. O que Conrad comprou]].
+      - **Meio-Dia** está no baú da Capitã Rhea, no cânion: [[10. O teto da capitã]].
+      - **Ocaso** está no corpo de Vance, que chefiava os ladrões, na cidade enterrada: [[15. Os banhos secos]].
 
       Cada um é um [[Arco do Disco do Sol]]. Em [[20. O olho da torre]], a luz da primeira hora junta os três na [[Borda do Disco do Sol]].
 
@@ -128,7 +128,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       - Lá embaixo, os dois últimos espelhos se viram no meio de uma luta.
 
       ## Se faltar um arco
-      Nada para. Se deixaram algum para trás, o dono dele aparece na torre: Cosmo por vergonha, Reia por curiosidade, ou uma camela muito orgulhosa com uma coisa dourada no alforje.
+      Nada para. Se deixaram algum para trás, o dono dele aparece na torre: Conrad por vergonha, Rhea por curiosidade, ou uma camela muito orgulhosa com uma coisa dourada no alforje.
     `,
   },
   inn: {
@@ -140,10 +140,10 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       Os personagens vieram com a mesma caravana, ou chegam de estradas diferentes no mesmo momento. A única mesa livre é baixa, com quatro almofadas. Deixe cada pessoa contar como é o seu, e o que ele faz deste lado do mundo.
 
       ## O que pode acontecer
-      - **Gaspar** dá uma [[Ficha de Água]] a cada hóspede, com um copo carimbado. Revele quando ele as puser na mesa. Depois disso elas custam 5 pc, e amanhã vão custar mais. Ele odeia cada moeda dessas.
+      - **Jasper** dá uma [[Ficha de Água]] a cada hóspede, com um copo carimbado. Revele quando ele as puser na mesa. Depois disso elas custam 5 pc, e amanhã vão custar mais. Ele odeia cada moeda dessas.
       - Um mercador de sal joga dados valendo fichas em vez de dinheiro. Sabedoria (Intuição) CD 11 basta para ver que ele perde de propósito, para um menino com cara de sede.
-      - [[Camelo|Duquesa]] está no estábulo. Cospe em um personagem, escolhido por você, e daí em diante só obedece a ele.
-      - Uma mulher com um rolo de corda no ombro atravessa o pátio de hora em hora, joga uma pedra no poço, conta baixinho e vai embora com a cara pior do que antes. É **Tália**.
+      - [[Camelo|Duchess]] está no estábulo. Cospe em um personagem, escolhido por você, e daí em diante só obedece a ele.
+      - Uma mulher com um rolo de corda no ombro atravessa o pátio de hora em hora, joga uma pedra no poço, conta baixinho e vai embora com a cara pior do que antes. É **Talia**.
 
       Deixe que se acomodem. Então alguém repara no homem sentado junto do poço. Siga para [[2. O homem que bebe]].
     `,
@@ -157,7 +157,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       - “Três poços em três semanas. E não é o calor. Na seca a água fica baixa, fica suja, fica velha. Essa estava ótima no jantar e tinha sumido no café.”
       - “Tem bandido no cânion vermelho que só leva água. Me deixaram a prata, as sedas e a dignidade. Nunca fui tão ofendido.”
       - “Minha prima viu uma cidade por lá depois da última tempestade. Só os telhados. Voltou com uma pá, e já estava coberta de novo.”
-      - “Cosmo Tonel anda dando água para as crianças. **Cosmo.** Ou está morrendo, ou fez alguma coisa.”
+      - “Conrad Tate anda dando água para as crianças. **Conrad.** Ou está morrendo, ou fez alguma coisa.”
       - “A torre velha, no pico? Tem alguém lá em cima que paga por histórias. Não, não em ouro. Em deixar você ir embora.”
       - “Aquele magro do poço chegou há dois meses. Bebeu a minha semana inteira em uma noite, e pagou. Perguntei se queria comida. Ele chorou.”
 
@@ -170,20 +170,20 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     text: prose`
       > Ele está sentado no chão, com as costas no poço, magro como um ancinho, com uma fila de copos vazios na frente. Bebe mais um, fecha os olhos e espera. Não acontece nada. Põe o copo na fila com os outros. “Não fica”, diz, para ninguém. “Entra, e não fica.”
 
-      **Jonas Dedal** gastou tudo o que tinha em água. Não é perigoso. Está apavorado.
+      **Joseph Sinclair** gastou tudo o que tinha em água. Não é perigoso. Está apavorado.
 
       ## Se o ajudarem
       - Sabedoria (Medicina) CD 12: nem febre, nem ferida. Os lábios estão rachados como fundo de lago. Quem encosta o ouvido no peito dele escuta água correndo, muito longe.
       - [[Detectar Magia]] mostra um fio de necromancia, fino como um cabelo, que vai da garganta dele até o fundo do poço.
-      - Com uma palavra gentil, ou um copo de alguém da mesa, ele fala. Eram cinco. Tiraram uma coisa de debaixo da areia. Um deles, **Vesk**, disse que era como roubar uma porta. Ele, Jonas, estava com sede, e lá embaixo havia um lago.
+      - Com uma palavra gentil, ou um copo de alguém da mesa, ele fala. Eram cinco. Tiraram uma coisa de debaixo da areia. Um deles, **Vance**, disse que era como roubar uma porta. Ele, Joseph, estava com sede, e lá embaixo havia um lago.
       - Não conta quem pagou. Olha para o lampião do quarto a leste enquanto não conta.
 
       ## O que acaba com a noite
       > O poço gorgolejou a noite toda, como quem conta uma história de boca cheia. Vocês já nem ouviam mais. Agora ele para, e todo mundo no pátio se vira ao mesmo tempo.
 
-      Tália joga uma pedra. Conta até quatro. Não há barulho de água. “A Faladeira”, ela diz. “É o número quatro.”
+      Talia joga uma pedra. Conta até quatro. Não há barulho de água. “A Faladeira”, ela diz. “É o número quatro.”
 
-      Lá fora, no escuro, alguma coisa ri. Jonas se levanta como quem foi chamado pelo nome. Siga para [[3. A noite dos chacais]].
+      Lá fora, no escuro, alguma coisa ri. Joseph se levanta como quem foi chamado pelo nome. Siga para [[3. A noite dos chacais]].
     `,
   },
   jackals: {
@@ -200,23 +200,23 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       - Cada jarro que quebra é um dia de água de uma família. São três. Diga isso em voz alta quando o primeiro se for.
 
       ## Outros jeitos
-      - Fogo no portão segura todos lá fora por uma rodada. Os toldos queimam muito bem, e Gaspar vai comentar.
-      - Uma bacia de água posta do lado de **fora** do muro atrai todos os bichos que não estiverem feridos. Custa quatro fichas, e é o que Tália teria feito.
-      - Duquesa, se alguém a soltar, dá um coice em um inimigo por rodada: +5 para acertar, 5 (1d6 + 2) de dano.
+      - Fogo no portão segura todos lá fora por uma rodada. Os toldos queimam muito bem, e Jasper vai comentar.
+      - Uma bacia de água posta do lado de **fora** do muro atrai todos os bichos que não estiverem feridos. Custa quatro fichas, e é o que Talia teria feito.
+      - Duchess, se alguém a soltar, dá um coice em um inimigo por rodada: +5 para acertar, 5 (1d6 + 2) de dano.
 
       ## O que veio do poço
-      O mephit vai direto em Jonas, cochicha “o rei está com sede” e tenta arrastá-lo para dentro. Se morrer perto dele, estoura: lembre-se da nuvem que ele solta ao morrer.
+      O mephit vai direto em Joseph, cochicha “o rei está com sede” e tenta arrastá-lo para dentro. Se morrer perto dele, estoura: lembre-se da nuvem que ele solta ao morrer.
 
-      Se o grupo cair, a vila acorda e enxota os bichos com panelas. Todos os jarros se perdem, e Tália desce sozinha. Alguém vai ter que ir atrás dela.
+      Se o grupo cair, a vila acorda e enxota os bichos com panelas. Todos os jarros se perdem, e Talia desce sozinha. Alguém vai ter que ir atrás dela.
     `,
   },
   well: {
     chapter: INN,
     title: '4. O fundo do poço',
     text: prose`
-      > A corda range por doze metros. No fundo vocês esperavam lama, e há uma sala redonda de pedra talhada, mais velha que a vila, com um fio de água limpa ainda cruzando o chão. Tália baixa a lamparina e franze a testa. “Água desce”, ela diz. “Descer é para **lá**.” A água corre para o outro lado.
+      > A corda range por doze metros. No fundo vocês esperavam lama, e há uma sala redonda de pedra talhada, mais velha que a vila, com um fio de água limpa ainda cruzando o chão. Talia baixa a lamparina e franze a testa. “Água desce”, ela diz. “Descer é para **lá**.” A água corre para o outro lado.
 
-      Tália baixa quem for e entrega ao grupo duas [[Poção de Cura|poções]] que guarda em cima da mesa. Mostre ao grupo o lado direito do mapa: é o que há debaixo do pátio.
+      Talia baixa quem for e entrega ao grupo duas [[Poção de Cura|poções]] que guarda em cima da mesa. Mostre ao grupo o lado direito do mapa: é o que há debaixo do pátio.
 
       ## O que há para ver
       - Um rolo de corda, um caixote quebrado e os ossos do primeiro cavador, com uma algibeira e 12 po.
@@ -224,37 +224,37 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       - Quem põe a mão na água sente que ela **puxa**, de leve, como quem puxa o cobertor dormindo.
 
       ## A sala selada
-      No fim do túnel há quatro pilares, jarros e uma grade entre dois sóis dourados. Dois [[Zumbi|zumbis]], secos como couro, estão ali de costas. São cavadores do tempo da avó de Tália, e empurram a água para a frente com as mãos.
+      No fim do túnel há quatro pilares, jarros e uma grade entre dois sóis dourados. Dois [[Zumbi|zumbis]], secos como couro, estão ali de costas. São cavadores do tempo da avó de Talia, e empurram a água para a frente com as mãos.
 
       - Não reagem até alguém tocar na água ou chegar a 3 m.
       - São **os Sedentos**: vão primeiro em quem tiver o cantil mais cheio. Um cantil derramado no chão faz os dois se ajoelharem e perderem um turno.
 
       ## O selo
-      Debaixo de cada sol está gravada a mesma marca: uma cabeça coroada, bebendo. Tália a conhece de um papel antigo, a [[Planta dos Canais Antigos]]. É o selo de Tessaru, uma cidade que não existe. As sete linhas daquele papel vão todas para lá.
+      Debaixo de cada sol está gravada a mesma marca: uma cabeça coroada, bebendo. Talia a conhece de um papel antigo, a [[Planta dos Canais Antigos]]. É o selo de Tessaru, uma cidade que não existe. As sete linhas daquele papel vão todas para lá.
 
-      Lá em cima, um homem de roupão de seda espera junto do poço, muito pálido. Siga para [[5. O que Cosmo comprou]].
+      Lá em cima, um homem de roupão de seda espera junto do poço, muito pálido. Siga para [[5. O que Conrad comprou]].
     `,
   },
   confession: {
     chapter: INN,
-    title: '5. O que Cosmo comprou',
+    title: '5. O que Conrad comprou',
     text: prose`
       > O mercador de água fecha a porta do quarto, gira a chave e aí não sabe o que fazer com as mãos. “Tenho uma casa com onze paredes”, diz, por fim. “Queria alguma coisa para a décima segunda.” Ele se ajoelha e puxa um embrulho de debaixo da cama. É de ouro, é curvo, e quando a luz do lampião encosta nele, ele zumbe.
 
       Se o grupo não for até ele, ele vem até o grupo. Se desconfiarem dele, o [[Contrato sem Perguntas]] em cima da mesa conta tudo.
 
       ## O que ele conta
-      - Pagou o bando de Vesk por um **disco de ouro** de um túmulo. Trouxeram um pedaço e pediram o triplo pelos outros. Ele recusou. Sentiu-se muito esperto.
+      - Pagou o bando de Vance por um **disco de ouro** de um túmulo. Trouxeram um pedaço e pediram o triplo pelos outros. Ele recusou. Sentiu-se muito esperto.
       - O primeiro poço secou uma semana depois. Ele fez as contas naquela mesma noite. É bom de contas.
-      - O bando se separou. Um arco pagou o pedágio da **Capitã Reia**, no cânion vermelho. **Vesk** ficou com o último e voltou para a cidade enterrada, para se esconder. Ninguém o viu desde então.
+      - O bando se separou. Um arco pagou o pedágio da **Capitã Rhea**, no cânion vermelho. **Vance** ficou com o último e voltou para a cidade enterrada, para se esconder. Ninguém o viu desde então.
 
       ## O que ele dá
       O **Arco da Aurora**, um [[Arco do Disco do Sol]], e **150 po** para a viagem. Paga os camelos, a comida e uma lápide com o nome dele, virada para baixo. Se a vila fica sabendo hoje à noite, quem decide é o grupo. Se guardarem o segredo, ele mesmo conta no capítulo 4, na frente de todos, e assim é melhor.
 
       ## O que fazer agora
-      Tália abre a planta na mesa: os canais vão para oeste, depois do cânion. Se alguém abriu alguma coisa, alguém pode fechar. Mas primeiro eles precisam dos pedaços.
+      Talia abre a planta na mesa: os canais vão para oeste, depois do cânion. Se alguém abriu alguma coisa, alguém pode fechar. Mas primeiro eles precisam dos pedaços.
 
-      **Todos chegam ao 2º nível.** Duquesa já está selada. Ninguém sabe quem fez isso. Siga para [[Três dias de areia]].
+      **Todos chegam ao 2º nível.** Duchess já está selada. Ninguém sabe quem fez isso. Siga para [[Três dias de areia]].
     `,
   },
   sands: {
@@ -266,13 +266,13 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       Esta estrada não tem mapa. Dê meia hora a ela, e deixe cada pessoa contar como o seu personagem aguenta o calor. Depois escolha uma ou duas destas.
 
       ## No caminho
-      - **A vila seca.** Onze casas, portas fechadas com cuidado e um poço coberto com um pano, como se tivesse morrido. Em uma parede, a giz: “Fomos com a Reia.” Aqui eles entendem uma coisa sobre os bandidos.
-      - **O comerciante honesto.** Um homem vende água a 5 po o cantil. Sabedoria (Intuição) CD 12: ele os enche dos barris roubados de Cosmo. Se alguém disser isso, ele desmonta, e ainda ensina o caminho.
-      - **A noite fria.** Alguma coisa anda em volta do acampamento e nunca entra na luz. De manhã, há um círculo de pegadas descalças, muito secas, todas apontando para oeste. Um par sai do círculo e vai até onde Jonas teria dormido, se o trouxeram.
-      - **Duquesa para.** Não dá mais um passo. Se insistirem, a crosta cede: salvaguarda de Destreza CD 12, ou 7 (2d6) de dano e uma hora cavando. Se confiarem nela, acham debaixo da areia a boca de uma velha cisterna, com dois cantis de água.
+      - **A vila seca.** Onze casas, portas fechadas com cuidado e um poço coberto com um pano, como se tivesse morrido. Em uma parede, a giz: “Fomos com a Rhea.” Aqui eles entendem uma coisa sobre os bandidos.
+      - **O comerciante honesto.** Um homem vende água a 5 po o cantil. Sabedoria (Intuição) CD 12: ele os enche dos barris roubados de Conrad. Se alguém disser isso, ele desmonta, e ainda ensina o caminho.
+      - **A noite fria.** Alguma coisa anda em volta do acampamento e nunca entra na luz. De manhã, há um círculo de pegadas descalças, muito secas, todas apontando para oeste. Um par sai do círculo e vai até onde Joseph teria dormido, se o trouxeram.
+      - **Duchess para.** Não dá mais um passo. Se insistirem, a crosta cede: salvaguarda de Destreza CD 12, ou 7 (2d6) de dano e uma hora cavando. Se confiarem nela, acham debaixo da areia a boca de uma velha cisterna, com dois cantis de água.
 
       ## Se perderem o caminho
-      Falhar em um teste de Sabedoria (Sobrevivência) CD 11 custa um dia, não a aventura. Some mais uma ruga de preocupação na testa de Tália e siga em frente.
+      Falhar em um teste de Sabedoria (Sobrevivência) CD 11 custa um dia, não a aventura. Some mais uma ruga de preocupação na testa de Talia e siga em frente.
 
       Na terceira tarde, o chão acaba. Siga para [[6. A boca do cânion]].
     `,
@@ -286,13 +286,13 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       Um [[Bandido|bandido]] vigia a ponte do norte, entediado. Uma [[Batedor|batedora]] está escondida entre as pedras, nada entediada: Percepção passiva 16 ou mais a nota.
 
       ## Jeitos de atravessar
-      - **Anunciando-se.** Alguém bate uma vez no gongo, põe a sua água no chão, à vista, e espera. É assim que os vizinhos fazem, e a gente de Reia respeita. São levados pela ponte do norte até [[7. A feira das cordas]].
-      - **Em silêncio.** A ponte do sul é mais velha, e ninguém gosta dela. Destreza (Furtividade) CD 12, de pedra em pedra, e a ponte leva até [[8. A vigia do Cochilo]].
+      - **Anunciando-se.** Alguém bate uma vez no gongo, põe a sua água no chão, à vista, e espera. É assim que os vizinhos fazem, e a gente de Rhea respeita. São levados pela ponte do norte até [[7. A feira das cordas]].
+      - **Em silêncio.** A ponte do sul é mais velha, e ninguém gosta dela. Destreza (Furtividade) CD 12, de pedra em pedra, e a ponte leva até [[8. A vigia do Noah]].
       - **Com uma história.** Bandidos sempre precisam de quem cozinhe, cure ou conserte uma roldana. Carisma (Enganação) CD 13, com vantagem se for verdade.
       - **À força.** O gongo toca na primeira rodada, e na terceira há seis pessoas do outro lado da ponte, com uma faca na corda. Elas preferem conversar. O grupo também devia.
 
       ## O cânion fala
-      O eco daqui é famoso. Tudo o que se diz acima de um cochicho se ouve nas quatro margens. Se o grupo fizer o plano em voz alta, que Reia o repita para eles mais tarde, palavra por palavra.
+      O eco daqui é famoso. Tudo o que se diz acima de um cochicho se ouve nas quatro margens. Se o grupo fizer o plano em voz alta, que Rhea o repita para eles mais tarde, palavra por palavra.
 
       ## Cair
       O fundo fica a 24 m. Em uma ponte, quem falha feio não cai: fica pendurado em uma corda por uma mão, e alguém tem uma rodada para fazer alguma coisa. Cair, só depois disso.
@@ -304,28 +304,28 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     text: prose`
       > O primeiro pilar tem o tamanho de uma praça de vila, e é uma. Debaixo de dois toldos listrados, as pessoas remendam sandálias, discutem por causa de cebolas e estendem roupa em cima de vinte e quatro metros de nada. Um homem grande, de nariz achatado, vira um espeto. Uma menina passa andando pelo corrimão.
 
-      Dois [[Bandido|bandidos]] e um [[Capanga|capanga]] chamado **Tijolo**, que é o campeão da prancha e conta isso para todo mundo. Ninguém ataca um hóspede que chegou pelo gongo.
+      Dois [[Bandido|bandidos]] e um [[Capanga|capanga]] chamado **Duncan**, que é o campeão da prancha e conta isso para todo mundo. Ninguém ataca um hóspede que chegou pelo gongo.
 
       ## O que há para fazer
       - **Comer.** É cabrito com tâmaras, e é de graça. Água não oferecem. Quem oferecer da sua fez amizade com todo mundo neste pilar.
       - **Negociar.** Vendem corda, sandálias, toldos e um mapa honesto das pontes. Compram qualquer coisa que guarde água.
       - **Escutar.** Carisma (Persuasão) CD 12, ou um copo dividido: a capitã tem um poço na caverna, e ele está **baixando**. Ela diz que não. Mede de noite, quando acha que todos dormem.
-      - **Olhar.** Em cima da mesa há um rolo de corda de seda que se mexe um pouco sozinho. É uma [[Corda da Escalada]], e é de quem ganhar do Tijolo em [[9. A prancha]].
+      - **Olhar.** Em cima da mesa há um rolo de corda de seda que se mexe um pouco sozinho. É uma [[Corda da Escalada]], e é de quem ganhar do Duncan em [[9. A prancha]].
 
       ## Como ver a capitã
-      Ela recebe quem tem um motivo, e ouro de ladrão é um ótimo motivo. Mas a regra do cânion é que estranhos só cruzam a última ponte depois que alguém cai dela, “para todo mundo ficar calmo”. Tijolo já está tirando a camisa.
+      Ela recebe quem tem um motivo, e ouro de ladrão é um ótimo motivo. Mas a regra do cânion é que estranhos só cruzam a última ponte depois que alguém cai dela, “para todo mundo ficar calmo”. Duncan já está tirando a camisa.
 
       ## Se começar uma luta aqui
-      Eles lutam em duplas e empurram as pessoas para a beira: Força (Atletismo) contra Força (Atletismo) ou Destreza (Acrobacia). Quando Tijolo cai, os outros apagam a fogueira, cortam a ponte do norte e correm para leste, até a capitã.
+      Eles lutam em duplas e empurram as pessoas para a beira: Força (Atletismo) contra Força (Atletismo) ou Destreza (Acrobacia). Quando Duncan cai, os outros apagam a fogueira, cortam a ponte do norte e correm para leste, até a capitã.
     `,
   },
   larder: {
     chapter: CANYON,
-    title: '8. A vigia do Cochilo',
+    title: '8. A vigia do Noah',
     text: prose`
       > O segundo pilar é uma despensa com vista: caixotes, sacos, barris com a marca de uma dúzia de mercadores. No meio, um rapaz com uma lança atravessada nos joelhos toma conta de tudo. Dorme profundamente. Está sorrindo.
 
-      **Cochilo**, um [[Bandido|bandido]], ficou com a vigia do sul porque ali não atrapalha ninguém. Passar por ele pede um teste de Destreza (Furtividade) CD 10. Se alguém falhar, ele resmunga “mais cinco minutinhos” e se vira. Só acorda com duas falhas, ou se alguma coisa cair.
+      **Noah**, um [[Bandido|bandido]], ficou com a vigia do sul porque ali não atrapalha ninguém. Passar por ele pede um teste de Destreza (Furtividade) CD 10. Se alguém falhar, ele resmunga “mais cinco minutinhos” e se vira. Só acorda com duas falhas, ou se alguma coisa cair.
 
       ## Se ele acordar
       Não grita, porque aí teria que se explicar. Pede, bem baixinho, que eles por favor tenham vindo pela outra ponte. Em troca da promessa de não contar, responde a três perguntas.
@@ -346,25 +346,25 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     chapter: CANYON,
     title: '9. A prancha',
     text: prose`
-      > No meio da ponte mais comprida, tiram os corrimões e entregam a você uma vara longa, enrolada em lã. O cânion inteiro veio assistir. Alguém passa sementes torradas. “O primeiro que sentar perde”, diz Tijolo. “O primeiro que **cair** também perde, mas tem uma rede.” Ele olha para baixo. “Tinha uma rede.”
+      > No meio da ponte mais comprida, tiram os corrimões e entregam a você uma vara longa, enrolada em lã. O cânion inteiro veio assistir. Alguém passa sementes torradas. “O primeiro que sentar perde”, diz Duncan. “O primeiro que **cair** também perde, mas tem uma rede.” Ele olha para baixo. “Tinha uma rede.”
 
       Há uma rede. Fica doze metros abaixo e cheira a peixe.
 
       ## O duelo
-      Uma pessoa do grupo contra **Tijolo**. A cada rodada os dois escolhem em segredo e mostram ao mesmo tempo:
+      Uma pessoa do grupo contra **Duncan**. A cada rodada os dois escolhem em segredo e mostram ao mesmo tempo:
       - **Empurrar** ganha de **firmar**.
       - **Firmar** ganha de **esquivar**.
       - **Esquivar** ganha de **empurrar**.
 
-      Depois os dois rolam: Força (Atletismo) ou Destreza (Acrobacia), Tijolo com +4. Quem escolheu melhor tem vantagem. Quem perde a rolagem perde o equilíbrio. Na terceira vez, vai para a rede.
+      Depois os dois rolam: Força (Atletismo) ou Destreza (Acrobacia), Duncan com +4. Quem escolheu melhor tem vantagem. Quem perde a rolagem perde o equilíbrio. Na terceira vez, vai para a rede.
 
-      ## Tijolo tem manias
-      Sabedoria (Intuição) CD 12, ou uma conversa na feira: ele sempre empurra depois de perder uma rodada, e sempre olha para os pés do outro antes de esquivar. Um amigo na margem pode gritar conselhos. O eco garante que Tijolo também ouça.
+      ## Duncan tem manias
+      Sabedoria (Intuição) CD 12, ou uma conversa na feira: ele sempre empurra depois de perder uma rodada, e sempre olha para os pés do outro antes de esquivar. Um amigo na margem pode gritar conselhos. O eco garante que Duncan também ouça.
 
       ## Depois
-      - **Se ganharem**, o cânion enlouquece, Tijolo dá um beijo na testa de cada um, e a [[Corda da Escalada]] é deles. A capitã assistiu a tudo e está de bom humor.
+      - **Se ganharem**, o cânion enlouquece, Duncan dá um beijo na testa de cada um, e a [[Corda da Escalada]] é deles. A capitã assistiu a tudo e está de bom humor.
       - **Se perderem**, saem da rede cobertos de escamas, e todos dão tapinhas nas costas deles. Atravessam do mesmo jeito. A capitã está de ótimo humor, e isso é pior para negociar: CD +2.
-      - **Se trapacearem**, Tijolo não percebe. A capitã, sim. Ela diz isso baixinho, e gosta mais deles.
+      - **Se trapacearem**, Duncan não percebe. A capitã, sim. Ela diz isso baixinho, e gosta mais deles.
 
       Siga para [[10. O teto da capitã]].
     `,
@@ -373,15 +373,15 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     chapter: CANYON,
     title: '10. O teto da capitã',
     text: prose`
-      > Um tapete sobre a rocha nua, uma mesa baixa, uma cadeira que saiu de algum palácio. A mulher sentada nela tem fios brancos nas tranças, duas luas crescentes tatuadas debaixo de um olho e uma bota em cima de um baú trancado. “Vocês vieram pelo ouro”, diz a Capitã Reia. “Todo mundo que vem pelo ouro traz uma espada. Vocês também trouxeram uma camela. Sentem. Me contem da camela.”
+      > Um tapete sobre a rocha nua, uma mesa baixa, uma cadeira que saiu de algum palácio. A mulher sentada nela tem fios brancos nas tranças, duas luas crescentes tatuadas debaixo de um olho e uma bota em cima de um baú trancado. “Vocês vieram pelo ouro”, diz a Capitã Rhea. “Todo mundo que vem pelo ouro traz uma espada. Vocês também trouxeram uma camela. Sentem. Me contem da camela.”
 
-      **Reia Duas-Luas** ([[Capitão dos bandidos]]) e dois [[Capanga|capangas]]. O **Arco do Meio-Dia** está no baú debaixo da bota dela. Ela o recebeu como pedágio de um ladrão que bebia a água do próprio cavalo. Não sabe para que serve. Ultimamente, sonha com ele.
+      **Rhea Calder** ([[Capitão dos bandidos]]) e dois [[Capanga|capangas]]. O **Arco do Meio-Dia** está no baú debaixo da bota dela. Ela o recebeu como pedágio de um ladrão que bebia a água do próprio cavalo. Não sabe para que serve. Ultimamente, sonha com ele.
 
       ## O que ela quer
       Ouro, não. Quer água para sessenta pessoas, e saber por que o seu poço está morrendo. O grupo é o primeiro a ter uma resposta.
 
       - **A verdade.** Quem contar dos poços e mostrar a planta dos canais faz com que ela se levante e vá olhar a água. Carisma (Persuasão) CD 12, sem rolar se deram água à gente dela.
-      - **Um acordo.** Cosmo tem barris e vergonha. Oferecer a água dele em nome dele é ousado, e ele vai cumprir.
+      - **Um acordo.** Conrad tem barris e vergonha. Oferecer a água dele em nome dele é ousado, e ele vai cumprir.
       - **Uma troca.** Ela aceita um item mágico, um segredo de alguém ou uma promessa séria, por escrito, no livro chamado “A devolver”.
 
       ## Se roubarem
@@ -399,13 +399,13 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     text: prose`
       > Na caverna, alguém grita. A água está girando. Desce como em uma banheira sem tampa e, quando o último gole se vai, uma voz sai da pedra, seca, educada e muito velha: “**Meu.**” Então o fundo do cânion começa a subir. É poeira, e há mãos dentro dela.
 
-      O rei sentiu o arco. Em poucos minutos o cânion estará cheio de poeira até a borda, e sessenta pessoas precisam chegar à margem oeste por duas pontes que não foram feitas para correr. Reia e os capangas estão do lado do grupo, não importa o que tenha acontecido antes.
+      O rei sentiu o arco. Em poucos minutos o cânion estará cheio de poeira até a borda, e sessenta pessoas precisam chegar à margem oeste por duas pontes que não foram feitas para correr. Rhea e os capangas estão do lado do grupo, não importa o que tenha acontecido antes.
 
       ## Cinco rodadas
       Quatro [[Mephit da poeira|mephits da poeira]] atacam, ocultos no mapa: dois na primeira rodada, dois na terceira. Vão nas **cordas**. Cada ponte aguenta 15 de dano (CA 11), e a cada rodada:
       - **1ª rodada:** as famílias saem da caverna. Alguém tem que dizer para onde ir. Carisma (Persuasão ou Intimidação) CD 12.
       - **2ª rodada:** a ponte do sul perde as tábuas. Salvaguarda de Destreza CD 12 para quem estiver nela.
-      - **3ª rodada:** a avó não vai embora sem os jarros. Dá para carregar a avó, ou os jarros. Duquesa consegue levar os dois.
+      - **3ª rodada:** a avó não vai embora sem os jarros. Dá para carregar a avó, ou os jarros. Duchess consegue levar os dois.
       - **4ª rodada:** não se enxerga nada além de 4,5 m. Quem estiver com o gongo pode guiar os outros pelo som.
       - **5ª rodada:** os últimos atravessam, e alguém corta as cordas atrás deles.
 
@@ -413,16 +413,16 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       Para cada rodada sem uma boa ideia ou um teste bem-sucedido, uma família fica pendurada, e salvá-la custa a alguém 7 (2d6) de dano. Ninguém precisa morrer para isto ser sério.
 
       ## Na outra margem
-      Contam as cabeças. Reia conta duas vezes. Depois tira o arco de dentro da própria camisa, se ele ainda estiver lá, e o entrega ao grupo. “Achem quem disse **meu**”, ela diz. “Tenho umas perguntas sobre propriedade.” Ela leva a sua gente para Sete Poços, para bater na porta de Cosmo. **Todos chegam ao 3º nível.** Siga para [[A estrada que não está lá]].
+      Contam as cabeças. Rhea conta duas vezes. Depois tira o arco de dentro da própria camisa, se ele ainda estiver lá, e o entrega ao grupo. “Achem quem disse **meu**”, ela diz. “Tenho umas perguntas sobre propriedade.” Ela leva a sua gente para Sete Poços, para bater na porta de Conrad. **Todos chegam ao 3º nível.** Siga para [[A estrada que não está lá]].
     `,
   },
   road: {
     chapter: CITY,
     title: 'A estrada que não está lá',
     text: prose`
-      > A oeste do cânion não há rastros, nem arbustos, nem pássaros. Ao meio-dia aparece um lago no horizonte, azul, com palmeiras e torres brancas, de cabeça para baixo. Duquesa olha para ele com desprezo e vira à esquerda.
+      > A oeste do cânion não há rastros, nem arbustos, nem pássaros. Ao meio-dia aparece um lago no horizonte, azul, com palmeiras e torres brancas, de cabeça para baixo. Duchess olha para ele com desprezo e vira à esquerda.
 
-      O último acampamento de Vesk é fácil de seguir: ele jogou fora tudo o que não dava para beber. São dois dias de viagem, sem mapa.
+      O último acampamento de Vance é fácil de seguir: ele jogou fora tudo o que não dava para beber. São dois dias de viagem, sem mapa.
 
       ## O lago no ar
       É uma miragem, mas teimosa. Mostra **Tessaru** como era: barcos, pontes, gente acenando. Quem olha por tempo demais faz uma salvaguarda de Sabedoria CD 12, ou sai andando para lá, feliz, até alguém o puxar pela manga. O que viram é verdade. Dê a eles uma vantagem na cidade: lembram onde ficava uma rua.
@@ -430,8 +430,8 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       ## Asas
       Dois [[Abutre gigante|abutres gigantes]] seguem o grupo por um dia e pousam quando alguém parece fraco. Preferem o saco de comida a uma briga. Com barulho, fogo ou um deles ferido, o outro desiste.
 
-      ## O acampamento de Vesk
-      Uma tenda rasgada, uma fogueira morta e um círculo de copos. Nas cinzas, uma página que não queimou: “Ele chama o Jonas de noite. Me chama também. O Jonas vai até a água. Eu vou para onde não tem nenhuma.” Sabedoria (Sobrevivência) CD 11: um homem, mancando, seguiu para as ruínas. Uma coisa de **oito patas** foi atrás dele, mais tarde, sem pressa.
+      ## O acampamento de Vance
+      Uma tenda rasgada, uma fogueira morta e um círculo de copos. Nas cinzas, uma página que não queimou: “Ele chama o Joseph de noite. Me chama também. O Joseph vai até a água. Eu vou para onde não tem nenhuma.” Sabedoria (Sobrevivência) CD 11: um homem, mancando, seguiu para as ruínas. Uma coisa de **oito patas** foi atrás dele, mais tarde, sem pressa.
 
       ## A cidade
       De tarde o vento cai, e eles a veem: telhados planos em fila, colunas, a ponta de um obelisco, tudo na altura dos pés, e entre eles uma rua que a areia deixou aberta. Sobe fumaça do meio. Alguém mora ali. Alguém está rindo. Siga para [[12. A rua dos telhados]].
@@ -448,8 +448,8 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       ## Os telhados
       São tábuas de novecentos anos com areia em cima. Até 50 kg não acontece nada. Com mais que isso: salvaguarda de Destreza CD 13, ou uma queda de 3 m para dentro da casa, 3 (1d6) de dano, com um barulho que vai longe.
 
-      ## Duquesa vai às compras
-      Alguém deixou um saco de tâmaras no telhado maior. Vesk, provavelmente. Antes que alguém diga alguma coisa, a camela está lá em cima. Depois não está mais. Um som muito ofendido sai do buraco.
+      ## Duchess vai às compras
+      Alguém deixou um saco de tâmaras no telhado maior. Vance, provavelmente. Antes que alguém diga alguma coisa, a camela está lá em cima. Depois não está mais. Um som muito ofendido sai do buraco.
 
       Ela está bem. Está em uma sala de jantar. Tirar de lá uma camela que pesa tanto quanto quatro pessoas é um problema para a mesa toda:
       - Desenterrar a porta por dentro: duas horas, e um teste de Força (Atletismo) CD 13 para não derrubar a parede.
@@ -460,17 +460,17 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       A mesa ainda está posta. Em uma gaveta há 40 po em moedas com uma cabeça coroada e, riscado no reboco, por uma criança: um círculo grande em cima de um rei pequeno, com raios em volta. A criança desenhou como uma **tampa em uma panela**.
 
       ## Saídas
-      - Ao norte, uma loja de velas acesas: [[13. A loja do Velho Vintém]].
+      - Ao norte, uma loja de velas acesas: [[13. A loja do Velho Farrow]].
       - A leste, a fumaça e as risadas: [[14. A agulha caída]].
     `,
   },
   shop: {
     chapter: CITY,
-    title: '13. A loja do Velho Vintém',
+    title: '13. A loja do Velho Farrow',
     text: prose`
       > O sino da porta toca, embora não haja sino, e porta, quase nenhuma. Dentro, nem um grão de poeira. Jarros em fila, livros por ordem de tamanho, duas velas. Atrás do balcão, um velhinho ajeita o avental, e dá para ver a estante através dele. “Fregueses!”, ele diz, com lágrimas nos olhos. “Entrem, entrem. Cuidado com o degrau. Antes tinha um degrau.”
 
-      **Velho Vintém** é um [[Fantasma]], e o mais educado que existe. Morreu no balcão, em um dia comum, com as contas abertas. Naquele dia tinha atendido noventa e nove fregueses. Sempre fechava no **centésimo**.
+      **Velho Farrow** é um [[Fantasma]], e o mais educado que existe. Morreu no balcão, em um dia comum, com as contas abertas. Naquele dia tinha atendido noventa e nove fregueses. Sempre fechava no **centésimo**.
 
       ## As mercadorias
       São de verdade, e têm preço. Ele aceita moedas de Tessaru, uma troca justa ou alguma coisa que nunca viu. Recusa presentes, pena e desconto.
@@ -527,8 +527,8 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       - Os degraus são a única saída rápida da piscina. A borda pede um teste de Força (Atletismo) CD 10.
       - Com um terço dos pontos de vida, ele se enterra e não volta mais.
 
-      ## Vesk
-      Veio para o lugar mais seco que conhecia, para o rei não o encontrar. Deu certo. Com ele estão o **Arco do Ocaso**, um [[Arco do Disco do Sol]], e o [[Caderno de Vesk]]. Debaixo de um banco, de alguém muito mais antigo: [[Botas de Caminhar e Saltar]].
+      ## Vance
+      Veio para o lugar mais seco que conhecia, para o rei não o encontrar. Deu certo. Com ele estão o **Arco do Ocaso**, um [[Arco do Disco do Sol]], e o [[Caderno de Vance]]. Debaixo de um banco, de alguém muito mais antigo: [[Botas de Caminhar e Saltar]].
 
       O caderno diz onde os ladrões leram sobre o disco: nas paredes de [[16. O salão dos reis]].
     `,
@@ -539,19 +539,19 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     text: prose`
       > Aqui quase não entrou areia. Seis colunas, dois juízes de pedra e, no fundo, um disco dourado na parede, que de perto é só gesso pintado. As paredes estão cobertas de figuras, todas da mesma mão paciente. Em um canto alguém deixou uma lanterna, uma corda e dois sacos de dormir. Ninguém dormiu neles.
 
-      Dois do bando de Vesk ficaram aqui. Agora são [[Espectro|espectros]], ocultos no mapa, e saem das paredes quando alguém lê a última figura, ou ao pôr do sol.
+      Dois do bando de Vance ficaram aqui. Agora são [[Espectro|espectros]], ocultos no mapa, e saem das paredes quando alguém lê a última figura, ou ao pôr do sol.
 
       ## As três paredes
       - **Norte.** Um rei jovem abre canais, e sete vilas bebem. Todos sorriem. Ele era bom nisso.
       - **Sul.** O rei está velho. Proíbe os espelhos, depois o pôr do sol. Barcos o levam, vivo, para uma ilha debaixo da terra. O lago da figura diminui de um quadro para o outro.
       - **Leste.** Uma mulher em uma torre apanha o sol com um espelho e o manda para outro, e outro, escada abaixo, até um disco em cima de uma cama. O rei dorme. Em volta do disco há três figuras: a aurora, o meio-dia, o ocaso.
 
-      Embaixo: “**Enquanto brilhar, ele dorme. Me perdoem. — Ilvane.**” Qualquer personagem consegue concluir o resto. Se ninguém concluir, um teste de Inteligência (História ou Religião) CD 11 diz com todas as letras: o disco era uma fechadura. A luz é a chave.
+      Embaixo: “**Enquanto brilhar, ele dorme. Me perdoem. — Evelyn.**” Qualquer personagem consegue concluir o resto. Se ninguém concluir, um teste de Inteligência (História ou Religião) CD 11 diz com todas as letras: o disco era uma fechadura. A luz é a chave.
 
       ## A luta
       Os espectros querem que quem está acordado deixe de estar. Atravessam as colunas e nunca ficam em fila. **A luz do sol os machuca**: perto da porta oeste, ou na frente de um espelho que apanhe o último sol, eles têm desvantagem. Deixe o grupo descobrir isso aqui, porque mais tarde vai valer um reino.
 
-      Se alguém disser o nome dos dois, que está no [[Caderno de Vesk|caderno]], Mira e Tuca, eles hesitam e perdem um turno.
+      Se alguém disser o nome dos dois, que está no [[Caderno de Vance|caderno]], Myra e Tucker, eles hesitam e perdem um turno.
 
       Na mão da estátua há 50 po que ninguém teve coragem de pegar. Na última figura, uma torre em um pico, com uma estrela em cima. Ela ainda está lá: dá para ver da porta. **Todos chegam ao 4º nível.** Siga para [[Mil e um degraus]].
     `,
@@ -560,7 +560,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     chapter: TOWER,
     title: 'Mil e um degraus',
     text: prose`
-      > A escada dá três voltas na montanha. Alguém numerou os degraus. No duzentos, o deserto é um tapete. No quinhentos, vocês estão acima dos abutres, e eles parecem sem graça. No oitocentos vocês entram em uma nuvem, e ela é molhada. **Molhada.** Duquesa fica ali de boca aberta, e nada neste mundo a tira do lugar.
+      > A escada dá três voltas na montanha. Alguém numerou os degraus. No duzentos, o deserto é um tapete. No quinhentos, vocês estão acima dos abutres, e eles parecem sem graça. No oitocentos vocês entram em uma nuvem, e ela é molhada. **Molhada.** Duchess fica ali de boca aberta, e nada neste mundo a tira do lugar.
 
       A subida leva um dia. Não tem mapa, e ninguém ataca. Deixe que respirem, riam e conversem sobre o que viram. Depois faça uma pergunta a cada um e leve a resposta a sério: o que o seu personagem faria com mais uma vida inteira?
 
@@ -582,9 +582,9 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     text: prose`
       > Ela está deitada entre os pilares, de patas cruzadas, com corpo de leão, asas dobradas e o rosto de uma mulher que acabou de terminar um livro e não gostou do final. “Visitas”, diz a esfinge. “Faz cento e quarenta anos. O último queria saber se eu era de verdade. Por favor, sejam melhores do que isso.”
 
-      **Nona Hora** é uma [[Ginoesfinge]]. Ela não é uma luta. Se alguém a atacar, ela suspira, segura a pessoa com uma pata até ela pedir desculpas, e cobra duas histórias em vez de uma.
+      **Minerva** é uma [[Ginoesfinge]]. Ela não é uma luta. Se alguém a atacar, ela suspira, segura a pessoa com uma pata até ela pedir desculpas, e cobra duas histórias em vez de uma.
 
-      Ilvane pediu que ela só deixasse entrar quem soubesse o que fazer com a luz. Ela se paga em histórias, e está com muita fome.
+      Evelyn pediu que ela só deixasse entrar quem soubesse o que fazer com a luz. Ela se paga em histórias, e está com muita fome.
 
       ## O preço
       Eles escolhem um:
@@ -593,7 +593,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       - **Uma verdade.** Um deles diz alguma coisa que nunca contou aos outros. Ela guarda. É o único preço que chama de caro.
 
       ## Uma pergunta de volta
-      Ela responde a uma, com franqueza. Sabe quem é Ozmereth, que ele só sangra quando o disco está aceso, e que Ilvane morreu aqui, muito velha, olhando para oeste para conferir se a luz continuava acesa.
+      Ela responde a uma, com franqueza. Sabe quem é Osmund, que ele só sangra quando o disco está aceso, e que Evelyn morreu aqui, muito velha, olhando para oeste para conferir se a luz continuava acesa.
 
       ## Antes de entrarem
       “Os espelhos têm dois guardas. Disseram a eles que ninguém devia tocar nos espelhos. **Ninguém** é uma palavra muito larga. Ah, e a lâmpada da biblioteca não é uma lâmpada.” Ela fecha os olhos. “Eu teria contado mais se vocês tivessem trazido chá.”
@@ -618,7 +618,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       Quando o segundo espelho se move, as estátuas do noroeste e do sudeste abrem os olhos. São duas [[Gárgula|gárgulas]], ocultas no mapa, e obedecem a uma ordem antiga.
       - Atacam quem tocou em um espelho por último. Não saem do salão.
       - **A luz as faz voltar a ser pedra.** Uma gárgula no feixe não pode se mover nem agir até o começo do próximo turno dela. Alguém virando espelhos vale mais aqui do que duas espadas.
-      - Com as duas presas na luz ao mesmo tempo, ou quando alguém disser “Ilvane está dormindo, podem descansar”, elas voltam aos seus lugares.
+      - Com as duas presas na luz ao mesmo tempo, ou quando alguém disser “Evelyn está dormindo, podem descansar”, elas voltam aos seus lugares.
 
       É a lição da última luta, com consequências mais leves. Se estiverem gostando, deixe durar. Quando a luz chegar ao meio, siga para [[20. O olho da torre]].
     `,
@@ -639,7 +639,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
 
       ## O que há para achar
       Nesta ordem, uma coisa por sucesso:
-      - O [[Diário de Ilvane]], aberto em cima da mesa. Conta como juntar a borda no olho da torre, e que a pirâmide se abre “**quando a agulha não tem nada a esconder**”.
+      - O [[Diário de Evelyn]], aberto em cima da mesa. Conta como juntar a borda no olho da torre, e que a pirâmide se abre “**quando a agulha não tem nada a esconder**”.
       - Uma [[Gema da Claridade]], usada como marcador de página.
       - Uma [[Pérola do Poder]], no bolso de um casaco pendurado atrás da porta.
       - Uma [[Poção de Cura]] maior, com a etiqueta “para os joelhos”.
@@ -659,7 +659,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
 
       Não é um fantasma. É um recado, e não responde. Tem novecentos anos, e ela ensaiou.
 
-      ## O que Ilvane diz
+      ## O que Evelyn diz
       - O rei não está morto, nem está vivo. É um homem que se recusa a terminar. Enquanto o disco brilha, ele dorme e enfraquece. **No escuro, nenhuma ferida o segura.**
       - A luz tem que entrar pela porta, atravessar a casa dele em linha reta e chegar à cama. Três espelhos em cima. No lago, outros. “Pus mais do que precisava. Não confiei no chão.”
       - “Ele vai oferecer alguma coisa a vocês. Vai ser uma coisa boa. Ele foi um bom rei, antes.”
@@ -679,14 +679,14 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     chapter: TOWER,
     title: 'A caravana dos espelhos',
     text: prose`
-      > Metade de Sete Poços está lá embaixo, e o cânion inteiro. Tendas, camelos, crianças, uma panela do tamanho de uma banheira. Tália Corda sobe ao encontro de vocês com uma cara que vocês nunca viram nela. Ela dormiu. “A Avó está com três metros de água”, diz. “A gente podia ficar lá sentado, contando. Achou melhor vir atrapalhar.”
+      > Metade de Sete Poços está lá embaixo, e o cânion inteiro. Tendas, camelos, crianças, uma panela do tamanho de uma banheira. Talia Rowe sobe ao encontro de vocês com uma cara que vocês nunca viram nela. Ela dormiu. “A Avó está com três metros de água”, diz. “A gente podia ficar lá sentado, contando. Achou melhor vir atrapalhar.”
 
       ## O conselho
       Todo mundo fala, e o grupo decide. Deixe que contem o que aprenderam, e veja quem leva a mal.
-      - **Cosmo Tonel** sobe em um caixote e conta a verdade toda, se ninguém contou por ele. Há um longo silêncio. Então a **Capitã Reia** diz que uma vez roubou quarenta barris dele, e que retira o pedido de desculpas que tinha preparado.
-      - **Gaspar** trouxe todas as bandejas, panelas e bacias da Última Sombra, polidas. Chora um pouco por causa da grande.
-      - **Jonas** mal fica em pé. Ouve o rei engolir. Pode dizer quando ele está acordado, e para onde olha.
-      - **Cochilo** se oferece para segurar um espelho. É um serviço em que se fica parado.
+      - **Conrad Tate** sobe em um caixote e conta a verdade toda, se ninguém contou por ele. Há um longo silêncio. Então a **Capitã Rhea** diz que uma vez roubou quarenta barris dele, e que retira o pedido de desculpas que tinha preparado.
+      - **Jasper** trouxe todas as bandejas, panelas e bacias da Última Sombra, polidas. Chora um pouco por causa da grande.
+      - **Joseph** mal fica em pé. Ouve o rei engolir. Pode dizer quando ele está acordado, e para onde olha.
+      - **Noah** se oferece para segurar um espelho. É um serviço em que se fica parado.
 
       ## O plano
       Ao meio-dia o sol cai na porta da pirâmide, só por alguns minutos. Com sessenta pessoas nas dunas, passando a luz de uma para outra, a porta tem sol **até o anoitecer**. É o que torna possível todo o resto.
@@ -694,7 +694,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       Pergunte a cada pessoa o que o seu personagem faz para ajudar antes de partir: ensinar, polir, rezar, contar uma piada. Cada um ganha de alguém uma **[[Poção de Cura]]**, com um nome amarrado nela.
 
       ## A noite anterior
-      É o último momento de calma. Alguém toca, mal. Duquesa come um chapéu. Se algum dos personagens tem alguma coisa a dizer a outro, o lugar é este, e você pode ir buscar mais chá.
+      É o último momento de calma. Alguém toca, mal. Duchess come um chapéu. Se algum dos personagens tem alguma coisa a dizer a outro, o lugar é este, e você pode ir buscar mais chá.
 
       De manhã, cavam, todos eles. Às onze, uma pá bate em pedra. Siga para [[21. A porta sem sombra]].
     `,
@@ -716,7 +716,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       Mostre o mapa. Uma escada desce até uma sala quadrada com dois juízes de pedra, e o primeiro **espelho da casa** está na linha da luz. Está inteiro. Olha para o chão, com educação.
 
       - Erguê-lo custa uma ação e nenhum teste. O feixe cruza a sala e bate na primeira porta. É de madeira e cheira a cedro.
-      - Atrás do juiz da direita, pequena, a giz, está a marca de Vesk, e uma seta. Os ladrões passaram por aqui. Embaixo: “4ª placa. Perguntar ao Tuca.” Não dá mais para perguntar.
+      - Atrás do juiz da direita, pequena, a giz, está a marca de Vance, e uma seta. Os ladrões passaram por aqui. Embaixo: “4ª placa. Perguntar ao Tucker.” Não dá mais para perguntar.
 
       ## A regra desta casa
       A luz corre pela linha dourada do chão. **Toda porta nessa linha tem que ficar aberta**, e todo espelho tem que olhar para o lado certo. Aqui as portas se fecham sozinhas, devagar, como quem escuta. O que as mantém abertas está em [[24. O relógio de areia]].
@@ -762,7 +762,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       - Vencidas, não se levantam mais. Na luz do espelho, até parecem aliviadas.
 
       ## A podridão
-      Cura-se com [[Remover Maldição]] ou outra magia que acabe com maldições. Sem isso: água da chuva do degrau 777, ou uma hora deitado no feixe de luz da entrada. Ilvane pensou em quem viria.
+      Cura-se com [[Remover Maldição]] ou outra magia que acabe com maldições. Sem isso: água da chuva do degrau 777, ou uma hora deitado no feixe de luz da entrada. Evelyn pensou em quem viria.
 
       ## O segundo espelho
       O pescoço está torto. Força CD 14 o endireita à força. Ferramentas de funileiro, CD 12, fazem isso sem o barulho. Se ele quebrar, a tampa polida de uma caixa serve, com alguém para segurar.
@@ -819,7 +819,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       - Ataca quando tocam nele. Se alguém jogar comida antes, ele come, pensa um pouco e deixa passar. Dá até para levá-lo junto. Ninguém recomenda.
 
       ## Sol a Pino
-      A lâmina apanha a luz como os espelhos de bronze. Quem a empunha pode usar uma ação para **fazer o papel de um espelho** por uma rodada, no feixe. Em [[A luta contra Ozmereth]], isso pode valer mais do que o fio.
+      A lâmina apanha a luz como os espelhos de bronze. Quem a empunha pode usar uma ação para **fazer o papel de um espelho** por uma rodada, no feixe. Em [[A luta contra Osmund]], isso pode valer mais do que o fio.
 
       Alguém devia ler os bilhetes dos presentes. Eles fazem do rei mais um homem, e vai ficar mais difícil odiá-lo, e está certo assim.
     `,
@@ -877,7 +877,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
     chapter: KING,
     title: '28. A oferta do rei',
     text: prose`
-      > Ele é magro, e alto, e está quase vivo. Há pele nas mãos dele, nova como a de uma criança, e ouro onde ainda não há pele. Apanha um pouco de água, bebe e estende a taça para vocês através do escuro. “Perdoem o estado da casa”, diz o Rei Ozmereth. “Parece que andei indisposto.”
+      > Ele é magro, e alto, e está quase vivo. Há pele nas mãos dele, nova como a de uma criança, e ouro onde ainda não há pele. Apanha um pouco de água, bebe e estende a taça para vocês através do escuro. “Perdoem o estado da casa”, diz o Rei Osmund. “Parece que andei indisposto.”
 
       Ele não ataca primeiro. Tem modos, e não conversa com ninguém há novecentos anos. Enquanto ele fala, o grupo pode **andar**: cada boa resposta dá tempo de levar uma pessoa até um espelho. Se fizerem isso às claras, ele sorri e deixa. Não se lembra do que os espelhos fazem. Vai se lembrar.
 
@@ -888,20 +888,20 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
 
       ## Respostas que doem
       - Os bilhetes dos presentes que ele nunca abriu. Ele pede para ouvir de novo.
-      - O nome de Ilvane. “Ela gostava de mim”, ele diz, e pela primeira vez olha para o disco.
+      - O nome de Evelyn. “Ela gostava de mim”, ele diz, e pela primeira vez olha para o disco.
       - Uma taça da água da chuva. Ele bebe e fecha os olhos. **O primeiro turno dele na luta está perdido.**
 
       ## Sem acordo
       Se alguém aceitar, que os outros ouçam, e que tenham tempo de dizer alguma coisa. O rei não trapaceia. Só não sabe parar de beber, e qualquer poço que prometa estará seco em um ano.
 
-      Quando recusarem, ou quando alguém tocar em um espelho, ele pousa a taça com cuidado. “Então vou ter que ficar com vocês também.” Siga para [[A luta contra Ozmereth]].
+      Quando recusarem, ou quando alguém tocar em um espelho, ele pousa a taça com cuidado. “Então vou ter que ficar com vocês também.” Siga para [[A luta contra Osmund]].
     `,
   },
   fight: {
     chapter: KING,
-    title: 'A luta contra Ozmereth',
+    title: 'A luta contra Osmund',
     text: prose`
-      [[Rei Ozmereth]] na ilha dele. Dois [[Zumbi|zumbis]] se levantam da lama na segunda rodada, e mais dois na quarta. No escuro, ele recupera tudo o que perde. Não é para ser vencida só com espadas. É para ser vencida com o sol.
+      [[Rei Osmund]] na ilha dele. Dois [[Zumbi|zumbis]] se levantam da lama na segunda rodada, e mais dois na quarta. No escuro, ele recupera tudo o que perde. Não é para ser vencida só com espadas. É para ser vencida com o sol.
 
       ## Acender o disco
       Três coisas, em qualquer ordem:
@@ -920,14 +920,14 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
 
       ## Ajuda de cima
       Uma vez cada, quando a coisa ficar feia:
-      - Reia e Tijolo descem a escada correndo e cuidam de dois zumbis.
-      - Jonas, no alto da escada, grita para onde o rei vai olhar: vantagem em uma salvaguarda.
+      - Rhea e Duncan descem a escada correndo e cuidam de dois zumbis.
+      - Joseph, no alto da escada, grita para onde o rei vai olhar: vantagem em uma salvaguarda.
       - O feixe treme, quase morre, e aguenta. Lá em cima, alguém pegou no sono em pé, com uma bandeja nas mãos, exatamente no lugar certo.
 
       ## Vencer e perder
       Na luz, com 0 pontos de vida, ele não queima. Senta-se na beira da cama. “Já é noite?”, pergunta. Deixe alguém responder. Então ele se põe.
 
-      Se o grupo cair, acorda na porta da pirâmide, carregado pela gente de Reia. A Avó está seca. O rei está de pé, andando para Sete Poços. Os espelhos estão do lado de fora, e o sol também. Eles têm até o anoitecer, e mais uma ideia. Siga para [[A água volta]].
+      Se o grupo cair, acorda na porta da pirâmide, carregado pela gente de Rhea. A Avó está seca. O rei está de pé, andando para Sete Poços. Os espelhos estão do lado de fora, e o sol também. Eles têm até o anoitecer, e mais uma ideia. Siga para [[A água volta]].
     `,
   },
   home: {
@@ -939,18 +939,18 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       No jarro do rei há um [[Jarro da Água Infinita]]. Era nele que bebia quando era moço, quando cavava. No barco encalhado, um baú com 600 po, uma [[Poção de Cura]] maior e um [[Anel de Caminhar na Água]] que teria sido útil ontem.
 
       ## Do lado de fora
-      É noitinha. Sessenta pessoas estão em pé nas dunas com panelas nos braços, e ninguém quer ser o primeiro a baixar a sua. **Cochilo** é acordado, recebe os parabéns e nunca descobre por quê.
+      É noitinha. Sessenta pessoas estão em pé nas dunas com panelas nos braços, e ninguém quer ser o primeiro a baixar a sua. **Noah** é acordado, recebe os parabéns e nunca descobre por quê.
 
-      **Jonas Dedal** pede um copo de água. Toma um gole. Espera. Depois põe o copo no chão, ainda pela metade, e ri até ter que se sentar.
+      **Joseph Sinclair** pede um copo de água. Toma um gole. Espera. Depois põe o copo no chão, ainda pela metade, e ri até ter que se sentar.
 
       ## Em Sete Poços
       - A Avó é a primeira a encher. A Faladeira é a última, e tem muito o que contar.
-      - **Gaspar** enche um copo até a borda para cada um deles. A mão dele treme. Nunca tinha feito isso. Não vai fazer de novo.
-      - **Cosmo Tonel** abre uma porta na décima segunda parede da casa. Os barris dele agora são da vila. Ele cuida das contas, e está feliz.
-      - A gente de **Reia** fica. Ela risca a última linha do livro chamado “A devolver” e não sabe o que fazer com as mãos. Tália precisa de uma ajudante.
+      - **Jasper** enche um copo até a borda para cada um deles. A mão dele treme. Nunca tinha feito isso. Não vai fazer de novo.
+      - **Conrad Tate** abre uma porta na décima segunda parede da casa. Os barris dele agora são da vila. Ele cuida das contas, e está feliz.
+      - A gente de **Rhea** fica. Ela risca a última linha do livro chamado “A devolver” e não sabe o que fazer com as mãos. Talia precisa de uma ajudante.
 
       ## O oitavo
-      No meio da festa, Duquesa vai embora, anda cem passos areia adentro e se deita. Não levanta mais. Tália entende de camelos, e vai buscar uma pá. A dois metros, a areia está molhada.
+      No meio da festa, Duchess vai embora, anda cem passos areia adentro e se deita. Não levanta mais. Talia entende de camelos, e vai buscar uma pá. A dois metros, a areia está molhada.
 
       A vila dá ao grupo a [[Escritura do Oitavo Poço]] e deixa que eles escolham o nome. A vila também vai ter que trocar o seu. Ninguém está com pressa.
     `,
@@ -962,10 +962,10 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       O deserto é grande, e agora tem água. Alguns fios para puxar:
 
       - **Uma terra acorda.** Com o lago cheio, cresce capim nos telhados de Tessaru. Três vilas dizem que ela é sua. O único que tem escritura é um lojista morto há novecentos anos, se ainda não tiver fechado.
-      - **Os outros fregueses.** Cosmo não era o único que encomendava de Vesk. No caderno há mais quatro nomes, mais quatro túmulos e quatro coisas que estavam penduradas em cima de alguém como uma tampa.
-      - **As férias da esfinge.** Nona Hora já leu tudo duas vezes. Aparece na Última Sombra, ocupa o pátio inteiro e quer conhecer o mar. Precisa de escolta, ou melhor, o mar precisa.
+      - **Os outros fregueses.** Conrad não era o único que encomendava de Vance. No caderno há mais quatro nomes, mais quatro túmulos e quatro coisas que estavam penduradas em cima de alguém como uma tampa.
+      - **As férias da esfinge.** Minerva já leu tudo duas vezes. Aparece na Última Sombra, ocupa o pátio inteiro e quer conhecer o mar. Precisa de escolta, ou melhor, o mar precisa.
       - **O professor da noite.** A lâmpada da biblioteca se mudou para a escola. As crianças nunca leram tão bem. Uma delas parece nunca estar em casa de noite.
-      - **Quem ensinou.** Ozmereth aprendeu com alguém a não morrer. Atrás do disco, onde só a cama podia ver, há um nome. Não está na língua de Tessaru, e foi escrito por último.
+      - **Quem ensinou.** Osmund aprendeu com alguém a não morrer. Atrás do disco, onde só a cama podia ver, há um nome. Não está na língua de Tessaru, e foi escrito por último.
 
       ## Sol e sombra
       Quem carrega [[Sol a Pino]] repara que nunca fica escuro de todo à sua volta. Quem segurava a borda quando ela se fechou às vezes sabe, sem olhar, onde está o sol. À meia-noite ele está debaixo dos pés, e indo para o lado certo.

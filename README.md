@@ -1,247 +1,247 @@
 # Map & Mist
 
-Plataforma web para mestrar e jogar RPG de mesa: campanhas, mapas com tokens, fichas, dados e ferramentas do mestre. O primeiro sistema é **D&D 5e**; outros vêm depois. A interface, as regras e as campanhas prontas existem em inglês, que é o padrão, e em português.
+A web platform for running and playing tabletop RPGs: campaigns, maps with tokens, character sheets, dice, and tools for the game master. The first system is **D&D 5e**; others come later. The interface, the rules, and the ready campaigns exist in English, the default, and in Portuguese.
 
-Por enquanto tudo roda localmente. O que já existe e o que falta está em [docs/ROADMAP.md](docs/ROADMAP.md).
+For now everything runs locally. What already exists and what is still missing is in [docs/ROADMAP.md](docs/ROADMAP.md), in Portuguese like the rest of the `docs` folder.
 
-## Rodar no computador
+## Run it on your computer
 
-Tudo roda em contêineres: só precisa do Docker aberto.
+Everything runs in containers: you only need Docker open.
 
-1. `docker compose up -d --build --wait` constrói as imagens, aplica as migrações pendentes e sobe tudo.
-2. Abra http://mapandmist.localhost, sem porta.
+1. `docker compose up -d --build --wait` builds the images, applies the pending migrations, and starts everything.
+2. Open http://mapandmist.localhost, without a port.
 
-Rode o mesmo comando depois de mudar o código. O projeto aparece no Docker como `mapandmist`:
+Run the same command after changing the code. The project shows up in Docker as `mapandmist`:
 
-| Contêiner            | O que faz                                                          |
-| -------------------- | ------------------------------------------------------------------ |
-| `mapandmist-web`     | O site (nginx, porta 80), que repassa a API e as mesas ao servidor |
-| `mapandmist-server`  | O servidor, sem porta aberta para fora do Docker                   |
-| `mapandmist-migrate` | Aplica as migrações e termina; é normal aparecer parado            |
-| `mapandmist-db`      | O banco (PostgreSQL, porta 5433)                                   |
+| Container            | What it does                                                             |
+| -------------------- | ------------------------------------------------------------------------ |
+| `mapandmist-web`     | The site (nginx, port 80), which passes the API and tables to the server |
+| `mapandmist-server`  | The server, with no port open outside of Docker                          |
+| `mapandmist-migrate` | Applies the migrations and ends; it is normal to see it stopped          |
+| `mapandmist-db`      | The database (PostgreSQL, port 5433)                                     |
 
-Para testar com duas pessoas no mesmo computador, abra http://mestre.localhost e http://jogador.localhost: cada endereço tem seu próprio login.
+To test with two people on the same computer, open http://mestre.localhost and http://jogador.localhost: each address has its own sign-in.
 
-`docker compose down` para tudo e mantém os dados. `docker compose down -v` **apaga** contas e campanhas.
+`docker compose down` stops everything and keeps the data. `docker compose down -v` **deletes** accounts and campaigns.
 
-## Desenvolver
+## Develop
 
-Para ver cada mudança na hora, rode o servidor e o site fora do Docker, com o mesmo banco. Precisa também de Node.js 24 e pnpm 12.18.0 (`npm install --global pnpm@12.18.0`).
+To see each change right away, run the server and the site outside of Docker, with the same database. You also need Node.js 24 and pnpm 12.18.0 (`npm install --global pnpm@12.18.0`).
 
-Na primeira vez:
+The first time:
 
 1. `pnpm install`
-2. Copie `apps/server/.env.example` para `apps/server/.env`.
+2. Copy `apps/server/.env.example` to `apps/server/.env`.
 
-Sempre:
+Every time:
 
-1. `docker compose stop server web` para os contêineres do servidor e do site, para não haver dois servidores no mesmo banco.
-2. `pnpm db:up` sobe só o banco.
-3. `pnpm dev` aplica as migrações pendentes e sobe o servidor (porta 3100) e o site (porta 5180).
-4. Abra http://localhost:5180.
+1. `docker compose stop server web` stops the server and site containers, so that there aren’t two servers on the same database.
+2. `pnpm db:up` starts only the database.
+3. `pnpm dev` applies the pending migrations and starts the server (port 3100) and the site (port 5180).
+4. Open http://localhost:5180.
 
-O link de convite usa o endereço em que o mestre abriu o site, então com `localhost` ele só funciona neste computador. Para jogar na mesma rede, suba o servidor e o site em dois terminais, com `pnpm --filter @app/server dev` e `pnpm --filter @app/web dev --host`, e abra o site pelo endereço de rede que aparece.
+The invite link uses the address at which the game master opened the site, so with `localhost` it only works on this computer. To play on the same network, start the server and the site in two terminals, with `pnpm --filter @app/server dev` and `pnpm --filter @app/web dev --host`, and open the site at the network address that appears.
 
-As imagens enviadas ficam em `apps/server/uploads`, fora do banco. Uma cópia de segurança precisa dos dois.
+Uploaded images are kept in `apps/server/uploads`, outside of the database. A backup needs both.
 
-## Comandos
+## Commands
 
-| Comando                                | O que faz                                                     |
-| -------------------------------------- | ------------------------------------------------------------- |
-| `pnpm check`                           | Formatação, lint, tipos, testes e build, como na CI           |
-| `pnpm test`                            | Só os testes (os do servidor usam o banco `tabletop_test`)    |
-| `pnpm format`                          | Formata os arquivos                                           |
-| `pnpm --filter @app/server db:migrate` | Cria uma migração (pede um nome) após mudar o `schema.prisma` |
-| `pnpm --filter @app/adventures draw`   | Desenha de novo os mapas das campanhas prontas                |
-| `pnpm --filter @app/artwork draw`      | Desenha as imagens da plataforma que faltam (veja abaixo)     |
-| `pnpm --filter @app/artwork draw:site` | Desenha as cenas e os emblemas do site, pela mesma conta      |
+| Command                                | What it does                                                         |
+| -------------------------------------- | -------------------------------------------------------------------- |
+| `pnpm check`                           | Formatting, lint, types, tests, and build, as in CI                  |
+| `pnpm test`                            | Only the tests (the server’s use the `tabletop_test` database)       |
+| `pnpm format`                          | Formats the files                                                    |
+| `pnpm --filter @app/server db:migrate` | Creates a migration (asks for a name) after changing `schema.prisma` |
+| `pnpm --filter @app/adventures draw`   | Draws the maps of the ready campaigns again                          |
+| `pnpm --filter @app/artwork draw`      | Draws the platform’s missing pictures (see below)                    |
+| `pnpm --filter @app/artwork draw:site` | Draws the site’s scenes and emblems, with the same account           |
 
-## Estrutura
+## Structure
 
 ```text
-apps/server           API (NestJS + Prisma + PostgreSQL): contas, mesas, campanhas, convites, história, mapas, névoa, tokens, fichas, retratos, criaturas, itens e conversa; mesas em tempo real (Colyseus), com a iniciativa
-apps/web              site (React + Vite); o mapa é desenhado com PixiJS, e os dados que se jogam com a mão, com three.js e cannon-es; os textos da interface ficam em `src/copy`, um arquivo por idioma
-packages/shared       contratos usados pelos dois: validação, limites, tipos e o nome do produto
-packages/dice         notação e rolagem de dados, sem regras de nenhum sistema
-packages/dnd5e        regras de D&D 5e: ficha, testes, ataques, pontos de vida, equipamento, magias e criaturas, e a lista de idiomas; os monstros do SRD ficam em `@app/dnd5e/monsters`, e os itens e magias em `@app/dnd5e/compendium`, um arquivo por idioma
-packages/adventures   campanhas prontas: textos nos dois idiomas, criaturas, itens, posições e os mapas, desenhados por código
-packages/artwork      imagens de criaturas, itens e heróis que vêm com a plataforma, e as do próprio site, a descrição de cada uma e o programa que as desenha pelo Codex
+apps/server           API (NestJS + Prisma + PostgreSQL): accounts, tables, campaigns, invites, story, maps, fog, tokens, sheets, portraits, creatures, items, and chat; real-time tables (Colyseus), with initiative
+apps/web              the site (React + Vite); the map is drawn with PixiJS, and the dice thrown by hand with three.js and cannon-es; the interface texts are in `src/copy`, one file per language
+packages/shared       contracts used by both: validation, limits, types, and the name of the product
+packages/dice         dice notation and rolling, without the rules of any system
+packages/dnd5e        D&D 5e rules: sheet, checks, attacks, hit points, equipment, spells, and creatures, and the list of languages; the SRD monsters are in `@app/dnd5e/monsters`, and the items and spells in `@app/dnd5e/compendium`, one file per language
+packages/adventures   ready campaigns: texts in both languages, creatures, items, positions, and the maps, drawn by code
+packages/artwork      pictures of creatures, items, and heroes that come with the platform, and the site’s own, the description of each, and the program that draws them with Codex
 ```
 
-## Desenhar as imagens da plataforma
+## Draw the platform’s pictures
 
-As imagens já vêm no repositório. Para fazer uma nova ou refazer uma ruim, é preciso ter o Codex instalado e conectado a uma conta do ChatGPT que gere imagens; o uso conta no limite do plano.
+The pictures already come in the repository. To make a new one or redo a bad one, you need Codex installed and connected to a ChatGPT account that generates images; the use counts toward the plan’s limit.
 
-1. Escreva ou mude a descrição, em inglês, em `packages/artwork/src`: `descriptions.ts` (criaturas e pessoas da história), `hero-descriptions.ts` (retratos sugeridos para personagens; um novo também precisa do nome nos dois arquivos de `apps/web/src/copy`) ou `item-descriptions.ts` (itens; em `OPEN_ITEMS`, os que têm uma segunda imagem, de aberto; em `STORY_ITEMS`, os que só existem em uma campanha pronta).
-2. Rode `pnpm --filter @app/artwork draw`, que desenha as que faltam, ou ponha os nomes no fim para refazê-las: `pnpm --filter @app/artwork draw goblin longsword`. Um nome que é de criatura e de item, como `elephant`, refaz os dois; `items/elephant` refaz só o item, e `open/chest`, só o baú aberto.
+1. Write or change the description, in English, in `packages/artwork/src`: `descriptions.ts` (creatures and people of the stories), `hero-descriptions.ts` (suggested portraits for characters; a new one also needs its name in both files of `apps/web/src/copy`), or `item-descriptions.ts` (items; in `OPEN_ITEMS`, those with a second picture, open; in `STORY_ITEMS`, those that only exist in a ready campaign).
+2. Run `pnpm --filter @app/artwork draw`, which draws the missing ones, or put names at the end to redo them: `pnpm --filter @app/artwork draw goblin longsword`. A name that is both a creature and an item, like `elephant`, redoes both; `items/elephant` redoes only the item, and `open/chest`, only the open chest.
 
-Para refazer armas sem magia, agrupe só essas armas no comando, por exemplo `pnpm --filter @app/artwork draw items/dagger items/longbow`. O programa pede ícones em guache com margem para o recorte. Folhas que misturam armas com outros itens usam o estilo geral do compêndio.
+To redo weapons without magic, group only those weapons in the command, for example `pnpm --filter @app/artwork draw items/dagger items/longbow`. The program asks for gouache icons with a margin for the cut-out. Sheets that mix weapons with other items use the general style of the compendium.
 
-As imagens do próprio site (cenas, emblemas das conquistas e figuras de como se joga) têm a descrição em `site-descriptions.ts` e saem com `pnpm --filter @app/artwork draw:site`; sem nomes no fim, ele refaz todas. Para corrigir um detalhe de uma cena (`mist`, `table` ou a capa de uma campanha pronta) sem perder a composição, diga em inglês o que mudar na variável `FIX` e ponha o nome da cena no fim; mude também a descrição. O logo não vem daí: é código, em `apps/web/src/brand/Logo.tsx` e `apps/web/public/favicon.svg`.
+The site’s own pictures (scenes, achievement emblems, and the figures that show how to play) have their descriptions in `site-descriptions.ts` and are made with `pnpm --filter @app/artwork draw:site`; without names at the end, it redoes all of them. To fix a detail of a scene (`mist`, `table`, or the cover of a ready campaign) without losing the composition, say in English what to change in the `FIX` variable and put the name of the scene at the end; change the description too. The logo doesn’t come from there: it is code, in `apps/web/src/brand/Logo.tsx` and `apps/web/public/favicon.svg`.
 
-O gerador de imagens pode recusar um pedido. Nesse caso o programa mostra o motivo e segue para o próximo, e o que ficou sem imagem mostra o símbolo.
+The image generator may refuse a request. In that case the program shows the reason and goes on to the next one, and whatever was left without a picture shows its symbol.
 
-Se o comando `codex` não estiver no caminho do sistema, ponha o endereço do programa na variável `CODEX`. O programa para quando o plano chega a 85% do limite de cinco horas ou a 60% do semanal (`HOURS_MAX` e `WEEK_MAX`); rode de novo depois para continuar.
+If the `codex` command is not in the system’s path, put the address of the program in the `CODEX` variable. The program stops when the plan reaches 85% of the five-hour limit or 60% of the weekly one (`HOURS_MAX` and `WEEK_MAX`); run it again later to continue.
 
-## Escolher o idioma
+## Choose the language
 
-O site abre em inglês. Para mudar, escolha “Português” no menu da sua imagem, no alto da página, no seu perfil ou na tela de entrada. A escolha fica na sua conta.
+The site opens in English. To change it, choose “Português” in the menu of your picture, at the top of the page, in your profile, or on the sign-in screen. The choice is kept in your account.
 
-Cada pessoa usa a mesa no seu idioma: botões, regras, monstros, itens e magias mudam, com pés e libras em inglês e metros e quilos em português. O que as pessoas escreveram, como nomes, anotações e a história, fica como foi escrito.
+Each person uses the table in their own language: buttons, rules, monsters, items, and spells change, with feet and pounds in English and meters and kilograms in Portuguese. What people wrote, such as names, notes, and the story, stays as it was written.
 
-Este guia usa os nomes dos botões em português.
+This guide uses the names of the buttons in English.
 
-## Abrir a mesa ou procurar uma
+## Open the table or find one
 
-Toda mesa começa privada: as pessoas entram pelo link de convite. Para abri-la, crie ou edite a mesa e, em “Quem pode entrar”, escolha “Pública: entrada livre”, em que qualquer pessoa com conta entra na hora, até acabarem as vagas, ou “Pública: por pedido”, em que você ou o mestre aceita cada um. As duas aparecem em “Procurar”, e os pedidos, na página inicial e no lobby da mesa. Quem é de fora não vê os jogadores, os mapas nem a história.
+Every table starts private: people join with the invite link. To open it, create or edit the table and, under “Who can join”, choose “Public: anyone joins”, where anyone with an account joins right away, until the seats run out, or “Public: by request”, where you or the game master accepts each person. Both show up in “Find”, and the requests, on the home page and in the table’s lobby. Outsiders don’t see the players, the maps, or the story.
 
-Para deixar outra pessoa mestrar ou cuidar da mesa, use “Passar papéis” no lobby. As regras estão em [docs/MESAS.md](docs/MESAS.md).
+To let someone else run the game or look after the table, use “Pass on roles” in the lobby. The rules are in [docs/MESAS.md](docs/MESAS.md), in Portuguese.
 
-## Começar por uma campanha pronta
+## Start with a ready campaign
 
-Em “Aventuras”, escolha uma e clique em “Jogar com um grupo”, para criar a mesa e já convidar os jogadores, ou em “Preparar antes”, para ler e mudar a história e criar a mesa depois. Nos dois casos, você é o mestre de uma cópia dela:
+In “Adventures”, choose one and click “Play with a group”, to create the table and invite the players at once, or “Prepare first”, to read and change the story and create the table later. Either way, you are the game master of a copy of it:
 
-| Campanha                | Níveis | Jogadores | Duração        |
-| ----------------------- | ------ | --------- | -------------- |
-| A Torre Apagada         | 1      | 1 a 3     | Uma noite      |
-| A Valsa da Oitava Ponte | 1 a 4  | 1 a 3     | 4 a 6 sessões  |
-| O Moinho sem Vento      | 1      | 3 a 5     | Uma noite      |
-| O Dragão do Monte Cinza | 1 a 5  | 3 a 5     | 6 a 9 sessões  |
-| O Inverno sem Fim       | 1 a 5  | 3 a 5     | 7 a 10 sessões |
-| O Sol Enterrado         | 1 a 5  | 3 a 5     | 7 a 10 sessões |
-| O Capitão Afogado       | 1 a 5  | 3 a 5     | 7 a 10 sessões |
-| O Coração da Mata Velha | 1 a 5  | 3 a 5     | 7 a 10 sessões |
+| Campaign                       | Levels | Players | Length           |
+| ------------------------------ | ------ | ------- | ---------------- |
+| The Dark Beacon                | 1      | 1 to 3  | One evening      |
+| The Waltz on the Eighth Bridge | 1 to 4 | 1 to 3  | 4 to 6 sessions  |
+| The Windless Mill              | 1      | 3 to 5  | One evening      |
+| The Dragon of Mount Ash        | 1 to 5 | 3 to 5  | 6 to 9 sessions  |
+| The Endless Winter             | 1 to 5 | 3 to 5  | 7 to 10 sessions |
+| The Buried Sun                 | 1 to 5 | 3 to 5  | 7 to 10 sessions |
+| The Drowned Captain            | 1 to 5 | 3 to 5  | 7 to 10 sessions |
+| The Heart of the Oldwood       | 1 to 5 | 3 to 5  | 7 to 10 sessions |
 
-As quatro últimas têm cada uma o seu ambiente: neve, deserto, mar e floresta densa. Cada uma traz seis mapas e quatro personagens prontos só dela.
+The last four each have their own setting: snow, desert, sea, and deep forest. Each brings six maps and four ready characters of its own.
 
-“A Valsa da Oitava Ponte” é a história longa para poucos: cinco noites em uma cidade que dança dormindo, cada uma com o seu mapa, e quatro personagens prontos só dela. Pare no fim de qualquer noite e continue outro dia.
+“The Waltz on the Eighth Bridge” is the long story for a small group: five nights in a city that dances in its sleep, each with its own map, and four ready characters of its own. Stop at the end of any night and continue another day.
 
-“A Torre Apagada” e “A Valsa da Oitava Ponte” também podem ser jogadas sem mestre: escolha “Jogar sozinho(a)”. As páginas da história conduzem o jogo, e “Ver como jogador(a)”, nas ferramentas da mesa, esconde o que a névoa cobre e o que está oculto. Esse botão existe em toda campanha que você mestra, e a escolha fica guardada no navegador. Os trechos da história que entregam uma surpresa aparecem borrados: clique em um para ler. Nas suas páginas, escreva `||assim||`. Quem joga sozinho também vê borradas, em “Mapas”, as miniaturas dos mapas em que não está.
+“The Dark Beacon” and “The Waltz on the Eighth Bridge” can also be played without a game master: choose “Play alone”. The pages of the story lead the game, and “See as a player”, among the table’s tools, hides what the fog covers and what is hidden. That button exists in every campaign you run, and the choice is kept in the browser. Parts of the story that give away a surprise appear blurred: click one to read it. In your own pages, write `||like this||`. Whoever plays alone also sees blurred, in “Maps”, the thumbnails of the maps they are not on.
 
-A cópia vem no idioma em que você está usando o site e fica nele, mesmo que você troque depois.
+The copy comes in the language in which you are using the site and stays in it, even if you change later.
 
-Convide os jogadores pelo link da mesa e mostre o primeiro mapa quando quiser. Ao entrar no jogo, cada pessoa escolhe quem vai ser: um dos quatro prontos, um que já tem ou um novo. Quem joga sozinho escolhe do mesmo jeito, e os outros saem do mapa. Dá para trocar depois, em “Fichas”.
+Invite the players with the table’s link and show the first map whenever you like. On entering the game, each person chooses who to be: one of the four ready characters, one they already have, or a new one. Whoever plays alone chooses in the same way, and the others leave the map. You can change later, in “Characters”.
 
-Os prontos têm a marca “Os jogadores podem escolher este personagem”, em “Editar ficha”. Em uma cópia começada antes de 29/12/2026, marque-a em cada um para que os jogadores os vejam.
+The ready ones have the mark “Players may choose this character when they sit at the table”, in “Edit sheet”. In a copy started before December 29, 2026, mark it on each of them so that the players see them.
 
-Os monstros e os tesouros já estão no lugar. O que está enterrado ou com alguém vem oculto: quando o grupo achar, clique no item e em “Revelar”, e quem estiver ao lado pode pegar. O que está em um baú aparece quando alguém o abre; se ele estiver trancado, só você abre.
+The monsters and the treasures are already in place. What is buried or carried by someone comes hidden: when the group finds it, click the item and “Reveal”, and whoever is next to it can take it. What is in a chest appears when someone opens it; if it is locked, only you can open it.
 
-## Criar uma campanha sua
+## Create a campaign of your own
 
-Tudo o que uma campanha pronta tem pode ser feito pelo site, menos desenhar: faça as imagens e os mapas no programa que preferir e envie. Servem PNG, JPG e WebP de até 25 MB.
+Everything a ready campaign has can be made on the site, except for the drawing: make the pictures and maps in the program you prefer and upload them. PNG, JPG, and WebP of up to 25 MB will do.
 
-1. **Campanha:** em “Campanhas”, clique em “Nova campanha”. A capa pode ser uma imagem sua ou um mapa desenhado na hora. Depois, “Abrir e preparar” leva à mesa, e os jogadores não veem nada até você mostrar um mapa.
-2. **Mapas:** em “Mapas”, clique em “Enviar mapa”. Com o tamanho em quadrados no nome do arquivo, como “Taverna 30x20.png”, a grade já vem certa. Sem isso, abre-se “Ajustar mapa”: se a imagem já tem quadrados desenhados, use “Alinhar pelo mapa” e marque 3 × 3 deles. Imagens maiores são reduzidas para 6144 pixels no lado maior.
-3. **História:** em “História”, crie as páginas e escreva o capítulo de cada uma. “Inserir link” põe no texto um link para um capítulo inteiro ou para outra página; os nomes de criaturas, itens e magias entre colchetes duplos, como `[[Goblin]]`, também viram links. “Como escrever” mostra o resto da marcação. O link que não abre nada fica sublinhado em vermelho.
-4. **Criaturas e itens:** no compêndio, use os do SRD, “Copiar e adaptar” ou crie do zero, com a sua imagem. “Pôr no mapa” coloca cada um no lugar. Com um baú selecionado, o que você puser vai para dentro dele. A quantidade, a anotação e as moedas mudam na ficha do item no mapa.
-5. **Personagens prontos:** em “Fichas”, crie cada um e marque “Os jogadores podem escolher este personagem”. Quem entrar na mesa escolhe entre eles ou cria o seu.
-6. **Névoa e pinos:** cubra o que os jogadores não devem ver e use “Pôr no mapa” nas páginas que contam o que há em cada lugar.
+1. **Campaign:** in “Campaigns”, click “New campaign”. The cover can be a picture of yours or a map drawn on the spot. Then “Open and prepare” takes you to the table, and the players see nothing until you show a map.
+2. **Maps:** in “Maps”, click “Upload map”. With the size in squares in the file name, like “Tavern 30x20.png”, the grid is right from the start. Without it, “Adjust map” opens: if the image already has squares drawn on it, use “Align by the map” and mark 3 × 3 of them. Larger images are reduced to 6144 pixels on the longer side.
+3. **Story:** in “Story”, create the pages and write the chapter of each. “Add a link” puts in the text a link to a whole chapter or to another page; the names of creatures, items, and spells in double brackets, like `[[Goblin]]`, become links too. “How to write” shows the rest of the markup. A link that opens nothing is underlined in red.
+4. **Creatures and items:** in the compendium, use the ones from the SRD, “Copy and adapt”, or create from scratch, with your own picture. “Place on the map” puts each one in its place. With a chest selected, whatever you place goes inside it. The quantity, the note, and the coins are changed on the item’s sheet on the map.
+5. **Ready characters:** in “Characters”, create each one and mark “Players may choose this character when they sit at the table”. Whoever joins the table chooses among them or creates their own.
+6. **Fog and pins:** cover what the players should not see, and use “Place on the map” on the pages that tell what is in each place.
 
-Para mudar depois:
+To change things later:
 
-- **Trocar a imagem de um mapa**, em “Ajustar mapa”, mantém os tokens, a névoa e os pinos.
-- **“Reordenar”**, nos mapas e na história, muda a ordem. Sem um mapa mostrado, a mesa abre no primeiro.
-- **O lápis ao lado do capítulo** muda o nome em todas as páginas dele. Os links para um capítulo ou uma página acompanham o nome novo.
+- **Changing the image of a map**, in “Adjust map”, keeps the tokens, the fog, and the pins.
+- **“Reorder”**, in the maps and in the story, changes the order. With no map shown, the table opens on the first one.
+- **The pencil next to the chapter** changes its name on all of its pages. Links to a chapter or a page follow the new name.
 
-Quando estiver pronta, “Criar mesa”, na página da campanha, gera o convite para os jogadores.
+When it is ready, “Create table”, on the campaign’s page, makes the invite for the players.
 
-## Conversar na mesa
+## Talk at the table
 
-A conversa tem duas abas:
+The chat has two tabs:
 
-- **Todos:** o que o grupo inteiro lê.
-- **Particular:** o que só você e o mestre veem. O mestre escolhe em “Quem vê” se escreve só para si ou para um jogador.
+- **Everyone:** what the whole group reads.
+- **Private:** what only you and the game master see. The game master chooses under “Who sees it” whether to write only for themselves or for one player.
 
-A aba aberta diz para quem vai o que você escreve, e cada uma guarda o seu rascunho. Quando chega algo na outra, a mensagem aparece por um instante e a aba mostra quantas há para ler. O mestre lê tudo o que é particular.
+The open tab says who will read what you write, and each one keeps its own draft. When something arrives in the other, the message appears for a moment and the tab shows how many there are to read. The game master reads everything that is private.
 
-## Rolar dados
+## Roll dice
 
-Na conversa da mesa, clique nos dados ou escreva:
+In the table’s chat, click the dice or write:
 
-| Comando             | O que faz                                        |
-| ------------------- | ------------------------------------------------ |
-| `/r 2d6+3`          | Rola para quem lê a aba aberta                   |
-| `/r 1d20+5 # Queda` | O que vem depois de `#` é o motivo da rolagem    |
-| `/r 4d6kh3`         | Fica com os 3 maiores (`kl` fica com os menores) |
-| `/gmr 1d20`         | Só quem rolou e o mestre veem                    |
+| Command            | What it does                                |
+| ------------------ | ------------------------------------------- |
+| `/r 2d6+3`         | Rolls for whoever reads the open tab        |
+| `/r 1d20+5 # Fall` | What comes after `#` is the reason          |
+| `/r 4d6kh3`        | Keeps the 3 highest (`kl` keeps the lowest) |
+| `/gmr 1d20`        | Only the roller and the game master see it  |
 
-Na ficha, cada número que pode ser rolado é um botão, e “Quem vê”, ali, diz para quem.
+On the sheet, every number that can be rolled is a button, and “Who sees it”, there, says for whom.
 
-### Jogar os dados com a mão
+### Throw the dice by hand
 
-Em “Dados 3D”, na conversa ou na ficha, escolha:
+Under “3D dice”, in the chat or on the sheet, choose:
 
-- **Ver os que os outros jogam** (como vem): suas rolagens saem na hora, e os dados que alguém jogar aparecem na sua mesa.
-- **Jogar os meus com a mão:** os dados do que você escrever na conversa ou clicar na ficha ficam na mesa. Pegue-os com o mouse ou o dedo, arraste e solte. A direção, a força e o giro são os do seu movimento, e o resultado continua sorteado pelo servidor.
-- **Desligados:** só a conversa.
+- **See what others throw** (the default): your rolls come out right away, and the dice that someone throws appear on your table.
+- **Throw mine by hand:** the dice for what you write in the chat or click on the sheet lie on the table. Pick them up with the mouse or your finger, drag, and let go. The direction, the strength, and the spin are those of your movement, and the result is still drawn by the server.
+- **Off:** only the chat.
 
-A escolha vale para este navegador. O resultado entra na conversa quando os dados param. Sem o mouse, aperte Enter ou use “Jogar por mim”; Esc guarda os dados. Uma rolagem particular só mostra os dados a quem pode vê-la.
+The choice is for this browser. The result enters the chat when the dice stop. Without a mouse, press Enter or use “Throw for me”; Esc puts the dice away. A private roll only shows the dice to those who may see it.
 
-Vão à mão até 12 dados de 4, 6, 8, 10, 12, 20 ou 100 lados; o d100 são dois e conta como dois. Outras rolagens, a iniciativa do painel de combate e o dado de vida ao subir de nível saem como antes.
+You can throw by hand up to 12 dice with 4, 6, 8, 10, 12, 20, or 100 sides; the d100 is two dice and counts as two. Other rolls, the initiative in the combat panel, and the hit die when going up a level come out as before.
 
-## Dar um rosto ao personagem
+## Give the character a face
 
-Escolha o retrato ao criar a ficha ou, depois, clicando no círculo ao lado do nome.
+Choose the portrait when creating the sheet or, later, by clicking the circle next to the name.
 
-- **Pôr imagem:** escolha um arquivo, cole com Ctrl+V ou solte na janela. Depois arraste e aproxime até o rosto preencher o círculo: é essa parte que aparece no token.
-- **Retratos sugeridos:** há 36 prontos, com todas as raças e classes do SRD. Escolher um muda só a imagem, não a raça nem a classe.
-- **Ajustar o token** muda só o recorte.
+- **Add image:** choose a file, paste with Ctrl+V, or drop it on the window. Then drag and zoom until the face fills the circle: that is the part that appears on the token.
+- **Suggested portraits:** there are 36, with all the races and classes of the SRD. Choosing one changes only the picture, not the race or the class.
+- **Adjust the token** changes only the crop.
 
-## Criar e guardar personagens
+## Create and keep characters
 
-Em “Personagens”, no menu, ficam os seus, com ou sem campanha:
+“Characters”, in the menu, has all of yours, with or without a campaign:
 
-- **Criar personagem** faz um novo, passo a passo: raça, classe, atributos, passado e perícias, magias, equipamento, nome e rosto. Escolhidas a raça e a classe, o resto já vem sugerido: mude o que quiser ou clique em “Usar as sugestões e terminar”. A vida, a CA e os bônus são calculados. Na mesa, “Criar o meu” abre os mesmos passos.
-- **Preencher uma ficha em branco**, no primeiro passo, serve para uma raça ou classe que não está nas regras livres, ou para um nível mais alto.
-- **Na ficha dele** você edita, troca itens e magias e sobe de nível. Os dados ficam para a mesa.
-- **Guardar um de uma campanha:** abra a ficha na mesa e clique em “Guardar nos meus personagens”. Vale também para um personagem pronto, quando ele é seu ou quando você é o mestre e ninguém joga com ele. A primeira mudança que você fizer na cópia a separa da campanha.
-- **Privado ou na galeria:** todos começam privados. Na galeria, qualquer pessoa com conta vê o retrato, a aparência e o seu nome, e pode copiar a ficha inteira. O seu não muda, e dá para tirá-lo de lá.
-- **Copiar da galeria:** ela também tem os personagens das campanhas prontas, para usar como base. A cópia é sua, e você muda o que quiser nela.
+- **Create character** makes a new one, step by step: race, class, abilities, background and skills, spells, equipment, name and face. Once the race and class are chosen, the rest is already suggested: change what you like or click “Use the suggestions and finish”. Hit points, AC, and bonuses are calculated. At the table, “Create mine” opens the same steps.
+- **Fill in a blank sheet**, in the first step, is for a race or class that is not in the free rules, or for a higher level.
+- **On their sheet** you edit, change items and spells, and go up a level. The dice are left for the table.
+- **Keeping one from a campaign:** open the sheet at the table and click “Keep among my characters”. This also works for a ready character, when it is yours or when you are the game master and nobody plays it. The first change you make to the copy separates it from the campaign.
+- **Private or in the gallery:** they all start private. In the gallery, anyone with an account sees the portrait, the appearance, and your name, and can copy the whole sheet. Yours doesn’t change, and you can take it out of there.
+- **Copying from the gallery:** it also has the characters of the ready campaigns, to use as a base. The copy is yours, and you change whatever you like in it.
 
-Quem pode abrir o seu perfil vê ali o nome, a classe e o retrato de todos, também dos privados. Você fecha o perfil nas preferências dele.
+Whoever can open your profile sees there the name, class, and portrait of all of them, the private ones too. You close the profile in its preferences.
 
-## Subir de nível
+## Go up a level
 
-Na ficha, clique em “Subir para o nível 2” (ou o próximo). A janela mostra o que muda, faz as contas e pergunta só o que é escolha sua: pontos de vida pela média ou no dado, aumentos de atributo, perícias e quais poderes anotar. Depois ela diz quantas magias escolher.
+On the sheet, click “Go up to level 2” (or the next one). The window shows what changes, does the math, and asks only what is your choice: hit points by the average or by the die, ability increases, skills, and which features to note down. Then it tells you how many spells to choose.
 
-As regras livres têm um só caminho por classe (domínio, arquétipo e afins). Se o seu for outro, ou se o personagem tiver mais de uma classe, escreva essa parte em “Editar ficha”.
+The free rules have a single path per class (domain, archetype, and so on). If yours is another one, or if the character has more than one class, write that part in “Edit sheet”.
 
-## Levar um personagem a outra campanha
+## Take a character to another campaign
 
-1. Em “Personagens”, clique em “Levar a uma campanha” e escolha qual. Na mesa, o mesmo caminho é “Trazer um meu”, no painel de fichas.
-2. Decida se os itens e as moedas vão junto. As magias vão sempre.
+1. In “Characters”, click “Take to a campaign” and choose which. At the table, the same path is “Bring one of mine”, in the characters panel.
+2. Decide whether the items and coins go along. The spells always do.
 
-Só entram personagens nas campanhas que aceitam. O mestre decide isso em “Os jogadores podem trazer os próprios personagens”, ao criar ou editar a campanha; vem desligado.
+Characters only enter campaigns that accept them. The game master decides that with “Players may bring their own characters”, when creating or editing the campaign; it starts off.
 
-Os tokens da ficha mudam junto. O mestre pode dar uma imagem própria a um token em “Editar”; “Tirar imagem” traz o rosto de volta.
+The tokens of the sheet change with it. The game master can give a token its own picture in “Edit”; “Remove image” brings the face back.
 
-## Usar itens e magias
+## Use items and spells
 
-- **Compêndio:** busque itens e magias por nome, com ou sem acentos, em português ou inglês. O “+” põe na ficha escolhida em “Quem recebe”; o jogador escolhe entre as fichas dele. “Copiar e adaptar” cria uma versão sua.
-- **Inventário:** o escudo ao lado de um item o equipa. Armas equipadas aparecem em “Ataques”, e armaduras mudam a CA. Clique no item para mudar a quantidade, a sintonia, a anotação ou o próprio item.
-- **Magias:** para quem conjura, escolha em “Editar ficha” o atributo de conjuração e os espaços de cada nível. Abra uma magia, escolha o espaço e clique em “Conjurar”: ela aparece na conversa e o espaço é gasto. As bolinhas da ficha também gastam e devolvem espaços, e “Descanso longo” recupera todos.
-- **Itens do mestre:** “Novo item”, no compêndio, cria um item da campanha, que os jogadores só veem quando você o põe em uma ficha.
-- **Itens no mapa:** no compêndio, o mestre clica no pino ao lado do item, ou em “Pôr no mapa” na página dele, que também pede a quantidade. Para pegar, o jogador chega ao lado com o seu token, clica no item e em “Pegar”: ele vai para a ficha e sai do mapa. Se o personagem estiver em cima do item, clique de novo no mesmo lugar para selecionar o que está embaixo. O mestre dá o item a qualquer personagem pela mochila, na barra do token.
-- **Largar um item:** abra o item na ficha e clique em “Largar ou entregar”. Ele cai ao lado do token do personagem, e quem estiver perto pode pegá-lo. Se houver vários, escolha quantos. Ou arraste o item do inventário até o mapa: o jogador o larga na área acesa em volta do token, e o mestre em qualquer lugar. Com o dedo, segure o item antes de arrastar. Só dá para largar quando o personagem está no mapa.
-- **Guardar ou entregar um item:** arraste-o até um baú aberto ou até o token de outro personagem, ao lado do seu; a legenda diz o que vai acontecer. Ou escolha “Para onde” em “Largar ou entregar”. O mestre também guarda em baús fechados e entrega a qualquer personagem com ficha.
-- **Moedas:** um item do mapa pode levar moedas, que vão para a bolsa de quem o pegar. O mestre as põe ou muda na ficha do token, no lápis ao lado das moedas.
-- **Baús:** ponha um baú no mapa e, com ele selecionado, adicione itens pelo compêndio: vão para dentro dele. Um item que já está no mapa entra por “Guardar”, na barra do token, e sai por “Tirar para o mapa”. Qualquer item vira um baú com “Guarda outros itens”, em “Editar”; sem “Os jogadores podem abrir”, ele fica trancado. O jogador que está ao lado abre, e todos veem o que há dentro, para pegar um por um ou tudo de uma vez. O baú, o barril e a mochila mudam de imagem quando estão abertos; uma imagem que você enviou continua a mesma.
-- **Dividir moedas:** a mão com moedas, no baú aberto ou na bolsa da ficha, divide entre os personagens que você marcar, trocando por moedas menores as que não dão para todos.
-- **Item misterioso:** em “Editar”, na barra do token, mude o nome e tire a imagem: é só isso que os jogadores veem até alguém pegar. Ali também dá para impedir que peguem. O botão da ficha, na mesma barra, mostra ao mestre o que o item é.
-- **Imagens:** cada item do SRD tem sua própria ilustração. As magias mostram o símbolo da escola. Para trocar a imagem de um item, o mestre pode abri-lo no compêndio e clicar em “Trocar imagem”. “Voltar à imagem original” desfaz a troca. Um item criado do zero mostra o símbolo da categoria até você pôr uma imagem.
+- **Compendium:** search items and spells by name, with or without accents, in English or Portuguese. The “+” puts them on the sheet chosen under “Who gets it”; a player chooses among their own sheets. “Copy and adapt” creates a version of yours.
+- **Inventory:** the shield next to an item equips it. Equipped weapons appear in “Attacks”, and armor changes the AC. Click the item to change the quantity, the attunement, the note, or the item itself.
+- **Spells:** for a spellcaster, choose in “Edit sheet” the spellcasting ability and the slots of each level. Open a spell, choose the slot, and click “Cast”: it appears in the chat and the slot is spent. The dots on the sheet also spend and give back slots, and “Long rest” recovers them all.
+- **The game master’s items:** “New item”, in the compendium, creates an item of the campaign, which the players only see when you put it on a sheet.
+- **Items on the map:** in the compendium, the game master clicks the pin next to the item, or “Place on the map” on its page, which also asks for the quantity. To take it, the player moves their token next to it, clicks the item, and then “Take”: it goes to the sheet and leaves the map. If the character is on top of the item, click the same spot again to select what is underneath. The game master gives the item to any character with the backpack, in the token’s bar.
+- **Dropping an item:** open the item on the sheet and click “Drop or hand over”. It falls next to the character’s token, and whoever is near can take it. If there are several, choose how many. Or drag the item from the inventory to the map: a player drops it in the lit area around the token, and the game master anywhere. With your finger, hold the item before dragging. You can only drop things when the character is on the map.
+- **Storing or handing over an item:** drag it onto an open chest or onto the token of another character next to yours; the caption says what will happen. Or choose “Where to” in “Drop or hand over”. The game master can also store things in closed chests and hand them to any character with a sheet.
+- **Coins:** an item on the map can carry coins, which go to the purse of whoever takes it. The game master puts them there or changes them on the token’s sheet, with the pencil next to the coins.
+- **Chests:** put a chest on the map and, with it selected, add items from the compendium: they go inside it. An item already on the map goes in with “Put in”, in the token’s bar, and comes out with “Take out, onto the map”. Any item becomes a chest with “Holds other items, like a chest”, in “Edit”; without “Players can open it”, it stays locked. A player next to it opens it, and everyone sees what is inside, to take one by one or all at once. The chest, the barrel, and the backpack change their picture when open; a picture that you uploaded stays the same.
+- **Sharing coins:** the hand with coins, in the open chest or in the purse on the sheet, shares them among the characters you mark, changing into smaller coins those that can’t be split evenly.
+- **Mysterious item:** in “Edit”, in the token’s bar, change the name and remove the picture: that is all the players see until someone takes it. There you can also keep it from being taken. The sheet button, in the same bar, shows the game master what the item is.
+- **Pictures:** every SRD item has its own illustration. Spells show the symbol of their school. To change the picture of an item, the game master can open it in the compendium and click “Change image”. “Back to the original image” undoes it. An item created from scratch shows the symbol of its category until you add a picture.
 
-## Mestrar com história, bestiário, névoa e iniciativa
+## Run the game with story, bestiary, fog, and initiative
 
-- **História:** escreva em páginas, divididas em capítulos, o que está acontecendo e o que há em cada lugar. “Pôr no mapa” cria um pino que abre a página. Os trechos para ler em voz alta têm um botão que os envia aos jogadores, e “Como escrever”, no formulário, mostra a marcação. Só o mestre vê a história e os pinos.
-- **Bestiário:** em “Criaturas”, no compêndio, busque um monstro, com ou sem acentos, em português ou inglês, e ponha no mapa. Selecione o token e clique na vida dele para abrir a ficha: ali você aplica dano e cura, e rola clicando nos números do texto. “Copiar e adaptar” cria uma criatura sua a partir de qualquer outra.
-- **Imagem das criaturas:** cada monstro tem a sua, que aparece no token. “Trocar imagem”, na página da criatura, muda os tokens que mostravam a anterior e vale para os próximos; “Voltar à imagem original” desfaz. Uma criatura escrita do zero mostra o símbolo do tipo dela, como fera ou morto-vivo, até você pôr uma imagem. Para mudar um token só, selecione-o e clique em “Editar”: ali você escolhe outra imagem, outro símbolo ou só a inicial do nome. O símbolo e a imagem aparecem para os jogadores, então troque-os se a criatura estiver disfarçada.
-- **Névoa:** cubra o mapa antes de mostrá-lo aos jogadores. Depois arraste para revelar ou cobrir. Com Alt, o retângulo não encaixa na grade. No celular, dois dedos movem o mapa; no computador, use o botão do meio.
-- **Iniciativa:** coloque os tokens na ordem pelo painel ou pela barra do token selecionado. Cada jogador rola pelo seu. A iniciativa rolada pela ficha, com vantagem ou não, também conta, desde que o token esteja ligado à ficha e ainda não tenha rolado.
+- **Story:** write in pages, divided into chapters, what is going on and what is in each place. “Place on the map” creates a pin that opens the page. The passages to read aloud have a button that sends them to the players, and “How to write”, in the form, shows the markup. Only the game master sees the story and the pins.
+- **Bestiary:** in “Creatures”, in the compendium, search for a monster, with or without accents, in English or Portuguese, and place it on the map. Select the token and click its hit points to open the sheet: there you apply damage and healing, and roll by clicking the numbers in the text. “Copy and adapt” creates a creature of yours from any other.
+- **Pictures of the creatures:** each monster has its own, which appears on the token. “Change image”, on the creature’s page, changes the tokens that showed the previous one and holds for the next ones; “Back to the original image” undoes it. A creature written from scratch shows the symbol of its type, such as beast or undead, until you add a picture. To change a single token, select it and click “Edit”: there you choose another picture, another symbol, or only the initial of the name. The players see the symbol and the picture, so change them if the creature is in disguise.
+- **Fog:** cover the map before showing it to the players. Then drag to reveal or cover. With Alt, the rectangle doesn’t snap to the grid. On a phone, two fingers move the map; on a computer, use the middle button.
+- **Initiative:** put the tokens in order from the panel or from the bar of the selected token. Each player rolls for their own. Initiative rolled from the sheet, with advantage or not, also counts, as long as the token is linked to the sheet and hasn’t rolled yet.
 
-## Atribuição
+## Attribution
 
-As regras usam o SRD 5.1, e a licença dele pede este texto:
+The rules use the SRD 5.1, and its license asks for this text:
 
 > This work includes material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode.
 
-Os monstros, os itens e as magias do SRD foram reorganizados para este projeto. A versão em português é tradução nossa, com as distâncias em metros e os pesos em quilos.
+The monsters, items, and spells of the SRD were reorganized for this project. The Portuguese version is our own translation, with distances in meters and weights in kilograms.

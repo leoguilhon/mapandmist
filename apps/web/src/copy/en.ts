@@ -41,6 +41,7 @@ import {
   PASSWORD_MIN,
 } from '@app/shared';
 import type { DiceChoice } from '../dice/dice-choice.js';
+import { SUGGESTED_NAMES } from './suggested-names.js';
 
 const IMAGE_MEGABYTES = IMAGE_BYTES_MAX / 1024 / 1024;
 
@@ -956,11 +957,7 @@ export const en = {
     gold: (gold: number) => `and ${gold} gp in the purse`,
     name: 'Name',
     suggestName: 'Suggest a name',
-    names: [
-      ...['Alda Thorne', 'Bram Hollow', 'Cora Ashby', 'Dorian Vale', 'Elra Finch', 'Fenn Marlow'],
-      ...['Greta Stone', 'Hugo Wren', 'Isolde Marsh', 'Joss Ember', 'Kesta Rowan', 'Lorcan Pike'],
-      ...['Maeve Quill', 'Nolan Brook', 'Orla Swift', 'Perrin Oak', 'Runa Frost', 'Tobin Reed'],
-    ],
+    names: SUGGESTED_NAMES,
     form: 'On the sheet, write',
     appearance: 'What do you look like? (optional)',
     summary: 'Ready to play',

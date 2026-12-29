@@ -6,7 +6,7 @@ import type { ReadyCharacter } from '../ready-campaign.js';
 /** Four who are used to the cold, or hate it, made with the SRD. */
 export const PARTY = inEachLanguage<readonly ReadyCharacter[]>((say) => [
   {
-    name: say('Ragna Icebreaker', 'Ragna Quebra-Gelo'),
+    name: 'Brenna Frost',
     look: 'human-barbarian',
     color: '#5cc8ff',
     sheet: {
@@ -60,7 +60,7 @@ export const PARTY = inEachLanguage<readonly ReadyCharacter[]>((say) => [
     spells: [],
   },
   {
-    name: say('Theo Shortstep', 'Teo Passo-Curto'),
+    name: 'Theodore Barrett',
     look: 'halfling-cleric',
     color: '#ffd166',
     sheet: {
@@ -117,7 +117,7 @@ export const PARTY = inEachLanguage<readonly ReadyCharacter[]>((say) => [
     ],
   },
   {
-    name: say('Dorte Blackpine', 'Dorte Pinheiro-Preto'),
+    name: 'Dorothea Pryce',
     look: 'dwarf-ranger',
     color: '#5fe0a5',
     sheet: {
@@ -172,7 +172,7 @@ export const PARTY = inEachLanguage<readonly ReadyCharacter[]>((say) => [
     spells: [],
   },
   {
-    name: say('Cassius Cinder', 'Cássio Cinzas'),
+    name: 'Cassius Crowe',
     look: 'tiefling-sorcerer',
     color: '#ff7d5c',
     sheet: {

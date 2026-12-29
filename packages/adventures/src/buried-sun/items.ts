@@ -71,7 +71,7 @@ export const ITEMS = inEachLanguage<readonly ReadyOwnItem[]>((say, language) => 
     item: {
       ...newItem(),
       ...{ weight: 1 },
-      name: say('Vesk’s Notebook', 'Caderno de Vesk'),
+      name: say('Vance’s Notebook', 'Caderno de Vance'),
       text: say(
         'Prices, routes, debts. The last pages are written by a shaking hand: “It comes off in three. The middle is too heavy. It wasn’t on the wall like a jewel. It was over him like a lid.”',
         'Preços, rotas, dívidas. As últimas páginas são de uma mão que tremia: “Sai em três. O meio pesa demais. Não estava na parede como uma joia. Estava em cima dele como uma tampa.”',
@@ -97,7 +97,7 @@ export const ITEMS = inEachLanguage<readonly ReadyOwnItem[]>((say, language) => 
     item: {
       ...newItem(),
       ...{ weight: 2 },
-      name: say('Ilvane’s Diary', 'Diário de Ilvane'),
+      name: say('Evelyn’s Diary', 'Diário de Evelyn'),
       text: say(
         '“He asked me for a night that would never come. I made him a noon that never ends, and hung it over his bed. May the sun forgive me for the use I gave it.”',
         '“Ele me pediu uma noite que nunca chegasse. Fiz para ele um meio-dia que nunca acaba, e o pendurei em cima da sua cama. Que o sol me perdoe pelo uso que dei a ele.”',

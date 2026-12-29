@@ -6,7 +6,7 @@ import type { ReadyCharacter } from './ready-campaign.js';
 /** Four first level characters for whoever wants to start right away, made with the SRD. */
 export const PARTY = inEachLanguage<readonly ReadyCharacter[]>((say) => [
   {
-    name: say('Dandara Steele', 'Dandara Ferro'),
+    name: 'Joanna Steele',
     look: 'human-fighter',
     color: '#5cc8ff',
     sheet: {
@@ -59,7 +59,7 @@ export const PARTY = inEachLanguage<readonly ReadyCharacter[]>((say) => [
     spells: [],
   },
   {
-    name: say('Anselm Mildember', 'Anselmo Brasa-Mansa'),
+    name: 'Anselm Harding',
     look: 'dwarf-cleric',
     color: '#ffd166',
     sheet: {
@@ -122,7 +122,7 @@ export const PARTY = inEachLanguage<readonly ReadyCharacter[]>((say) => [
     ],
   },
   {
-    name: say('Nina Spark', 'Nina Fagulha'),
+    name: 'Nina Whitlock',
     look: 'halfling-rogue',
     color: '#ff8fc4',
     sheet: {
@@ -180,7 +180,7 @@ export const PARTY = inEachLanguage<readonly ReadyCharacter[]>((say) => [
     spells: [],
   },
   {
-    name: 'Ilan Vesper',
+    name: 'Julian Vesper',
     look: 'elf-wizard',
     color: '#c79bff',
     sheet: {

@@ -6,7 +6,7 @@ import type { ReadyCharacter } from '../ready-campaign.js';
 /** Four who know the sea, each for a different reason, made with the SRD. */
 export const PARTY = inEachLanguage<readonly ReadyCharacter[]>((say) => [
   {
-    name: say('Jandira Keel', 'Jandira Quilha'),
+    name: 'Miranda Drake',
     look: 'half-orc-fighter',
     color: '#5cc8ff',
     sheet: {
@@ -65,7 +65,7 @@ export const PARTY = inEachLanguage<readonly ReadyCharacter[]>((say) => [
     spells: [],
   },
   {
-    name: say('Pim Tidewell', 'Pim Maresia'),
+    name: 'Edmund Tidewell',
     look: 'gnome-cleric',
     color: '#ffd166',
     sheet: {
@@ -130,7 +130,7 @@ export const PARTY = inEachLanguage<readonly ReadyCharacter[]>((say) => [
     ],
   },
   {
-    name: say('Corin Reef', 'Corin Recife'),
+    name: 'Corin Reeves',
     look: 'half-elf-monk',
     color: '#5fe0a5',
     sheet: {
@@ -197,7 +197,7 @@ export const PARTY = inEachLanguage<readonly ReadyCharacter[]>((say) => [
     spells: [],
   },
   {
-    name: say('Raissa Thunderhead', 'Raíssa Trovoada'),
+    name: 'Rachel Stormont',
     look: 'dragonborn-sorcerer',
     color: '#c79bff',
     sheet: {

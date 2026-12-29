@@ -205,7 +205,7 @@ describe('ready campaigns', () => {
     await change(api, gm, id, 'PUT', '/active-scene', { sceneId: first!.id });
     await vi.waitFor(() => expect(player.told.board?.scene.id).toBe(first!.id));
     const seen = player.told.board!.tokens.map(({ name }) => name);
-    expect(seen).toContain('Dona Celeste');
+    expect(seen).toContain('Dona Cecily');
     expect(seen).not.toContain('Desperto');
     expect(player.told.board!.tokens.every(({ creatureId }) => !creatureId)).toBe(true);
     expect(player.told.board!.scene.fog).toBeNull();

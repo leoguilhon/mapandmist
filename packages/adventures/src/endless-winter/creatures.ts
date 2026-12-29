@@ -5,7 +5,7 @@ import type { ReadyCreature } from '../ready-campaign.js';
 export const CREATURES = inEachLanguage<readonly ReadyCreature[]>((say) => [
   {
     id: 'jarl-skadrun',
-    name: 'Skadrun',
+    name: 'Hargrave',
     color: '#5cc8ff',
     statBlock: {
       ...newStatBlock(),
@@ -28,22 +28,22 @@ export const CREATURES = inEachLanguage<readonly ReadyCreature[]>((say) => [
         {
           name: say('Winter’s Armor', 'Armadura do Inverno'),
           text: say(
-            'Skadrun wears the winter itself. He has resistance to all damage except fire. When someone within 60 feet beats the rhythm of the thaw on the Thaw Drum, the armor cracks: until the end of that person’s next turn he loses this resistance and his Armor Class is 13.',
-            'Skadrun veste o próprio inverno. Tem resistência a todo dano, menos fogo. Quando alguém a até 18 m bate o ritmo do degelo no Tambor do Degelo, a armadura racha: até o fim do próximo turno dessa pessoa, ele perde essa resistência, e a Classe de Armadura dele é 13.',
+            'Hargrave wears the winter itself. He has resistance to all damage except fire. When someone within 60 feet beats the rhythm of the thaw on the Thaw Drum, the armor cracks: until the end of that person’s next turn he loses this resistance and his Armor Class is 13.',
+            'Hargrave veste o próprio inverno. Tem resistência a todo dano, menos fogo. Quando alguém a até 18 m bate o ritmo do degelo no Tambor do Degelo, a armadura racha: até o fim do próximo turno dessa pessoa, ele perde essa resistência, e a Classe de Armadura dele é 13.',
           ),
         },
         {
           name: say('Blue Fire', 'Fogo Azul'),
           text: say(
-            'While the blue fire burns in his hall, Skadrun regains 10 hit points at the start of each of his turns if he has at least 1 hit point and stands within 60 feet of it.',
-            'Enquanto o fogo azul arde no salão dele, Skadrun recupera 10 pontos de vida no começo de cada um dos seus turnos, se tiver pelo menos 1 ponto de vida e estiver a até 18 m do fogo.',
+            'While the blue fire burns in his hall, Hargrave regains 10 hit points at the start of each of his turns if he has at least 1 hit point and stands within 60 feet of it.',
+            'Enquanto o fogo azul arde no salão dele, Hargrave recupera 10 pontos de vida no começo de cada um dos seus turnos, se tiver pelo menos 1 ponto de vida e estiver a até 18 m do fogo.',
           ),
         },
         {
           name: say('Too Big for the Small', 'Grande Demais para o Pequeno'),
           text: say(
-            'Skadrun has disadvantage on attack rolls against a creature that is under a table or behind a pillar of his hall.',
-            'Skadrun tem desvantagem nas jogadas de ataque contra uma criatura que esteja debaixo de uma mesa ou atrás de um pilar do salão dele.',
+            'Hargrave has disadvantage on attack rolls against a creature that is under a table or behind a pillar of his hall.',
+            'Hargrave tem desvantagem nas jogadas de ataque contra uma criatura que esteja debaixo de uma mesa ou atrás de um pilar do salão dele.',
           ),
         },
       ],
@@ -51,8 +51,8 @@ export const CREATURES = inEachLanguage<readonly ReadyCreature[]>((say) => [
         {
           name: say('Multiattack', 'Ataques Múltiplos'),
           text: say(
-            'Skadrun makes two attacks with his axe, or one with his axe and one kick.',
-            'Skadrun faz dois ataques com o machado, ou um com o machado e um chute.',
+            'Hargrave makes two attacks with his axe, or one with his axe and one kick.',
+            'Hargrave faz dois ataques com o machado, ou um com o machado e um chute.',
           ),
         },
         {

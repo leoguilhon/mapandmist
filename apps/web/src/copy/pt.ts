@@ -7,6 +7,7 @@ import {
 } from '@app/shared';
 import type { CreatureSize, CreatureType } from '@app/dnd5e';
 import type { Copy } from './en.js';
+import { SUGGESTED_NAMES } from './suggested-names.js';
 
 const IMAGE_MEGABYTES = IMAGE_BYTES_MAX / 1024 / 1024;
 
@@ -914,12 +915,7 @@ export const pt: Copy = {
     gold: (gold) => `e ${gold} PO na bolsa`,
     name: 'Nome',
     suggestName: 'Sugerir um nome',
-    names: [
-      ...['Alda Espinheira', 'Bento Ferraz', 'Cora Neblina', 'Davi Pedraluz', 'Elisa Vento'],
-      ...['Firmino Brasa', 'Greta Rochedo', 'Heitor Corvo', 'Iara Lume', 'Jonas Carvalho'],
-      ...['Lia Orvalho', 'Martim Serra', 'Noêmia Prado', 'Otto Ferrugem', 'Quitéria Lança'],
-      ...['Raul Penumbra', 'Selma Geada', 'Tomé Ribeira'],
-    ],
+    names: SUGGESTED_NAMES,
     form: 'Na ficha, escrever',
     appearance: 'Como você é? (opcional)',
     summary: 'Tudo pronto para jogar',

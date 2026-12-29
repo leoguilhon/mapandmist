@@ -24,7 +24,7 @@ export const ITEMS = inEachLanguage<readonly ReadyOwnItem[]>((say, language) => 
     item: {
       ...newItem(),
       ...{ weight: 2 },
-      name: say('Young Ned’s Lunch', 'Almoço do Jovem Neco'),
+      name: say('Young Ned’s Lunch', 'Almoço do Jovem Ned'),
       text: say(
         'Bread, cheese, and an onion in a checked cloth. The knot was tied forty-eight years ago, and the bread is still soft.',
         'Pão, queijo e uma cebola em um pano xadrez. O nó foi dado há quarenta e oito anos, e o pão ainda está macio.',
@@ -37,7 +37,7 @@ export const ITEMS = inEachLanguage<readonly ReadyOwnItem[]>((say, language) => 
     item: {
       ...newItem(),
       ...{ weight: 10 },
-      name: say('Garrick’s Hammer', 'Martelo de Germano'),
+      name: say('Garrick’s Hammer', 'Martelo de Garrick'),
       text: say(
         'A hammer for driving wedges. The iron face is scratched by something harder than iron, and there are black splinters in the scratches.',
         'Um martelo de bater cunhas. A face de ferro foi riscada por algo mais duro que ferro, e há farpas negras nos riscos.',
@@ -84,7 +84,7 @@ export const ITEMS = inEachLanguage<readonly ReadyOwnItem[]>((say, language) => 
     item: {
       ...newItem(),
       ...{ cost: 15_000 },
-      name: say('Lady Silvaine’s Ring', 'Anel da Dama Silvaine'),
+      name: say('Lady Evangeline’s Ring', 'Anel da Dama Evangeline'),
       text: say(
         'Silver, with a leaf for a seal. Whoever wears it is a guest of the court, and no spirit of the marsh lays a hand on a guest.',
         'De prata, com uma folha como sinete. Quem o usa é hóspede da corte, e nenhum espírito do pântano encosta a mão em um hóspede.',
@@ -98,8 +98,8 @@ export const ITEMS = inEachLanguage<readonly ReadyOwnItem[]>((say, language) => 
       ...newItem(),
       name: say('The Words of the Stone', 'As Palavras da Pedra'),
       text: say(
-        '“Under these leaves you may live. Take only what a hand has given. Harm no guest who has eaten your bread. Answer to the name you came with, Little Nettle.”',
-        '“Debaixo destas folhas você pode viver. Só leve o que uma mão tiver dado. Não fira o hóspede que comeu do seu pão. Responda ao nome com que chegou, Urtiguinha.”',
+        '“Under these leaves you may live. Take only what a hand has given. Harm no guest who has eaten your bread. Answer to the name you came with, Ivy.”',
+        '“Debaixo destas folhas você pode viver. Só leve o que uma mão tiver dado. Não fira o hóspede que comeu do seu pão. Responda ao nome com que chegou, Ivy.”',
       ),
     },
   },

@@ -34,6 +34,14 @@ it('tells every ready character apart by their look', () => {
   for (const looks of others) expect(looks).toEqual(english);
 });
 
+it('gives every ready character the same name in every language', () => {
+  const [english, ...others] = LANGUAGES.map((language) =>
+    readyCharacters(language).map(({ name }) => name),
+  );
+  expect(new Set(english).size).toBe(english!.length);
+  for (const names of others) expect(names).toEqual(english);
+});
+
 const mapOf = (campaign: string, scene: string) =>
   new URL(`../maps/${campaign}/${scene}.webp`, import.meta.url);
 

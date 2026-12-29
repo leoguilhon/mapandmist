@@ -36,10 +36,10 @@ export const ITEMS = inEachLanguage<readonly ReadyOwnItem[]>((say, language) => 
     item: {
       ...newItem(),
       ...{ weight: 2 },
-      name: say('Silas Finch’s Ledger', 'Livro-Caixa de Silas Tordo'),
+      name: say('Silas Finch’s Ledger', 'Livro-Caixa de Silas Finch'),
       text: say(
-        'Neat columns. One of them has nine dates, each a new moon, each with the name of a ship and the words “lamp lit, paid in old gold”. On the last page: “Map of B.’s island, sold to R. Nan. She thinks it is about gold.”',
-        'Colunas caprichadas. Uma delas tem nove datas, todas de lua nova, cada uma com o nome de um navio e as palavras “lanterna acesa, pago em ouro velho”. Na última página: “Mapa da ilha de B., vendido a Nana R. Ela acha que é por causa do ouro.”',
+        'Neat columns. One of them has nine dates, each a new moon, each with the name of a ship and the words “lamp lit, paid in old gold”. On the last page: “Map of B.’s island, sold to A. R. She thinks it is about gold.”',
+        'Colunas caprichadas. Uma delas tem nove datas, todas de lua nova, cada uma com o nome de um navio e as palavras “lanterna acesa, pago em ouro velho”. Na última página: “Mapa da ilha de B., vendido a A. R. Ela acha que é por causa do ouro.”',
       ),
     },
   },
@@ -62,7 +62,7 @@ export const ITEMS = inEachLanguage<readonly ReadyOwnItem[]>((say, language) => 
     item: {
       ...newItem(),
       ...{ weight: 0.5 },
-      name: say('Blacktide’s Map', 'Mapa do Maré-Negra'),
+      name: say('Blacktide’s Map', 'Mapa do Blacktide'),
       text: say(
         'An island with a lagoon, a pointed rock, and a cross. In the corner: “Where the shadow drinks, when the sun goes home.” Someone has dug at the cross in red ink, five times, and written a rude word beside each one.',
         'Uma ilha com uma lagoa, uma pedra pontuda e uma cruz. No canto: “Onde a sombra bebe, quando o sol vai para casa.” Alguém marcou cinco buracos em volta da cruz, em tinta vermelha, com um palavrão ao lado de cada um.',
@@ -78,7 +78,7 @@ export const ITEMS = inEachLanguage<readonly ReadyOwnItem[]>((say, language) => 
       name: say('Log of The Tithe', 'Diário de bordo do Dízimo'),
       text: say(
         'The last page: “The healers give me until spring. In the house of the shells I have found someone who will take a better offer. Thirty hands, given on the water, and I need never die. They will drink my health and sleep. All but Hale, who does not drink. I shall have to speak with Hale.”',
-        'A última página: “Os curandeiros me dão até a primavera. Na casa das conchas encontrei quem aceite proposta melhor. Trinta almas, entregues sobre a água, e não preciso morrer nunca. Vão beber à minha saúde e dormir. Todos menos Valente, que não bebe. Vou ter que falar com Valente.”',
+        'A última página: “Os curandeiros me dão até a primavera. Na casa das conchas encontrei quem aceite proposta melhor. Trinta almas, entregues sobre a água, e não preciso morrer nunca. Vão beber à minha saúde e dormir. Todos menos Hale, que não bebe. Vou ter que falar com Hale.”',
       ),
     },
   },
@@ -124,7 +124,7 @@ export const ITEMS = inEachLanguage<readonly ReadyOwnItem[]>((say, language) => 
   {
     id: 'hester-harpoon',
     item: {
-      ...forged(language, 'weapon-1-2-or-3', 'javelin', say('Hester’s Harpoon', 'Arpão de Ester')),
+      ...forged(language, 'weapon-1-2-or-3', 'javelin', say('Hester’s Harpoon', 'Arpão de Hester')),
       text: say(
         'You have a +1 bonus to attack and damage rolls made with this magic weapon. It is black iron on an ash shaft, without a speck of rust, with 60 feet of pale line that never tangles. The name H. HALE is burned into the wood. It is heavier than it looks when nobody holds the other end.',
         'Você tem um bônus de +1 nas jogadas de ataque e de dano feitas com esta arma mágica. É de ferro preto em um cabo de freixo, sem uma mancha de ferrugem, com 18 m de linha clara que nunca embaraça. O nome E. VALENTE está gravado a fogo na madeira. Pesa mais do que parece quando ninguém segura a outra ponta.',

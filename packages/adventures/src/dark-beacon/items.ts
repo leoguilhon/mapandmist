@@ -25,8 +25,8 @@ export const ITEMS = inEachLanguage<readonly ReadyOwnItem[]>((say) => [
       ...{ weight: 2 },
       name: say('Book of the Watch', 'Livro da Vigia'),
       text: say(
-        'One line for each night, for a hundred years. The corner of one page is folded, twenty years back: “Thick mist. A girl followed the light to the door, eight or nine years old, alone. She says that her name is Magpie. She ate three bowls of soup. I gave her my red scarf. In the morning she was gone, and she had washed the bowl.”',
-        'Uma linha para cada noite, por cem anos. Uma página tem o canto dobrado, vinte anos atrás: “Névoa grossa. Uma menina seguiu a luz até a porta, oito ou nove anos, sozinha. Diz que se chama Gralha. Tomou três pratos de sopa. Dei a ela o meu lenço vermelho. De manhã tinha ido embora, e o prato estava lavado.”',
+        'One line for each night, for a hundred years. The corner of one page is folded, twenty years back: “Thick mist. A girl followed the light to the door, eight or nine years old, alone. She says that her name is Diana. She ate three bowls of soup. I gave her my red scarf. In the morning she was gone, and she had washed the bowl.”',
+        'Uma linha para cada noite, por cem anos. Uma página tem o canto dobrado, vinte anos atrás: “Névoa grossa. Uma menina seguiu a luz até a porta, oito ou nove anos, sozinha. Diz que se chama Diana. Tomou três pratos de sopa. Dei a ela o meu lenço vermelho. De manhã tinha ido embora, e o prato estava lavado.”',
       ),
     },
   },
