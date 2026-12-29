@@ -1,12 +1,16 @@
 import { Inject, Injectable } from '@nestjs/common';
 import {
-  keepOnMap,
+  PAGE_TEXT_MAX,
   PAGES_MAX,
+  plain,
+  relink,
+  type ChapterNameInput,
   type CreatedItem,
   type StoryPageInput,
   type StoryPlace,
 } from '@app/shared';
-import { sceneOf } from '../boards/board-store.js';
+import { middleOnMap, sceneOf } from '../boards/board-store.js';
+import type { Prisma } from '../generated/prisma/client.js';
 import { refuse } from '../http/errors.js';
 import { DATABASE, type Database } from '../store/database.js';
 import { TableRooms } from '../tables/table-rooms.js';
@@ -41,13 +45,29 @@ export class StoryService {
     return { id };
   }
 
+  /** Links to the title it had follow it to the new one. */
   async update(campaignId: string, id: string, input: StoryPageInput): Promise<void> {
-    const { count } = await this.db.storyPage.updateMany({
-      where: { id, campaignId },
-      data: input,
+    const relinked = await this.db.$transaction(async (db) => {
+      const before = await db.storyPage.findFirst({ where: { id, campaignId } });
+      if (!before) throw refuse('not-found');
+      await db.storyPage.update({ where: { id }, data: input });
+      return relinkPages(db, campaignId, before.title, input.title);
     });
-    if (count === 0) throw refuse('not-found');
-    this.tables.refreshPage(campaignId, id);
+    if (relinked > 0) this.tables.refreshStory(campaignId);
+    else this.tables.refreshPage(campaignId, id);
+  }
+
+  /** Into the name of another chapter, the two become one. */
+  async renameChapter(campaignId: string, { chapter, name }: ChapterNameInput): Promise<void> {
+    await this.db.$transaction(async (db) => {
+      const { count } = await db.storyPage.updateMany({
+        where: { campaignId, chapter },
+        data: { chapter: name },
+      });
+      if (count === 0) throw refuse('not-found');
+      await relinkPages(db, campaignId, chapter, name);
+    });
+    this.tables.refreshStory(campaignId);
   }
 
   /** Puts the pin of a page on a map, or takes it away. */
@@ -95,11 +115,26 @@ export class StoryService {
   }
 }
 
-/** Pins are placed by their middle, tokens by their corner. */
-function middleOnMap(
-  scene: Parameters<typeof keepOnMap>[0],
-  { x, y }: { readonly x: number; readonly y: number },
-) {
-  const corner = keepOnMap(scene, 1, { x: x - 0.5, y: y - 0.5 });
-  return { x: corner.x + 0.5, y: corner.y + 0.5 };
+/**
+ * Leads the links of every page from a name that is gone to the new one, and says how many
+ * pages that changed. While something else in the story has the old name, they stay with that.
+ */
+async function relinkPages(
+  db: Prisma.TransactionClient,
+  campaignId: string,
+  before: string,
+  now: string,
+): Promise<number> {
+  const old = plain(before);
+  if (old === plain(now)) return 0;
+  const pages = await db.storyPage.findMany({ where: { campaignId } });
+  if (pages.some(({ title, chapter }) => [title, chapter].map(plain).includes(old))) return 0;
+  let changed = 0;
+  for (const { id, text } of pages) {
+    const next = relink(text, before, now);
+    if (next === text || next.length > PAGE_TEXT_MAX) continue;
+    await db.storyPage.update({ where: { id }, data: { text: next } });
+    changed += 1;
+  }
+  return changed;
 }

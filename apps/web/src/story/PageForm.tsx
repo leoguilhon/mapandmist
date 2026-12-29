@@ -1,24 +1,26 @@
 import {
   CHAPTER_NAME_MAX,
+  isLinkable,
   PAGE_TEXT_MAX,
   PAGE_TITLE_MAX,
   type StoryPage,
   type StoryPageInput,
 } from '@app/shared';
-import { useId, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { copy } from '../copy.js';
 import { Dialog } from '../ui/Dialog.js';
 import { Field } from '../ui/Field.js';
 import { TextField } from '../ui/fields.js';
 import { useSubmit } from '../ui/use-submit.js';
+import type { Chapter } from './pages.js';
 
 const text = copy.pageForm;
 
 interface PageFormProps {
   /** The page to edit; a new one when left out. */
   readonly page: StoryPage | undefined;
-  /** The chapters there are, to choose from; a new page starts in the last of them. */
-  readonly chapters: readonly string[];
+  /** The ones there are, to choose from and to link to; a new page starts in the last. */
+  readonly chapters: readonly Chapter[];
   readonly onSave: (input: StoryPageInput) => Promise<void>;
   readonly onRemove: () => void;
   readonly onClose: () => void;
@@ -26,12 +28,32 @@ interface PageFormProps {
 
 export function PageForm({ page, chapters, onSave, onRemove, onClose }: PageFormProps) {
   const [input, setInput] = useState<StoryPageInput>({
-    chapter: page?.chapter ?? chapters.at(-1) ?? '',
+    chapter: page?.chapter ?? chapters.at(-1)?.name ?? '',
     title: page?.title ?? '',
     text: page?.text ?? '',
   });
   const { busy, error, submit } = useSubmit();
   const listId = useId();
+  const linkId = useId();
+  const textRef = useRef<HTMLTextAreaElement>(null);
+  const linkable = chapters.flatMap(({ name, pages }) => {
+    const titles = pages.map(({ title }) => title).filter(isLinkable);
+    return titles.length > 0 ? [{ name, titles }] : [];
+  });
+
+  /** Where the text is being written; words that are selected become the ones of the link. */
+  function addLink(name: string) {
+    const area = textRef.current;
+    if (!area) return;
+    const { selectionStart: start, selectionEnd: end } = area;
+    const words = area.value.slice(start, end).trim();
+    const link = isLinkable(words) && words !== name ? `[[${name}|${words}]]` : `[[${name}]]`;
+    if (area.value.length - (end - start) + link.length > PAGE_TEXT_MAX) return;
+    area.setRangeText(link, start, end, 'end');
+    setInput({ ...input, text: area.value });
+    area.focus();
+  }
+
   const fieldOf = (field: keyof StoryPageInput, maxLength: number) => ({
     maxLength,
     value: input[field],
@@ -64,14 +86,34 @@ export function PageForm({ page, chapters, onSave, onRemove, onClose }: PageForm
             {...fieldOf('chapter', CHAPTER_NAME_MAX)}
           />
           <datalist id={listId}>
-            {chapters.filter(Boolean).map((chapter) => (
-              <option key={chapter} value={chapter} />
-            ))}
+            {chapters.map(({ name }) => name && <option key={name} value={name} />)}
           </datalist>
         </div>
         <Field label={text.text}>
-          {(control) => <textarea {...control} rows={14} {...fieldOf('text', PAGE_TEXT_MAX)} />}
+          {(control) => (
+            <textarea {...control} ref={textRef} rows={12} {...fieldOf('text', PAGE_TEXT_MAX)} />
+          )}
         </Field>
+        {linkable.length > 0 && (
+          <div className="page-link">
+            <label htmlFor={linkId}>{text.link}</label>
+            <select id={linkId} value="" onChange={(event) => addLink(event.target.value)}>
+              <option value="" disabled>
+                {text.linkChoose}
+              </option>
+              {linkable.map(({ name, titles }) => (
+                <optgroup key={name} label={name || copy.story.noChapter}>
+                  {isLinkable(name) && <option value={name}>{text.linkChapter}</option>}
+                  {titles.map((title) => (
+                    <option key={title} value={title}>
+                      {title}
+                    </option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
+          </div>
+        )}
         <details>
           <summary>{text.markup}</summary>
           <dl className="markup">

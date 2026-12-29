@@ -6,6 +6,9 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./class-features": "./src/class-features.ts",
+    "./creation": "./src/creation.ts",
+    "./creation-text": "./src/creation-text.ts",
     "./compendium": "./src/compendium/index.ts",
     "./compendium/en": "./src/compendium/en.ts",
     "./compendium/pt": "./src/compendium/pt.ts",

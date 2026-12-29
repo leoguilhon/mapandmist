@@ -76,10 +76,10 @@ export const WINDLESS_MILL = inEachLanguage<ReadyCampaign>((say, language) => ({
         },
       ],
       treasure: [
-        { item: 'tin-whistle', at: [22, 9], hidden: true },
-        { item: 'account-book', at: [4, 6] },
+        { item: 'tin-whistle', at: [22.25, 9.25], size: 0.5, hidden: true },
+        { item: 'account-book', at: [4.17, 6.35], size: 0.5 },
         {
-          ...{ item: 'chest', at: [9, 5], locked: true, gold: 12 },
+          ...{ item: 'chest', at: [8.55, 5.2], locked: true, gold: 12 },
           inside: [healing(say), { item: 'returned-letters' }],
         },
       ],
@@ -103,7 +103,7 @@ export const WINDLESS_MILL = inEachLanguage<ReadyCampaign>((say, language) => ({
           creature: 'animated-armor',
           name: say('Armor', 'Armadura'),
           at: [15, 3],
-          disguised: true,
+          disguise: 'plate-armor',
         },
         {
           creature: 'commoner',
@@ -146,9 +146,9 @@ export const WINDLESS_MILL = inEachLanguage<ReadyCampaign>((say, language) => ({
         { creature: 'dust-mephit', name: say('Chaff', 'Farelo'), at: [23, 10] },
       ],
       treasure: [
-        { item: 'drawing-of-the-door', at: [6, 14] },
+        { item: 'drawing-of-the-door', at: [6.05, 14], size: 0.5 },
         {
-          ...{ item: 'chest', at: [7, 16], gold: 18 },
+          ...{ item: 'chest', at: [7.4, 15.8], gold: 18 },
           inside: [{ item: 'oil' }, healing(say), healing(say), { item: 'cell-key' }],
         },
       ],

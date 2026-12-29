@@ -1,8 +1,7 @@
-import type { StoryPage } from '@app/shared';
+import { plain, type StoryPage } from '@app/shared';
 import type { Bestiary } from '../bestiary/use-bestiary.js';
 import type { Entry } from '../compendium/use-browsing.js';
 import type { Compendium } from '../compendium/use-compendium.js';
-import { plain } from './plain.js';
 
 interface Named {
   readonly id: string;
@@ -24,8 +23,8 @@ interface Opens {
 }
 
 /**
- * Finds what a link in a text opens: a page of the story with that title or else a
- * creature, an item or a spell with that name, the ones of the campaign before those
+ * Finds what a link in a text opens: a page of the story with that title, the first page of
+ * a chapter with that name, or else a creature, an item or a spell with that name, the ones of the campaign before those
  * of the rules, and last the names in the other language, for texts written in it. What
  * a player may not see has no opener, and stays plain text.
  */
@@ -40,6 +39,7 @@ export function openerFor(
       if (!openers.has(key)) openers.set(key, open);
     };
     for (const { id, title } of pages) add(title, () => onPage(id));
+    for (const { id, chapter } of pages) if (chapter) add(chapter, () => onPage(id));
     const shelves: readonly (readonly [Entry['shelf'], readonly Named[]])[] = [
       ['creatures', [...bestiary.creatures, ...(bestiary.monsters ?? [])]],
       ['items', [...own, ...(srd?.items ?? [])]],

@@ -20,7 +20,9 @@ import {
   ItemTokenInput,
   NewTokenInput,
   SceneInput,
+  SceneOrderInput,
   TokenInput,
+  TokenStackInput,
   type CreatedItem,
 } from '@app/shared';
 import type { Request } from 'express';
@@ -34,11 +36,11 @@ import { IdParam } from '../http/params.js';
 import { readUpload } from '../images/read-upload.js';
 import { BoardsService } from './boards.service.js';
 
-const NewScene = z.object({
-  name: SceneInput.shape.name,
+const MapFile = z.object({
   /** Where the size of the grid may be written, as in "Taverna 30x20.png". */
   fileName: z.string().max(300),
 });
+const NewScene = MapFile.extend({ name: SceneInput.shape.name });
 
 /** Scenes and tokens; only for the game master. What changed reaches people through the table. */
 @Controller('campaigns/:id')
@@ -61,6 +63,17 @@ export class BoardsController {
     return this.boards.addScene(id, scene, await readUpload(request));
   }
 
+  @Put('scenes/order')
+  @HttpCode(204)
+  async orderScenes(
+    @CurrentUser() user: User,
+    @IdParam('id') id: string,
+    @Body() body: unknown,
+  ): Promise<void> {
+    await this.campaigns.requireGameMaster(user.id, id);
+    await this.boards.orderScenes(id, parseBody(SceneOrderInput, body).sceneIds);
+  }
+
   @Put('scenes/:sceneId')
   @HttpCode(204)
   async updateScene(
@@ -71,6 +84,21 @@ export class BoardsController {
   ): Promise<void> {
     await this.campaigns.requireGameMaster(user.id, id);
     await this.boards.updateScene(id, sceneId, parseBody(SceneInput, body));
+  }
+
+  /** Another picture for the same map, as after changing it in another program. */
+  @Put('scenes/:sceneId/image')
+  @HttpCode(204)
+  async replaceImage(
+    @CurrentUser() user: User,
+    @IdParam('id') id: string,
+    @IdParam('sceneId') sceneId: string,
+    @Query() query: unknown,
+    @Req() request: Request,
+  ): Promise<void> {
+    await this.campaigns.requireGameMaster(user.id, id);
+    const { fileName } = parseBody(MapFile, query);
+    await this.boards.replaceImage(id, sceneId, fileName, await readUpload(request));
   }
 
   @Delete('scenes/:sceneId')
@@ -218,6 +246,18 @@ export class BoardsController {
   ): Promise<void> {
     await this.campaigns.requireGameMaster(user.id, id);
     await this.boards.showOriginal(id, tokenId);
+  }
+
+  @Put('tokens/:tokenId/stack')
+  @HttpCode(204)
+  async setTokenStack(
+    @CurrentUser() user: User,
+    @IdParam('id') id: string,
+    @IdParam('tokenId') tokenId: string,
+    @Body() body: unknown,
+  ): Promise<void> {
+    await this.campaigns.requireGameMaster(user.id, id);
+    await this.boards.setTokenStack(id, tokenId, parseBody(TokenStackInput, body));
   }
 
   @Put('tokens/:tokenId/coins')

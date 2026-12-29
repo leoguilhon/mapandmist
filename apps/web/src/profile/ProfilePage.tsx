@@ -1,13 +1,14 @@
 import type { OwnProfile } from '@app/shared';
 import { Camera, Pencil } from 'lucide-react';
 import { useState } from 'react';
+import { Link } from 'react-router';
 import { useSignedIn } from '../account/account-context.js';
 import { api, errorText } from '../api.js';
 import { copy } from '../copy.js';
 import { LoadError, Loading } from '../ui/Notice.js';
 import { useLoad } from '../ui/use-load.js';
 import { AvatarDialog } from './AvatarDialog.js';
-import { OwnCharacters } from './OwnCharacters.js';
+import { Characters } from './Characters.js';
 import { Information, Preferences } from './Preferences.js';
 import { ProfileForm } from './ProfileForm.js';
 import { ProfileView } from './ProfileView.js';
@@ -62,7 +63,13 @@ export function ProfilePage() {
             {text.edit}
           </button>
         }
-        characters={<OwnCharacters profile={profile} onChange={change} />}
+        characters={
+          <Characters characters={profile.characters}>
+            <Link className="button" to="/characters">
+              {copy.atHome.manage}
+            </Link>
+          </Characters>
+        }
         side={
           <>
             <Preferences profile={profile} onChange={change} />

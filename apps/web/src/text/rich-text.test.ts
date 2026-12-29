@@ -1,6 +1,6 @@
 import { MESSAGE_MAX } from '@app/shared';
 import { describe, expect, it } from 'vitest';
-import { messagesOf, readText } from './rich-text.js';
+import { messagesOf, passagesOf, readText } from './rich-text.js';
 
 describe('readText', () => {
   const plain = (text: string) => ({ text, strong: false });
@@ -42,6 +42,20 @@ describe('readText', () => {
       },
       { kind: 'paragraph', line: [plain('Fim.')] },
     ]);
+  });
+
+  it('keeps apart what gives something away', () => {
+    const [block] = readText('Um baú. ||Tem **ouro** e um [[Rato]].|| Abra.');
+    if (block?.kind !== 'paragraph') throw new Error('Not a paragraph.');
+    const passages = passagesOf(block.line);
+    expect(passages.map((passage) => passage.map(({ text }) => text).join(''))).toEqual([
+      'Um baú. ',
+      'Tem ouro e um Rato.',
+      ' Abra.',
+    ]);
+    expect(passages.map(([run]) => run!.spoiler !== undefined)).toEqual([false, true, false]);
+    expect(passages[1]).toContainEqual(expect.objectContaining({ text: 'ouro', strong: true }));
+    expect(readText('a || b')).toEqual([{ kind: 'paragraph', line: [plain('a || b')] }]);
   });
 
   it('leaves alone what is not closed', () => {

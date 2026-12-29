@@ -1,5 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { achievedWith, ACHIEVEMENT_CODES, type Achieved, type Stats } from '@app/shared';
+import { playsWith, runBy } from '../campaigns/access.js';
 import { DATABASE, type Database } from '../store/database.js';
 
 /** A longer pause at the tables starts another session. */
@@ -13,20 +14,25 @@ export class RecordStore {
 
   /** Everything, for the person; without what was secret, for the others. */
   async stats(userId: string, { secrets }: { readonly secrets: boolean }): Promise<Stats> {
-    const [roles, companions, characters, savedCharacters, maps, [said], faces] = await Promise.all(
-      [
-        this.db.campaignMember.groupBy({ by: ['role'], where: { userId }, _count: true }),
-        this.db.user.count({
+    const [asGm, asPlayer, companions, characters, savedCharacters, maps, [said], faces] =
+      await Promise.all([
+        this.db.campaign.count({ where: runBy(userId) }),
+        // Those the table keeps count only for who has a character there: the others may not
+        // even know of them.
+        this.db.campaign.count({
           where: {
-            id: { not: userId },
-            memberships: { some: { campaign: { members: { some: { userId } } } } },
+            table: { members: { some: { userId, role: 'player' } } },
+            OR: [{ playedAt: { isNot: null } }, { characters: { some: { ownerId: userId } } }],
           },
+        }),
+        this.db.user.count({
+          where: { id: { not: userId }, ...playsWith(userId) },
         }),
         this.db.character.count({ where: { ownerId: userId } }),
         this.db.savedCharacter.count({ where: { userId } }),
         secrets
           ? this.db.scene.count({
-              where: { campaign: { members: { some: { userId, role: 'gm' } } } },
+              where: { campaign: runBy(userId) },
             })
           : null,
         this.db.$queryRaw<{ rolls: number; spells: number; sessions: number }[]>`
@@ -58,14 +64,11 @@ export class RecordStore {
           ) AS "rolled"
           WHERE jsonb_array_length("faces") = 1
           GROUP BY 1`,
-      ],
-    );
-    const campaignsAs = (role: 'gm' | 'player') =>
-      roles.find((group) => group.role === role)?._count ?? 0;
+      ]);
     const timesOf = new Map(faces.map(({ face, times }) => [face, times]));
     return {
-      campaignsAsGm: campaignsAs('gm'),
-      campaignsAsPlayer: campaignsAs('player'),
+      campaignsAsGm: asGm,
+      campaignsAsPlayer: asPlayer,
       companions,
       sessions: said?.sessions ?? 0,
       characters,

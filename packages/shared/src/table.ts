@@ -10,14 +10,15 @@ import {
   type Token,
   type TokenMoved,
 } from './board.js';
-import type { Character, PartyMember, ShareMessage } from './character.js';
+import type { Character, Hero, PartyMember, ShareMessage } from './character.js';
 import type {
   CastMessage,
   ChatMessage,
-  ChatPage,
+  Chat,
   CheckMessage,
   RollMessage,
   SayMessage,
+  ThrownRoll,
 } from './chat.js';
 import type { Combat, CombatMessage } from './combat.js';
 import type { Creature } from './creature.js';
@@ -46,9 +47,11 @@ export interface TableMessages {
   /** Only to the game master. */
   readonly scenes: SceneList;
   /** The latest messages this person may read, sent once when they sit down. */
-  readonly chat: ChatPage;
+  readonly chat: Chat;
   /** Someone wrote or rolled. */
   readonly said: ChatMessage;
+  /** The same for a roll thrown by hand, in place of `said` and only to those who may read it. */
+  readonly thrown: ThrownRoll;
   /** What this person last asked for was not done. */
   readonly refused: ErrorCode;
   /** Every character this person may open. */
@@ -57,6 +60,8 @@ export interface TableMessages {
   readonly character: { readonly id: string; readonly character: Character | null };
   /** The characters of the players, by name, for everyone to share with. */
   readonly party: readonly PartyMember[];
+  /** The characters offered to the players, for everyone to choose from. */
+  readonly heroes: readonly Hero[];
   /** Every creature made for the campaign; only to the game master, like the next one. */
   readonly creatures: readonly Creature[];
   /** One creature changed; null when it is gone. */
@@ -96,6 +101,8 @@ export const TABLE_REQUESTS_PER_SECOND = 60;
 
 /** Closes the connection of someone who no longer has a place at the table. */
 export const TABLE_CLOSED = 4403;
+/** Someone's role changed: the client comes back and is seated again with the new one. */
+export const TABLE_ROLE_CHANGED = 4404;
 
 /** Asking for a place; a game master who comes back goes on with the scene they had. */
 export const SeatInput = ViewMessage;

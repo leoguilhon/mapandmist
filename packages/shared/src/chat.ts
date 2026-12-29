@@ -24,11 +24,43 @@ export const CHAT_PAGE = 50;
 export const Audience = z.union([z.enum(['everyone', 'gm']), z.uuid()]);
 export type Audience = z.infer<typeof Audience>;
 
+/** The chat has two sides: what everyone reads, and what is private. */
+export const CHAT_SIDES = ['everyone', 'private'] as const;
+export type ChatSide = (typeof CHAT_SIDES)[number];
+
+export function sideOf(to: Audience): ChatSide {
+  return to === 'everyone' ? 'everyone' : 'private';
+}
+
 export const SayMessage = z.strictObject({
   text: z.string().trim().min(1).max(MESSAGE_MAX),
   to: Audience,
 });
 export type SayMessage = z.infer<typeof SayMessage>;
+
+/** The fastest a hand lets go of dice, in dice widths, or about centimeters, per second. */
+export const THROW_SPEED_MAX = 45;
+/** The fastest a hand turns them around, in radians per second. */
+export const THROW_TWIST_MAX = 20;
+
+/**
+ * How dice left someone's hand, for everyone who may see the roll to watch them. It says how
+ * they move and nothing of what they show: the server rolls the numbers without looking at it.
+ */
+export const DiceThrow = z.strictObject({
+  /** Tells the dice of one hand apart, so that they do not all move alike. */
+  seed: z.int().min(0).max(0xffffffff),
+  /** Where, from the left and from the bottom of the table, each side of which counts as 1. */
+  x: z.number().min(0).max(1),
+  y: z.number().min(0).max(1),
+  /** How fast to the right and up. */
+  vx: z.number().min(-THROW_SPEED_MAX).max(THROW_SPEED_MAX),
+  vy: z.number().min(-THROW_SPEED_MAX).max(THROW_SPEED_MAX),
+  /** How far the hand had shaken them, and how fast its path was turning, in radians. */
+  turned: z.number().min(0).max(10_000),
+  twist: z.number().min(-THROW_TWIST_MAX).max(THROW_TWIST_MAX),
+});
+export type DiceThrow = z.infer<typeof DiceThrow>;
 
 /** A roll someone typed or put together. */
 export const RollMessage = z.strictObject({
@@ -42,6 +74,8 @@ export const RollMessage = z.strictObject({
   tokenId: z.uuid().nullable(),
   mode: z.enum(ROLL_MODES),
   to: Audience,
+  /** Left out when nobody threw anything. */
+  thrown: DiceThrow.optional(),
 });
 export type RollMessage = z.infer<typeof RollMessage>;
 
@@ -51,6 +85,7 @@ export const CheckMessage = z.strictObject({
   check: Check,
   mode: z.enum(ROLL_MODES),
   to: Audience,
+  thrown: DiceThrow.optional(),
 });
 export type CheckMessage = z.infer<typeof CheckMessage>;
 
@@ -166,9 +201,18 @@ export interface ChatMessage {
     | ShareContent;
 }
 
+/** A roll whose dice someone threw by hand. */
+export interface ThrownRoll {
+  readonly message: ChatMessage;
+  readonly thrown: DiceThrow;
+}
+
 /** Messages in the order they were sent. */
 export interface ChatPage {
   readonly messages: readonly ChatMessage[];
   /** Whether there are earlier ones. */
   readonly more: boolean;
 }
+
+/** Each side has its own history, so what is said to everyone does not bury the private one. */
+export type Chat = Readonly<Record<ChatSide, ChatPage>>;

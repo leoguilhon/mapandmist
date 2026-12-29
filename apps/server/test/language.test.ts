@@ -14,10 +14,10 @@ beforeAll(async () => {
 afterAll(() => api.close());
 
 it('lets each person at a table play in their own language', async () => {
-  const { gm, id, sceneId, seats } = await openTable(api, 'Bia');
+  const { gm, id, code, sceneId, seats } = await openTable(api, 'Bia');
   const [master] = seats as [(typeof seats)[number]];
   const kate = await api.person('Kate', 'en');
-  await api.join(kate, await api.invite(gm, id));
+  await api.join(kate, code);
   const player = await sit(api, kate, id);
   await vi.waitFor(() => expect(player.told.chat).toBeDefined());
 

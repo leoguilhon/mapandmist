@@ -17,10 +17,12 @@ export interface TableListener {
   readonly onScenes: (scenes: TableMessages['scenes']) => void;
   readonly onChat: (chat: TableMessages['chat']) => void;
   readonly onSaid: (message: TableMessages['said']) => void;
+  readonly onThrown: (roll: TableMessages['thrown']) => void;
   readonly onRefused: (code: TableMessages['refused']) => void;
   readonly onCharacters: (characters: TableMessages['characters']) => void;
   readonly onCharacter: (change: TableMessages['character']) => void;
   readonly onParty: (party: TableMessages['party']) => void;
+  readonly onHeroes: (heroes: TableMessages['heroes']) => void;
   readonly onCreatures: (creatures: TableMessages['creatures']) => void;
   readonly onCreature: (change: TableMessages['creature']) => void;
   readonly onItems: (items: TableMessages['items']) => void;
@@ -92,10 +94,12 @@ export function joinTable(campaignId: string, listener: TableListener): TableCon
     on('scenes', listener.onScenes);
     on('chat', listener.onChat);
     on('said', listener.onSaid);
+    on('thrown', listener.onThrown);
     on('refused', listener.onRefused);
     on('characters', listener.onCharacters);
     on('character', listener.onCharacter);
     on('party', listener.onParty);
+    on('heroes', listener.onHeroes);
     on('creatures', listener.onCreatures);
     on('creature', listener.onCreature);
     on('items', listener.onItems);

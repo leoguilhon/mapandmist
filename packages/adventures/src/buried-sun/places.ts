@@ -1,0 +1,33 @@
+import type { ReadyPage } from '../ready-campaign.js';
+
+/** Where the pages with a pin are on the maps. */
+export const PLACES = {
+  inn: { scene: 'caravanserai', at: [14, 7.4] },
+  thirsty: { scene: 'caravanserai', at: [12.2, 12.2] },
+  jackals: { scene: 'caravanserai', at: [15, 18.2] },
+  well: { scene: 'caravanserai', at: [31.4, 9.4] },
+  confession: { scene: 'caravanserai', at: [20.6, 9.6] },
+  mouth: { scene: 'rope-canyon', at: [4.6, 8.4] },
+  market: { scene: 'rope-canyon', at: [16.4, 3.4] },
+  larder: { scene: 'rope-canyon', at: [16.2, 16] },
+  plank: { scene: 'rope-canyon', at: [23.2, 5.6] },
+  rhea: { scene: 'rope-canyon', at: [30.2, 7.2] },
+  storm: { scene: 'rope-canyon', at: [29.6, 17.4] },
+  avenue: { scene: 'sunken-city', at: [8.2, 15.4] },
+  shop: { scene: 'sunken-city', at: [8.2, 8] },
+  gnolls: { scene: 'sunken-city', at: [17.6, 11.2] },
+  baths: { scene: 'sunken-city', at: [25.2, 8.9] },
+  kings: { scene: 'sunken-city', at: [26, 19] },
+  keeper: { scene: 'observatory', at: [6, 9.6] },
+  hours: { scene: 'observatory', at: [20.4, 10] },
+  library: { scene: 'observatory', at: [26, 12] },
+  lens: { scene: 'observatory', at: [16, 14.4] },
+  door: { scene: 'noon-stair', at: [3.8, 9.8] },
+  corridor: { scene: 'noon-stair', at: [9.8, 12] },
+  servants: { scene: 'noon-stair', at: [17, 9.6] },
+  clock: { scene: 'noon-stair', at: [15, 4.6] },
+  gifts: { scene: 'noon-stair', at: [17, 19.4] },
+  feast: { scene: 'noon-stair', at: [25.8, 12] },
+  shore: { scene: 'drained-lake', at: [6.6, 11] },
+  offer: { scene: 'drained-lake', at: [19.2, 12] },
+} satisfies Readonly<Record<string, ReadyPage['place']>>;

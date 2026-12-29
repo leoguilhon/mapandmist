@@ -14,7 +14,7 @@ const text = copy.bringing;
 
 interface BringDialogProps {
   readonly campaign: CampaignDetail;
-  readonly onBrought: (characterId: string) => void;
+  readonly onBrought: (characterId: string) => Promise<void> | void;
   readonly onClose: () => void;
 }
 
@@ -31,7 +31,7 @@ export function BringDialog({ campaign, onBrought, onClose }: BringDialogProps) 
             .map((character) => ({
               ...{ character, campaignId: campaign.id, isGameMaster: campaign.role === 'gm' },
               name: character.name,
-              detail: `${describe(character)} · ${character.campaignName}`,
+              detail: [describe(character), character.campaignName].filter(Boolean).join(' · '),
               picture: <Face {...character} />,
             })),
     [result, campaign.id, campaign.role],
@@ -53,7 +53,7 @@ export function BringDialog({ campaign, onBrought, onClose }: BringDialogProps) 
           <div className="form">
             <p>{text.noCharacters}</p>
             <div className="form-actions">
-              <Link className="button" to="/profile">
+              <Link className="button" to="/characters">
                 {text.openProfile}
               </Link>
             </div>

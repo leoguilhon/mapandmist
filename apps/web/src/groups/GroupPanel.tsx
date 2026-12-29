@@ -1,4 +1,4 @@
-import type { CampaignDetail, CampaignMember } from '@app/shared';
+import type { CampaignMember, TableDetail } from '@app/shared';
 import { LogOut, UserMinus } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
@@ -8,21 +8,23 @@ import { copy } from '../copy.js';
 import { Avatar } from '../profile/Avatar.js';
 import type { TablePresence } from '../table/use-table.js';
 import { ConfirmDialog } from '../ui/ConfirmDialog.js';
+import { KeepCopy } from './KeepCopy.js';
 
 const text = copy.group;
 
 interface GroupPanelProps {
-  readonly campaign: CampaignDetail;
+  readonly table: TableDetail;
   readonly presence: TablePresence;
   readonly onChanged: () => void;
 }
 
-/** Everyone in the campaign and who has it open now. */
-export function GroupPanel({ campaign, presence, onChanged }: GroupPanelProps) {
+/** Everyone at the table and who is there now. */
+export function GroupPanel({ table, presence, onChanged }: GroupPanelProps) {
   const account = useAccount();
   const navigate = useNavigate();
   const [removing, setRemoving] = useState<CampaignMember>();
   const [leaving, setLeaving] = useState(false);
+  const [keepCopy, setKeepCopy] = useState(true);
   const { online, reconnecting } = presence;
 
   return (
@@ -35,7 +37,7 @@ export function GroupPanel({ campaign, presence, onChanged }: GroupPanelProps) {
         </p>
       </header>
       <ul className="members">
-        {campaign.members.map((member) => {
+        {table.members.map((member) => {
           const isOnline = online?.has(member.userId) ?? false;
           return (
             <li key={member.userId} className={isOnline ? 'member member-online' : 'member'}>
@@ -52,27 +54,30 @@ export function GroupPanel({ campaign, presence, onChanged }: GroupPanelProps) {
                 </span>
                 <span className="member-facts">
                   <span className={`role role-${member.role}`}>{copy.roles[member.role]}</span>
+                  {member.userId === table.ownerId && <span>{text.owner}</span>}
                   {online && (
                     <span className="member-status">{isOnline ? text.online : text.offline}</span>
                   )}
                 </span>
               </span>
-              {campaign.role === 'gm' && member.role === 'player' && (
-                <button
-                  type="button"
-                  className="icon-button"
-                  aria-label={text.remove(member.displayName)}
-                  title={text.remove(member.displayName)}
-                  onClick={() => setRemoving(member)}
-                >
-                  <UserMinus aria-hidden />
-                </button>
-              )}
+              {(table.role === 'gm' || table.isOwner) &&
+                member.role === 'player' &&
+                member.userId !== table.ownerId && (
+                  <button
+                    type="button"
+                    className="icon-button"
+                    aria-label={text.remove(member.displayName)}
+                    title={text.remove(member.displayName)}
+                    onClick={() => setRemoving(member)}
+                  >
+                    <UserMinus aria-hidden />
+                  </button>
+                )}
             </li>
           );
         })}
       </ul>
-      {campaign.role === 'player' && (
+      {!table.isOwner && (
         <button type="button" className="button" onClick={() => setLeaving(true)}>
           <LogOut aria-hidden />
           {text.leave}
@@ -85,7 +90,7 @@ export function GroupPanel({ campaign, presence, onChanged }: GroupPanelProps) {
           confirm={copy.memberRemoval.confirm}
           onClose={() => setRemoving(undefined)}
           onConfirm={async () => {
-            await api.removeMember(campaign.id, removing.userId);
+            await api.removeMember(table.id, removing.userId);
             setRemoving(undefined);
             onChanged();
           }}
@@ -93,15 +98,17 @@ export function GroupPanel({ campaign, presence, onChanged }: GroupPanelProps) {
       )}
       {leaving && (
         <ConfirmDialog
-          title={copy.leaving.title(campaign.name)}
-          body={copy.leaving.body}
+          title={copy.leaving.title(table.name)}
+          body={table.role === 'gm' ? copy.leaving.gameMaster : copy.leaving.body[table.access]}
           confirm={copy.leaving.confirm}
           onClose={() => setLeaving(false)}
           onConfirm={async () => {
-            await api.removeMember(campaign.id, account.id);
+            await api.removeMember(table.id, account.id, table.mayKeepCopy && keepCopy);
             await navigate('/', { replace: true });
           }}
-        />
+        >
+          {table.mayKeepCopy && <KeepCopy checked={keepCopy} onChange={setKeepCopy} />}
+        </ConfirmDialog>
       )}
     </section>
   );

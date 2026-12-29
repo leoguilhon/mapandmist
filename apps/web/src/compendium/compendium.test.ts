@@ -109,6 +109,20 @@ describe('links', () => {
     expect(opener([], [])('Goblin')).toBeUndefined();
   });
 
+  it('open a chapter at its first page, unless a page has that name', () => {
+    opened.length = 0;
+    const [cellar, mill, camel] = [
+      { ...page, id: 'cellar', title: 'The door', chapter: 'Camel' },
+      { ...page, id: 'mill', title: 'The mill', chapter: 'The Cellar' },
+      { ...page, id: 'below', title: 'Below', chapter: 'The Cellar' },
+    ];
+    const openerOf = opener([cellar, mill, camel], SRD_MONSTERS.en);
+    openerOf('the cellar')?.();
+    openerOf('Camel')?.();
+    opener([cellar, page], SRD_MONSTERS.en)('Camel')?.();
+    expect(opened).toEqual(['mill', 'cellar', 'page']);
+  });
+
   it('open what a text calls by the name in the other language', () => {
     opened.length = 0;
     opener([], SRD_MONSTERS.en)('Carniçal')?.();

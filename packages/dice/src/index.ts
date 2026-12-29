@@ -5,6 +5,11 @@ export const SIDES_MAX = 1000;
 export const NUMBER_MAX = 9999;
 const TERMS_MAX = 20;
 
+/** The dice people have in their hands; a d100 is a pair of d10. */
+export const THROWN_SIDES: readonly number[] = [4, 6, 8, 10, 12, 20, 100];
+/** How many of them, with a d100 as two, still fit in a hand and on a small screen. */
+export const THROWN_MAX = 12;
+
 export interface DiceTerm {
   readonly kind: 'dice';
   readonly sign: 1 | -1;
@@ -147,6 +152,28 @@ function keptOf(values: readonly number[], keep: DiceTerm['keep']): Set<number> 
   const direction = keep.which === 'highest' ? -1 : 1;
   order.sort((a, b) => direction * (values[a]! - values[b]!));
   return new Set(order.slice(0, keep.count));
+}
+
+/** The sides of every die of a formula, in the order they are rolled. */
+export function diceOf(formula: Formula): readonly number[] {
+  return formula.flatMap((term) =>
+    term.kind === 'dice' ? Array.from({ length: term.count }, () => term.sides) : [],
+  );
+}
+
+/** Every die of a roll with its number, in the order they were rolled. */
+export function rolledDice({
+  terms,
+}: Pick<RollResult, 'terms'>): readonly (RolledDie & { readonly sides: number })[] {
+  return terms.flatMap((term) =>
+    term.kind === 'dice' ? term.dice.map((die) => ({ ...die, sides: term.sides })) : [],
+  );
+}
+
+/** Whether these dice can be thrown by hand. */
+export function canThrow(sides: readonly number[]): boolean {
+  const solids = sides.reduce((count, one) => count + (one === 100 ? 2 : 1), 0);
+  return solids > 0 && solids <= THROWN_MAX && sides.every((one) => THROWN_SIDES.includes(one));
 }
 
 /** What the die shows when a roll has exactly one d20 that counts. */

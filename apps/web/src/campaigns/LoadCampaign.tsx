@@ -1,7 +1,7 @@
 import type { CampaignDetail } from '@app/shared';
 import { ArrowLeft } from 'lucide-react';
-import { useCallback, type ReactNode } from 'react';
-import { Link, useParams } from 'react-router';
+import { useCallback, useRef, type ReactNode } from 'react';
+import { Link, useNavigate, useParams } from 'react-router';
 import { api, ApiError, errorText } from '../api.js';
 import { copy } from '../copy.js';
 import { LoadError, Loading } from '../ui/Notice.js';
@@ -16,23 +16,37 @@ export interface LoadedCampaign {
   readonly onRefresh: () => void;
 }
 
+const isMissing = (error: unknown) => error instanceof ApiError && error.code === 'not-found';
+
 /** Loads the campaign of the page's address, and says so when there is none. */
 export function LoadCampaign({ children }: { children: (loaded: LoadedCampaign) => ReactNode }) {
   const { id = '' } = useParams();
-  const { result, retry, refresh, replace } = useLoad(useCallback(() => api.campaign(id), [id]));
+  const navigate = useNavigate();
+  const tableId = useRef<string>(undefined);
+  const load = useCallback(async () => {
+    try {
+      const campaign = await api.campaign(id);
+      tableId.current = campaign.table?.id;
+      return campaign;
+    } catch (error) {
+      // The table went on to something else: the lobby tells what.
+      if (isMissing(error) && tableId.current) {
+        await navigate(`/tables/${tableId.current}`, { replace: true });
+      }
+      throw error;
+    }
+  }, [id, navigate]);
+  const { result, retry, refresh, replace } = useLoad(load);
 
   if (result.state === 'ready') {
     return children({ campaign: result.data, onChange: replace, onRefresh: refresh });
   }
-  const missing =
-    result.state === 'failed' &&
-    result.error instanceof ApiError &&
-    result.error.code === 'not-found';
+  const missing = result.state === 'failed' && isMissing(result.error);
   return (
     <main className="page">
       <Link className="back-link" to="/">
         <ArrowLeft aria-hidden />
-        {text.back}
+        {copy.tables.back}
       </Link>
       {result.state === 'loading' && <Loading />}
       {missing && (

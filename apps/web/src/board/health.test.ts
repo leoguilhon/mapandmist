@@ -8,6 +8,7 @@ const KIRA: Character = {
   id: 'kira',
   name: 'Kira',
   ownerId: null,
+  offered: false,
   sheet,
   state: { ...newState(sheet), hitPoints: 5 },
   portrait: null,

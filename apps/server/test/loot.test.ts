@@ -206,6 +206,29 @@ describe('taking an item', () => {
     expect(carried()).toHaveLength(1);
   });
 
+  it('may be more, fewer or noted otherwise until someone takes it', async () => {
+    const { bia, master, player, kira, act, place, seen, take, carried, refusal, addToken } =
+      await table();
+    const torches = await place({ item: 'torch', quantity: 3, note: '' });
+    const { name } = await seen(master, torches);
+    expect(name).toMatch(/ × 3$/);
+    const stack = { quantity: 12, note: 'úmidas' };
+    expect(await refusal('PUT', `/tokens/${torches}/stack`, stack, bia)).toBe('game-master-only');
+    const none = { ...stack, quantity: 0 };
+    expect(await refusal('PUT', `/tokens/${torches}/stack`, none)).toBe('invalid-request');
+    const goblin = await addToken();
+    expect(await refusal('PUT', `/tokens/${goblin}/stack`, stack)).toBe('invalid-request');
+
+    await act('PUT', `/tokens/${torches}/stack`, stack);
+    const renamed = name.replace('3', '12');
+    await vi.waitFor(async () => expect((await seen(master, torches)).name).toBe(renamed));
+    await vi.waitFor(async () => expect((await seen(player, torches)).name).toBe(renamed));
+    // What is noted about it is only for who takes it.
+    expect(JSON.stringify(player.told.board)).not.toContain('úmidas');
+    take(player, torches, kira);
+    await vi.waitFor(() => expect(carried()).toMatchObject([{ item: 'torch', ...stack }]));
+  });
+
   it('brings along the coins that lie with it', async () => {
     const { bia, master, player, other, kira, act, place, setCoins, seen, take, refusal } =
       await table();

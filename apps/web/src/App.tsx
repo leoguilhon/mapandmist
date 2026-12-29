@@ -8,7 +8,11 @@ import { TopBar } from './account/TopBar.js';
 import { api, ApiError, errorText, onSessionEnd } from './api.js';
 import { AdventuresPage } from './campaigns/AdventuresPage.js';
 import { CampaignsPage } from './campaigns/CampaignsPage.js';
+import { CharactersPage } from './characters/CharactersPage.js';
+import { GalleryPage } from './characters/GalleryPage.js';
 import { copy } from './copy.js';
+import { PublicTablesPage } from './groups/PublicTablesPage.js';
+import { TablesPage } from './groups/TablesPage.js';
 import { inLanguageOf, switchLanguage } from './language.js';
 import { InvitePage } from './invites/InvitePage.js';
 import { PersonPage } from './profile/PersonPage.js';
@@ -16,15 +20,25 @@ import { ProfilePage } from './profile/ProfilePage.js';
 import { LoadError, Loading } from './ui/Notice.js';
 import { useLoad } from './ui/use-load.js';
 
-/** Loaded when first opened: it brings the live table's connection along. */
 const CampaignPage = lazy(async () => {
   const { CampaignPage } = await import('./campaigns/CampaignPage.js');
   return { default: CampaignPage };
 });
-/** Brings the map's drawing library along. */
+/** Loaded when first opened: it brings the live table's connection along. */
+const LobbyPage = lazy(async () => {
+  const { LobbyPage } = await import('./groups/LobbyPage.js');
+  return { default: LobbyPage };
+});
+/** The game itself. Brings the map's drawing library along. */
 const TablePage = lazy(async () => {
   const { TablePage } = await import('./board/TablePage.js');
   return { default: TablePage };
+});
+
+/** With every item and spell of the rules. */
+const HomeCharacterPage = lazy(async () => {
+  const { HomeCharacterPage } = await import('./characters/HomeCharacterPage.js');
+  return { default: HomeCharacterPage };
 });
 
 /** The signed-in account, or null; being signed out is an answer, not a failure. */
@@ -104,14 +118,20 @@ function SignedIn({ account, onChange, onSignedOut }: SignedInProps) {
       <Suspense fallback={<Loading />}>
         <Routes>
           <Route element={topbar}>
-            <Route path="/" element={<CampaignsPage />} />
+            <Route path="/" element={<TablesPage />} />
+            <Route path="/tables/:id" element={<LobbyPage />} />
+            <Route path="/find" element={<PublicTablesPage />} />
+            <Route path="/campaigns" element={<CampaignsPage />} />
             <Route path="/adventures" element={<AdventuresPage />} />
+            <Route path="/characters" element={<CharactersPage />} />
+            <Route path="/characters/:id" element={<HomeCharacterPage />} />
+            <Route path="/gallery" element={<GalleryPage />} />
             <Route path="/profile" element={<ProfilePage />} />
             <Route path="/people/:id" element={<PersonPage />} />
             <Route path="/campaigns/:id" element={<CampaignPage />} />
             <Route path="/invite/:code" element={<InvitePage />} />
           </Route>
-          {/* The table takes the whole screen. */}
+          {/* The game takes the whole screen. */}
           <Route path="/campaigns/:id/table" element={<TablePage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

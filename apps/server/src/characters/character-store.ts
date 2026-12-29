@@ -2,10 +2,12 @@ import { Inject, Injectable } from '@nestjs/common';
 import { addCoins, CharacterState, Sheet, splitCoins, withoutCoins, type Purse } from '@app/dnd5e';
 import {
   Crop,
+  heroOf,
   type CampaignRole,
   type Character,
   type CoinShare,
   type ErrorCode,
+  type Hero,
   type PartyMember,
   type Portrait,
 } from '@app/shared';
@@ -30,6 +32,7 @@ export function characterOf(row: CharacterRow): Character {
     id: row.id,
     name: row.name,
     ownerId: row.ownerId,
+    offered: row.offered,
     sheet: Sheet.parse(row.sheet),
     state: CharacterState.parse(row.state),
     portrait: portraitOf(row),
@@ -81,6 +84,15 @@ export class CharacterStore {
   ): Promise<Character | undefined> {
     const row = await db.character.findFirst({ where: { id, campaignId } });
     return row ? characterOf(row) : undefined;
+  }
+
+  /** The characters players may choose from, taken or not, which everyone knows about. */
+  async heroes(campaignId: string): Promise<Hero[]> {
+    const rows = await this.db.character.findMany({
+      where: { campaignId, offered: true },
+      orderBy: [{ createdAt: 'asc' }, { name: 'asc' }, { id: 'asc' }],
+    });
+    return rows.map((row) => heroOf(characterOf(row)));
   }
 
   /** The characters of the players, which everyone knows about. */

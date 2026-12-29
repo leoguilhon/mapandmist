@@ -430,6 +430,23 @@ fieldset legend {
   color: var(--token);
 }
 
+/* The two ways to start, each with what it does. */
+.ready-ways {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.75rem;
+  margin-block: 0.75rem;
+}
+
+.ready-ways li {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
 .dialog:has(.ready-details) {
   width: min(48rem, calc(100vw - 2rem));
 }
@@ -458,11 +475,13 @@ fieldset legend {
   object-fit: cover;
 }
 
+/* The long campaigns number their chapters in the titles themselves. */
 .ready-chapters {
   display: grid;
   gap: 0.2rem;
   margin: 0;
-  padding-left: 1.3rem;
+  padding: 0;
+  list-style: none;
 }
 
 .ready-details .form-actions {
@@ -555,7 +574,8 @@ fieldset legend {
   margin-top: 2rem;
 }
 
-.campaign-side {
+.campaign-side,
+.lobby-main {
   display: grid;
   align-content: start;
   gap: 2.5rem;
@@ -1045,6 +1065,12 @@ fieldset legend {
   border-radius: var(--radius);
 }
 
+.cover-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
 .dialog:has(.campaign-form) {
   width: min(56rem, calc(100vw - 2rem));
 }
@@ -1525,12 +1551,23 @@ fieldset legend {
   border-color: var(--token);
 }
 
-.scene img {
+.scene-map {
   width: 100%;
   aspect-ratio: 16 / 9;
   border-radius: 6px;
   background: var(--raised);
+  overflow: hidden;
+}
+
+.scene-map img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
+}
+
+.scene-map.is-blurred img {
+  filter: blur(14px);
+  transform: scale(1.2);
 }
 
 .scene-name {
@@ -1630,6 +1667,99 @@ fieldset legend {
   color: var(--token-ink);
 }
 
+/* The dice roll over the part of the map that nothing covers; only what can be taken gets clicks. */
+.dice-layer {
+  position: absolute;
+  --covered: 0rem;
+  inset: 0 var(--chat) 0 min(var(--covered), 100% - var(--chat) - 22rem);
+  pointer-events: none;
+}
+
+.table-with-panel .dice-layer {
+  --covered: 30.5rem;
+}
+
+.table-with-panel:has(.table-panel-page) .dice-layer {
+  --covered: 32.5rem;
+}
+
+.dice-layer canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.dice-hand {
+  position: absolute;
+  bottom: var(--hand-bottom);
+  left: 50%;
+  width: var(--hand-width);
+  height: var(--hand-height);
+  padding: 0;
+  transform: translate(-50%, 50%);
+  border: 0;
+  border-radius: 24px;
+  background: none;
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.dice-hand:active {
+  cursor: grabbing;
+}
+
+.dice-bar {
+  position: absolute;
+  /* Above the dice, as long as there is room for it. */
+  bottom: min(var(--hand-bottom, 46%) + var(--hand-height, 0rem) / 2 + 0.5rem, 100% - 12.4rem);
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  width: max-content;
+  max-width: min(24rem, 100% - 2 * var(--edge));
+  padding: 0.7rem 0.9rem;
+  transform: translateX(-50%);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 6px 24px rgb(4 6 8 / 55%);
+  text-align: center;
+  pointer-events: auto;
+}
+
+.dice-bar p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.dice-bar p:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem 0.5rem;
+  font-size: 1rem;
+}
+
+.dice-bar svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.dice-bar > div {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* Nothing in the way of the dice while they are in the hand. */
+.dice-layer[data-held] .dice-bar {
+  visibility: hidden;
+}
+
 .fog-bar {
   position: absolute;
   bottom: var(--edge);
@@ -1697,6 +1827,11 @@ fieldset legend {
 
 .table-panel-wide {
   --panel: 25rem;
+}
+
+.scene-order {
+  display: flex;
+  justify-content: end;
 }
 
 .scene-adjust {
@@ -1870,8 +2005,21 @@ input.combatant-initiative::-webkit-inner-spin-button {
 
 .chat {
   display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
   min-height: 0;
+}
+
+.chat-sides {
+  margin: 0.25rem 1rem 0.5rem;
+}
+
+.chat-sides svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.chat-sides .badge {
+  position: static;
 }
 
 /* Laid out from the bottom: it opens at the latest message and stays there. */
@@ -2060,7 +2208,16 @@ s.die {
   font: inherit;
 }
 
+.roll-options .roll-option-wide {
+  grid-column: span 3;
+}
+
 /* Anything but the usual stands out, so nobody forgets it. */
+.roll-options .roll-option-only {
+  color: var(--moss);
+  font-weight: 600;
+}
+
 .roll-options .roll-option-set,
 .bestiary-filter .roll-option-set,
 .skill-field .roll-option-set {
@@ -2104,13 +2261,14 @@ s.die {
   color: var(--muted);
 }
 
-/* The last message while the chat is closed; over the sheet it was rolled from. */
+/* The last message while the chat is closed, over the sheet it was rolled from; or beside
+   the chat, when that is open at its other side. */
 .table-toast {
   position: absolute;
-  right: var(--edge);
+  right: calc(var(--chat) + var(--edge));
   bottom: var(--edge);
   z-index: 1;
-  width: min(23rem, calc(100% - 2 * var(--edge)));
+  width: min(23rem, calc(100% - var(--chat) - 2 * var(--edge)));
   padding: 0.75rem 1rem;
   color: inherit;
   text-align: left;
@@ -2140,6 +2298,12 @@ s.die {
   font-size: 0.8rem;
   font-weight: 700;
   line-height: 1.25rem;
+}
+
+/* Open at one side of the chat, with something new on the other. */
+[aria-pressed='true'] > .badge {
+  background: var(--token-ink);
+  color: var(--token);
 }
 
 /* Character sheets */
@@ -2505,6 +2669,12 @@ s.die {
   margin-top: 0.2em;
 }
 
+.stack-fields {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
 .stat-facts {
   display: grid;
   gap: 0.35rem;
@@ -2603,6 +2773,25 @@ s.die {
   --panel: 27rem;
 }
 
+.page-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.6rem;
+}
+
+.page-link select {
+  flex: 1 1 14rem;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--field-line);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--text);
+  font: inherit;
+}
+
 .chapter {
   display: flex;
   align-items: center;
@@ -2687,6 +2876,25 @@ s.die {
   line-height: 1.75;
 }
 
+.spoiler {
+  border-radius: 6px;
+  background: var(--raised);
+  color: transparent;
+  text-shadow: 0 0 0.75em var(--muted);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  cursor: pointer;
+  user-select: none;
+}
+
+.revealed:focus {
+  outline: none;
+}
+
+.spoiler:hover {
+  background: var(--line);
+}
+
 .page-text strong {
   font-weight: 700;
 }
@@ -2734,6 +2942,14 @@ s.die {
 
 .text-link:hover {
   color: var(--text);
+}
+
+/* Opens nothing: the game master wrote a name that nothing has. */
+.text-link-missing {
+  text-decoration: underline wavy var(--danger);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  cursor: help;
 }
 
 .page-turn {
@@ -2898,10 +3114,149 @@ s.die {
   margin-top: 0.75rem;
 }
 
-.long-rest {
-  justify-self: start;
-  margin: -0.6rem 0 -0.4rem -0.6rem;
-  padding-inline: 0.6rem;
+.sheet-growth {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.sheet-growth .button {
+  min-height: 2.5rem;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.95rem;
+}
+
+.level-up fieldset {
+  min-width: 0;
+}
+
+.level-choices {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.level-feature {
+  align-items: start;
+}
+
+.level-feature-text {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.level-path {
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+
+.level-changes {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.level-changes h3 {
+  font-size: 1.05rem;
+}
+
+.level-changes ul {
+  display: grid;
+  gap: 0.2rem;
+  padding-left: 1.2rem;
+  list-style: disc;
+}
+
+.picks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: 0.9rem;
+}
+
+.dialog:has(.picks) {
+  width: min(64rem, calc(100vw - 1.5rem));
+  max-width: none;
+}
+
+.pick {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--raised);
+}
+
+.pick-picture {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--field-line);
+}
+
+.pick-picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.pick-picture svg {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+
+.pick-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.8rem 0.9rem 0.9rem;
+}
+
+.pick-body .button {
+  margin-top: auto;
+}
+
+.pick-looks {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+  font-size: 0.92rem;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+.pick-taken .pick-picture {
+  opacity: 0.45;
+}
+
+.pick-owner {
+  margin-top: auto;
+  color: var(--muted);
+}
+
+.pick-others {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.pick-list {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.pick-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.pick-list .character-row {
+  flex: 1;
+}
+
+.pick-free {
+  color: var(--moss);
 }
 
 .sheet-note {
@@ -3265,6 +3620,11 @@ section > .sheet-note {
     left: var(--edge);
   }
 
+  /* Below its sides, and off what is being written. */
+  .table-with-chat .table-toast {
+    inset: 12rem calc(var(--edge) + 0.6rem) auto;
+  }
+
   /* Two fingers do the same. */
   .table-zoom .icon-button:not(:last-child) {
     display: none;
@@ -3291,13 +3651,18 @@ section > .sheet-note {
     display: none;
   }
 
+  /* The dice need the whole screen there, also what a panel covers. */
+  .table .dice-layer {
+    inset: 0;
+  }
+
   .token-hint {
     display: none;
   }
 
   /* Up to eight tools share one row. */
   .table-tools .icon-button {
-    width: min(2.75rem, calc((100vw - 3.2rem) / 8));
+    width: min(2.75rem, calc((100vw - 3.4rem) / 9));
   }
 
   .fog-bar {
@@ -3340,5 +3705,422 @@ section > .sheet-note {
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
+  }
+}
+
+.character-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.4rem;
+}
+
+.character-tabs a[aria-current='page'] {
+  border-color: var(--accent);
+  background: var(--raised);
+  color: var(--accent);
+}
+
+.gallery-search {
+  max-width: 24rem;
+  margin-bottom: 1.4rem;
+}
+
+.gallery-section + .gallery-section {
+  margin-top: 2.2rem;
+}
+
+.gallery-section > h2 {
+  margin-bottom: 0.3rem;
+}
+
+.gallery-section > .picks {
+  margin-top: 1rem;
+}
+
+.gallery-by {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.home-character {
+  max-width: 46rem;
+}
+
+.home-character-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.home-sheet {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding: 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+/* The numbers are there to read: dice are for the table. */
+.sheet-home :is(.roll-row, .ability, .save, .attacks button, .slot):disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.sheet-home .cast {
+  display: none;
+}
+
+.dialog:has(.creation) {
+  width: min(60rem, calc(100vw - 1.5rem));
+  max-width: none;
+}
+
+.creation {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.creation > *,
+.creation fieldset {
+  min-width: 0;
+}
+
+.creation-path {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.creation-path li {
+  flex: 1 0 auto;
+}
+
+.creation-path button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.3rem 0.4rem;
+  border: 0;
+  border-bottom: 2px solid var(--line);
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.creation-path button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.creation-path [aria-current='step'] {
+  border-color: var(--accent);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.creation-number {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--raised);
+  font-size: 0.85rem;
+}
+
+.creation-title {
+  font-size: 1.4rem;
+  outline: none;
+}
+
+.creation-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 0.7rem;
+}
+
+.creation-cards button {
+  display: flex;
+  gap: 0.8rem;
+  width: 100%;
+  height: 100%;
+  padding: 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--raised);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.creation-cards button:hover {
+  border-color: var(--accent);
+}
+
+.creation-cards [aria-pressed='true'] {
+  border-color: var(--token);
+}
+
+.creation-cards img {
+  width: 5rem;
+  height: 5rem;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.creation-card-text {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: 0.2rem;
+  font-size: 0.93rem;
+}
+
+.creation-card-text strong {
+  font-size: 1.05rem;
+}
+
+.creation-badge {
+  justify-self: start;
+  color: var(--moss);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+label .creation-badge {
+  margin-left: 0.5rem;
+}
+
+.creation-points {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 1rem;
+}
+
+.creation-scores {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+  gap: 0.6rem;
+}
+
+.creation-scores li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 0.8rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  background: var(--raised);
+}
+
+.creation-score-name {
+  display: grid;
+  grid-row: span 2;
+  font-size: 0.92rem;
+}
+
+.creation-score-name strong {
+  font-size: 1.05rem;
+}
+
+.creation-stepper {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.creation-total {
+  display: grid;
+  min-width: 2.6rem;
+  text-align: center;
+}
+
+.creation-total strong {
+  font-size: 1.45rem;
+  line-height: 1.1;
+}
+
+.creation-total span {
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+
+.creation-bonus {
+  min-height: 1.2rem;
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.creation-reset {
+  justify-self: start;
+}
+
+.creation-count {
+  margin-left: 0.4rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.creation-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+  gap: 0.5rem 1rem;
+  margin-top: 0.6rem;
+}
+
+.creation-options-long {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+}
+
+.creation-options-long .check {
+  align-items: start;
+}
+
+.creation-about {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 0.9rem;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.creation-kits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.8rem;
+}
+
+.creation-kits label {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+  padding: 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.creation-kits input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.creation-kits label:has(:checked) {
+  border-color: var(--token);
+  background: var(--raised);
+}
+
+.creation-kits label:has(:focus-visible) {
+  outline: 2px solid var(--token);
+  outline-offset: 3px;
+}
+
+.creation-kits li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.2rem;
+}
+
+.creation-kits li > img,
+.creation-kits li > span {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 6px;
+}
+
+.creation-named {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.7rem;
+}
+
+.creation-named .field {
+  flex: 1 1 14rem;
+}
+
+.creation-summary {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  background: var(--raised);
+}
+
+.creation-summary dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 2rem;
+}
+
+.creation-summary dl > div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.creation-summary dt {
+  color: var(--muted);
+}
+
+.creation-summary dd {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+/* The way on stays in sight, however long the step is. */
+.creation-actions {
+  position: sticky;
+  bottom: calc(-1 * clamp(1.25rem, 4vw, 2rem));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 0 clamp(1rem, 3vw, 1.4rem);
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.creation-actions .button-primary {
+  margin-left: auto;
+}
+
+@media (max-width: 60rem) {
+  .creation-path li {
+    flex: 1;
+  }
+
+  .creation-path button {
+    padding-inline: 0.1rem;
+  }
+
+  .creation-name {
+    display: none;
+  }
+}
+
+@media (max-width: 40rem) {
+  /* Back and next share the line under it. */
+  .creation-skip {
+    flex: 1 0 100%;
+    order: -1;
   }
 }

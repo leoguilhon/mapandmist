@@ -27,6 +27,7 @@ import {
 import { api } from '../api.js';
 import { copy } from '../copy.js';
 import { paintSymbol } from '../symbols/paint-symbol.js';
+import { isSurprise } from './player-view.js';
 import {
   boxBetween,
   fit,
@@ -190,6 +191,8 @@ export class BoardView {
   /** Areas drawn here that the server did not confirm yet. */
   private fogDrafts: FogArea[] = [];
   private turn: string | null = null;
+  /** The game master sees only what the players do, and the pins. */
+  private asPlayer = false;
   /** What is left of the hit points of each token, from 0 to 1. */
   private health: ReadonlyMap<string, number> = new Map();
 
@@ -293,7 +296,11 @@ export class BoardView {
 
   setBoard(board: Board | null): void {
     const sameScene = board?.scene.id === this.scene?.id;
-    const firstLook = !sameScene || !this.scene;
+    // Another picture of the same map may have another size.
+    const firstLook =
+      !sameScene ||
+      board?.scene.width !== this.scene?.width ||
+      board?.scene.height !== this.scene?.height;
     this.scene = board?.scene;
     this.draftGrid = sameScene ? this.draftGrid : undefined;
     this.fogDrafts = [];
@@ -383,6 +390,13 @@ export class BoardView {
     this.canMove = canMove;
     const held = this.gesture?.kind === 'drag' && this.pieces.get(this.gesture.tokenId);
     if (held && !canMove(held.token)) this.gesture = undefined;
+    this.requestFrame();
+  }
+
+  /** Keeps from the game master too what the fog covers and what is hidden. */
+  setAsPlayer(asPlayer: boolean): void {
+    this.asPlayer = asPlayer;
+    this.fog.alpha = asPlayer ? 1 : FOG_ALPHA;
     this.requestFrame();
   }
 
@@ -576,6 +590,10 @@ export class BoardView {
     this.layerOf(token).addChild(piece.body);
     this.names.addChild(piece.name);
     return piece;
+  }
+
+  private isKept({ token, target }: Piece): boolean {
+    return this.asPlayer && !!this.scene && isSurprise(this.scene, { ...token, ...target });
   }
 
   private layerOf(token: Token): Container {
@@ -780,6 +798,11 @@ export class BoardView {
 
   private drawPiece(piece: Piece, grid: Grid): void {
     const { token, body, name } = piece;
+    body.visible = !this.isKept(piece);
+    if (!body.visible) {
+      name.visible = false;
+      return;
+    }
     const { zoom } = this.camera;
     const isSelected = token.id === this.selected;
     const isTurn = token.id === this.turn;
@@ -1205,7 +1228,9 @@ export class BoardView {
     if (!grid) return [];
     const near: Token[] = [];
     const under = new Set<Token>();
-    for (const { token, shown } of this.pieces.values()) {
+    for (const piece of this.pieces.values()) {
+      if (this.isKept(piece)) continue;
+      const { token, shown } = piece;
       const middle = this.middleOf(shown, token);
       const radius = (token.size * grid.size * camera.zoom) / 2;
       const distance = Math.hypot(

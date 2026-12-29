@@ -26,7 +26,8 @@ interface SpellbookProps {
   readonly lastId: string | undefined;
   readonly onOpen: (id: string) => void;
   readonly onPrepare: (id: string, prepared: boolean) => void;
-  readonly onSlots: (level: number, used: number) => void;
+  /** Null where nothing is cast. */
+  readonly onSlots: ((level: number, used: number) => void) | null;
   readonly onFind: () => void;
   readonly onWrite: () => void;
 }
@@ -73,7 +74,7 @@ export function Spellbook({
               level={level}
               most={most}
               left={slotsLeft(sheet, state, level)}
-              onUsed={(used) => onSlots(level, used)}
+              onUsed={onSlots && ((used) => onSlots(level, used))}
             />
           ))}
         </ul>
@@ -116,7 +117,7 @@ interface SlotRowProps {
   readonly level: number;
   readonly most: number;
   readonly left: number;
-  readonly onUsed: (used: number) => void;
+  readonly onUsed: ((used: number) => void) | null;
 }
 
 /** The slots of a level as dots: a full one spends a slot, an empty one gives it back. */
@@ -135,7 +136,8 @@ function SlotRow({ level, most, left, onUsed }: SlotRowProps) {
             className={isLeft ? 'slot slot-left' : 'slot'}
             aria-label={label}
             title={label}
-            onClick={() => onUsed(most - left + (isLeft ? 1 : -1))}
+            disabled={!onUsed}
+            onClick={() => onUsed?.(most - left + (isLeft ? 1 : -1))}
           />
         );
       })}

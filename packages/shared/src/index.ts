@@ -9,6 +9,8 @@ export * from './creature.js';
 export * from './crop.js';
 export * from './errors.js';
 export * from './fog.js';
+export * from './group.js';
+export * from './home-character.js';
 export * from './invite.js';
 export * from './item.js';
 export * from './picture.js';

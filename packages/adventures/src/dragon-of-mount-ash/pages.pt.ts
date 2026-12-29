@@ -536,7 +536,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       - **O ovo.** Debaixo do ouro havia um lugar vazio, redondo e morno. Snik e os kobolds foram embora de noite, carregando algo com muito cuidado.
       - **O ouro de uma dúzia de vilas.** Agora todo mundo sabe com quem está. Um barão com papéis antigos diz que é dele.
       - **Quem ensinou o dragão.** Alguém mostrou a Asa-de-Brasa como escrever, e como cobrar tributo em vez de só queimar. A letra no couro é elegante.
-      - **Uma noite de descanso.** A uma semana dali, em Pedra-d’Água, um moinho está girando sem vento. É “O Moinho sem Vento”, a outra campanha pronta. Foi feita para o 1º nível, então dobre o número de inimigos.
+      - **Uma noite de descanso.** A uma semana dali, em Pedra-d’Água, um moinho está girando sem vento. É “O Moinho sem Vento”, outra campanha pronta. Foi feita para o 1º nível, então dobre o número de inimigos.
     `,
   },
 };

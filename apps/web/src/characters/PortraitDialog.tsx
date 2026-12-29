@@ -6,12 +6,13 @@ import { copy } from '../copy.js';
 import { CropDialog } from '../ui/CropDialog.js';
 import { Dialog } from '../ui/Dialog.js';
 import { useSubmit } from '../ui/use-submit.js';
+import type { CharacterCalls } from './calls.js';
 import { PortraitPicker } from './PortraitPicker.js';
 
 const text = copy.portrait;
 
 interface PortraitDialogProps {
-  readonly campaignId: string;
+  readonly calls: CharacterCalls;
   readonly character: Character;
   readonly onClose: () => void;
 }
@@ -20,8 +21,8 @@ interface PortraitDialogProps {
  * The whole portrait, and the ways to get another one. It closes with the face chosen,
  * which then shows on the sheet behind it.
  */
-export function PortraitDialog({ campaignId, character, onClose }: PortraitDialogProps) {
-  const { id, name, portrait } = character;
+export function PortraitDialog({ calls, character, onClose }: PortraitDialogProps) {
+  const { name, portrait } = character;
   const [isCutting, setIsCutting] = useState(false);
   const { busy, error, submit } = useSubmit();
 
@@ -45,7 +46,7 @@ export function PortraitDialog({ campaignId, character, onClose }: PortraitDialo
           disabled={busy || isCutting}
           hint={text.hint}
           onChoose={async (choice) => {
-            await api.setPortrait(campaignId, id, choice);
+            await calls.setPortrait(choice);
             onClose();
           }}
         >
@@ -59,7 +60,7 @@ export function PortraitDialog({ campaignId, character, onClose }: PortraitDialo
                 type="button"
                 className="button"
                 disabled={busy}
-                onClick={() => void submit(() => api.removePortrait(campaignId, id))}
+                onClick={() => void submit(() => calls.removePortrait())}
               >
                 <X aria-hidden />
                 {copy.pictures.remove}
@@ -79,7 +80,7 @@ export function PortraitDialog({ campaignId, character, onClose }: PortraitDialo
           start={portrait.crop}
           onClose={() => setIsCutting(false)}
           onDone={async (crop) => {
-            await api.cropPortrait(campaignId, id, crop);
+            await calls.cropPortrait(crop);
             onClose();
           }}
         />

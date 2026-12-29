@@ -4,16 +4,18 @@ import type {
   CampaignItem,
   Character,
   ChatMessage,
-  ChatPage,
+  Chat,
   Combat,
   Creature,
   ErrorCode,
+  Hero,
   PartyMember,
   Pictures,
   SceneList,
   StoryPage,
   TableMessages,
   TableSeat,
+  ThrownRoll,
   TokenMoved,
 } from '@app/shared';
 import { expect } from 'vitest';
@@ -53,14 +55,18 @@ interface Told {
   combat: Combat | null | undefined;
   scenes: SceneList | undefined;
   /** The latest messages when sitting down; undefined until they arrive. */
-  chat: ChatPage | undefined;
+  chat: Chat | undefined;
   said: ChatMessage[];
+  /** Rolls that came with the way their dice were thrown. */
+  thrown: ThrownRoll[];
   refused: ErrorCode[];
   characters: readonly Character[] | undefined;
   /** Every change of a single character. */
   sheets: TableMessages['character'][];
   /** The characters of the players; undefined until they arrive. */
   party: readonly PartyMember[] | undefined;
+  /** The characters to choose from; undefined until they arrive. */
+  heroes: readonly Hero[] | undefined;
   /** The creatures of the campaign; undefined for those who do not get them. */
   creatures: readonly Creature[] | undefined;
   /** Every change of a single creature. */
@@ -99,10 +105,12 @@ export async function sit(
     scenes: undefined,
     chat: undefined,
     said: [],
+    thrown: [],
     refused: [],
     characters: undefined,
     sheets: [],
     party: undefined,
+    heroes: undefined,
     creatures: undefined,
     creatureChanges: [],
     items: undefined,
@@ -122,12 +130,14 @@ export async function sit(
   room.onMessage('combat', (combat: Combat | null) => (told.combat = combat));
   room.onMessage('moved', (move: TokenMoved) => told.moves.push(move));
   room.onMessage('scenes', (scenes: SceneList) => (told.scenes = scenes));
-  room.onMessage('chat', (page: ChatPage) => (told.chat = page));
+  room.onMessage('chat', (chat: Chat) => (told.chat = chat));
   room.onMessage('said', (message: ChatMessage) => told.said.push(message));
+  room.onMessage('thrown', (roll: ThrownRoll) => told.thrown.push(roll));
   room.onMessage('refused', (code: ErrorCode) => told.refused.push(code));
   room.onMessage('characters', (list: Character[]) => (told.characters = list));
   room.onMessage('character', (change: TableMessages['character']) => told.sheets.push(change));
   room.onMessage('party', (party: PartyMember[]) => (told.party = party));
+  room.onMessage('heroes', (heroes: Hero[]) => (told.heroes = heroes));
   room.onMessage('creatures', (list: Creature[]) => (told.creatures = list));
   room.onMessage('creature', (change: TableMessages['creature']) =>
     told.creatureChanges.push(change),

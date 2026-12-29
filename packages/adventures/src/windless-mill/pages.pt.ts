@@ -298,7 +298,7 @@ export const PAGES: Readonly<Record<PageId, PageText>> = {
       - **A família Pires** guardava a chave. Ninguém em Pedra-d’Água se chama Pires há três gerações. Onde está a chave, e o que ela abre?
       - **A farinha viajou.** Dois sacos cinzentos foram vendidos na semana passada a um mercador que seguia para o litoral.
       - **A Sede aprendeu nomes.** Meses depois, alguém do grupo ouve uma voz conhecida saindo de um poço.
-      - **A estrada.** A uma semana de viagem fica Três Carvalhos, onde goblins andam roubando as carroças. É o começo de “O Dragão do Monte Cinza”, a outra campanha pronta, que também começa no 1º nível: quem já está no 2º pode pular o primeiro capítulo.
+      - **A estrada.** A uma semana de viagem fica Três Carvalhos, onde goblins andam roubando as carroças. É o começo de “O Dragão do Monte Cinza”, outra campanha pronta, que também começa no 1º nível: quem já está no 2º pode pular o primeiro capítulo.
     `,
   },
 };

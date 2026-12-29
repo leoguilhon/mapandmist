@@ -535,7 +535,7 @@ export const PAGES = {
       - **The egg.** Under the gold there was an empty place, round and warm. Snik and the kobolds left in the night, carrying something very carefully.
       - **The gold of a dozen villages.** Now everyone knows who has it. A baron with old papers says that it is his.
       - **The dragon’s teacher.** Someone showed Emberwing how to write, and how to ask for tribute instead of just burning. The handwriting on the leather is elegant.
-      - **A night of rest.** A week away, in Waterstone, a mill has been turning without wind. It is “The Windless Mill”, the other ready campaign. It was made for 1st level, so double the number of enemies.
+      - **A night of rest.** A week away, in Waterstone, a mill has been turning without wind. It is “The Windless Mill”, another ready campaign. It was made for 1st level, so double the number of enemies.
     `,
   },
 } satisfies Readonly<Record<string, PageText>>;

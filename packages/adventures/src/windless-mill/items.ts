@@ -56,7 +56,6 @@ export const ITEMS = inEachLanguage<readonly ReadyOwnItem[]>((say) => [
   },
   {
     id: 'cell-key',
-    basedOn: 'lock',
     item: {
       ...newItem(),
       name: say('Key to the Cell', 'Chave da Cela'),

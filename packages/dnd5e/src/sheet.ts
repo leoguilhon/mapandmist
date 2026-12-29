@@ -18,7 +18,7 @@ export const SPEED_MAX = 600;
 export const ATTACKS_MAX = 20;
 export const ATTACK_BONUS_MAX = 20;
 export const SHORT_TEXT_MAX = 40;
-export const NOTES_MAX = 4000;
+export const NOTES_MAX = 12_000;
 export const APPEARANCE_MAX = 1000;
 
 export const ShortText = z.string().trim().max(SHORT_TEXT_MAX);

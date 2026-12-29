@@ -2,11 +2,12 @@ import type { Server } from 'node:http';
 import { matchMaker } from '@colyseus/core';
 import { WebSocketTransport } from '@colyseus/ws-transport';
 import { Inject, Injectable, type OnModuleDestroy } from '@nestjs/common';
-import { TABLE_ROOM, type TableSeat } from '@app/shared';
+import { TABLE_ROLE_CHANGED, TABLE_ROOM, type TableSeat } from '@app/shared';
 import { AuthService } from '../auth/auth.service.js';
 import { languageOf } from '../auth/language-of.js';
 import { BoardStore } from '../boards/board-store.js';
 import { LootStore } from '../boards/loot-store.js';
+import { roleIn } from '../campaigns/access.js';
 import { CharacterStore } from '../characters/character-store.js';
 import { ChatStore } from '../chat/chat-store.js';
 import { CreatureStore } from '../creatures/creature-store.js';
@@ -43,14 +44,12 @@ export class TableRooms implements OnModuleDestroy {
       findMember: async (token, campaignId) => {
         const user = await this.auth.userForToken(token);
         if (!user) return undefined;
-        const membership = await this.db.campaignMember.findUnique({
-          where: { campaignId_userId: { campaignId, userId: user.id } },
-        });
-        if (!membership) return undefined;
+        const role = await roleIn(this.db, user.id, campaignId);
+        if (!role) return undefined;
         return {
           userId: user.id,
           name: user.displayName,
-          role: membership.role,
+          role,
           language: languageOf(user),
         };
       },
@@ -82,6 +81,11 @@ export class TableRooms implements OnModuleDestroy {
     if (!seat.processId) throw new Error('The seat has no server process.');
     const { name, roomId, sessionId, processId } = seat;
     return { name, roomId, sessionId, processId };
+  }
+
+  /** Whether the group of a campaign is there: its game master and a player. */
+  isLive(campaignId: string): boolean {
+    return openTable(campaignId)?.hasGroup() ?? false;
   }
 
   /** Everyone at the table asks for the campaign again. */
@@ -129,9 +133,14 @@ export class TableRooms implements OnModuleDestroy {
     openTable(campaignId)?.refreshPage(pageId);
   }
 
-  /** Disconnects someone who left the campaign. */
+  /** Disconnects someone the campaign is not open to anymore. */
   dismiss(campaignId: string, userId: string): void {
     openTable(campaignId)?.dismiss(userId);
+  }
+
+  /** Someone became or stopped being the game master: they connect again as what they are. */
+  reseat(campaignId: string, userId: string): void {
+    openTable(campaignId)?.dismiss(userId, TABLE_ROLE_CHANGED);
   }
 
   /** Disconnects everyone: the campaign no longer exists. */

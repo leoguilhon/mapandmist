@@ -8,9 +8,11 @@ import {
 } from '@app/dnd5e';
 import {
   areBeside,
+  sideOf,
   wholeMap,
   type Character,
   type CharacterInput,
+  type NewCharacterInput,
   type ChatMessage,
   type CombatMessage,
   type CreatedItem,
@@ -47,23 +49,28 @@ import {
   Swords,
   Trash2,
   Users,
+  VenetianMask,
   X,
 } from 'lucide-react';
-import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useEffectEvent, useRef, useState, type ReactNode } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { useAccount } from '../account/account-context.js';
 import { api, ApiError, errorText } from '../api.js';
 import { CreatureSheet } from '../bestiary/CreatureSheet.js';
 import { useBestiary } from '../bestiary/use-bestiary.js';
 import { BringDialog } from '../characters/BringDialog.js';
+import { callsInCampaign } from '../characters/calls.js';
 import { CharacterForm } from '../characters/CharacterForm.js';
 import { CharacterSheet, type SheetPart } from '../characters/CharacterSheet.js';
 import { CharactersPanel } from '../characters/CharactersPanel.js';
+import { mustChoose } from '../characters/heroes.js';
+import { HeroPicker } from '../characters/HeroPicker.js';
 import { DropDialog } from '../characters/DropDialog.js';
 import type { PortraitChoice } from '../characters/PortraitPicker.js';
 import { ShareDialog, type Sharer } from '../characters/ShareDialog.js';
 import { ChatPanel } from '../chat/ChatPanel.js';
 import { Message } from '../chat/Message.js';
+import { allUnread, useChatSides } from '../chat/use-chat-sides.js';
 import { useRolls } from '../chat/use-rolls.js';
 import { LoadCampaign, type LoadedCampaign } from '../campaigns/LoadCampaign.js';
 import { CombatPanel } from '../combat/CombatPanel.js';
@@ -71,6 +78,8 @@ import { TurnNotice } from '../combat/TurnNotice.js';
 import { CompendiumPanel } from '../compendium/CompendiumPanel.js';
 import { useBrowsing } from '../compendium/use-browsing.js';
 import { useCompendium } from '../compendium/use-compendium.js';
+import { DiceLayer, type DiceHandle } from '../dice/DiceLayer.js';
+import { useHand } from '../dice/use-hand.js';
 import { copy } from '../copy.js';
 import { Avatar } from '../profile/Avatar.js';
 import { pinsOf } from '../story/pages.js';
@@ -89,12 +98,16 @@ import { FogBar } from './FogBar.js';
 import { healthOf, inputOf } from './health.js';
 import { SceneSettings } from './SceneSettings.js';
 import { ScenesPanel, UploadMap } from './ScenesPanel.js';
+import { isSurprise, keepPlayerView, readPlayerView } from './player-view.js';
 import { ItemTokenSheet } from './ItemTokenSheet.js';
 import { TakerDialog } from './TakerDialog.js';
 import { lookOf, TokenDisc } from './TokenDisc.js';
 import { TokenForm, type PictureChange } from './TokenForm.js';
 import { TokensPanel } from './TokensPanel.js';
 
+const CreationDialog = lazy(() =>
+  import('../characters/CreationDialog.js').then((module) => ({ default: module.CreationDialog })),
+);
 const text = copy.board;
 
 /** Matches the layout of the table in the styles. */
@@ -146,12 +159,23 @@ type OpenDialog =
     }
   | { readonly kind: 'remove-scene' }
   | { readonly kind: 'end-combat' }
-  | { readonly kind: 'character'; readonly character: Character | undefined }
-  | { readonly kind: 'bring-character' }
+  | {
+      readonly kind: 'character';
+      /** A new one on the sheet with every field, instead of step by step. */
+      readonly byHand?: true;
+      readonly character: Character | undefined;
+      /** Whether the new one is who the person plays from now on. */
+      readonly plays?: boolean;
+    }
+  | { readonly kind: 'bring-character'; readonly plays?: boolean }
+  | { readonly kind: 'choose-hero' }
   | { readonly kind: 'remove-character'; readonly character: Character };
 
 export function TablePage() {
-  return <LoadCampaign>{(loaded) => <Table {...loaded} />}</LoadCampaign>;
+  // Someone who became or stopped being the game master starts again as what they are.
+  return (
+    <LoadCampaign>{(loaded) => <Table key={loaded.campaign.role} {...loaded} />}</LoadCampaign>
+  );
 }
 
 /** What another page may ask of the table when it opens it. */
@@ -169,9 +193,10 @@ function Table({ campaign, onRefresh }: LoadedCampaign) {
   const readsStory = isGameMaster && asked?.readStory === true;
   const [view] = useState(() => new BoardView());
   const mapRef = useRef<HTMLDivElement>(null);
+  const diceRef = useRef<DiceHandle>(null);
   const [chatOpen, setChatOpen] = useState(() => !smallScreen.matches);
-  const [draftMessage, setDraftMessage] = useState('');
-  const [unread, setUnread] = useState(0);
+  const sides = useChatSides(campaign);
+  const unread = allUnread(sides.unread);
   const [toast, setToast] = useState<ChatMessage>();
   const [refused, setRefused] = useState<string>();
   const table = useTable(campaign.id, {
@@ -180,25 +205,33 @@ function Table({ campaign, onRefresh }: LoadedCampaign) {
     onMoved: (move) => view.moveToken(move),
     onToken: ({ id, token }) => view.setToken(id, token),
     onSaid: (message) => {
-      if (chatOpen) return;
+      const side = sideOf(message.to);
+      if (chatOpen && side === sides.side) return;
       setToast(message);
-      if (message.authorId !== account.id) setUnread((count) => count + 1);
+      if (message.authorId !== account.id) sides.addUnread(side);
     },
-    onRefused: (code) => setRefused(copy.errors[code]),
+    onRefused: (code) => {
+      setRefused(copy.errors[code]);
+      diceRef.current?.forget();
+    },
   });
-  const rolls = useRolls(campaign, table.send);
   const bestiary = useBestiary(isGameMaster, table.creatures, table.pictures?.creatures);
   const compendium = useCompendium(table.items, table.pictures?.items);
+  const hand = useHand(useRolls(campaign, table.send), {
+    ...{ characters: table.characters, kitOf: compendium.kitOf },
+    ...{ draft: chatOpen ? sides.draft : '', onDraft: sides.setDraft, audience: sides.audience },
+  });
+  const { rolls } = hand;
   const browsing = useBrowsing(isGameMaster ? 'creatures' : 'items');
-  const { board, scenes, online, reconnecting, characters, party, story } = table;
+  const { board, scenes, online, reconnecting, characters, party, heroes, story } = table;
   const scene = board?.scene;
 
   const [panel, setPanel] = useState<Panel | undefined>(readsStory ? 'story' : undefined);
   const [dialog, setDialog] = useState<OpenDialog>();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [map, setMap] = useState<'loading' | 'ready' | 'failed'>('ready');
-  /** Changes to the scene on screen that are not saved yet. */
-  const [edited, setEdited] = useState<{ sceneId: string; input: SceneInput }>();
+  /** Changes to the scene on screen that are not saved yet, for the picture it has. */
+  const [edited, setEdited] = useState<{ imageId: string; input: SceneInput }>();
   const [aligning, setAligning] = useState(false);
   const [fogTool, setFogTool] = useState<FogTool>({ reveals: true, shape: 'rectangle' });
   const [fogOpen, setFogOpen] = useState(false);
@@ -215,6 +248,22 @@ function Table({ campaign, onRefresh }: LoadedCampaign) {
   /** The page of the story that is open: undefined for the first one, null for the list. */
   const [pageId, setPageId] = useState<string | null | undefined>(readsStory ? undefined : null);
   const [showPins, setShowPins] = useState(true);
+  /** For who plays alone: the map keeps its surprises from the game master too. */
+  const [asPlayer, setAsPlayer] = useState(() => isGameMaster && readPlayerView(campaign.id));
+  /**
+   * Without a group, whoever sees the map as a player is the only one who plays. Everyone who
+   * plays is asked who they are, until they choose or put it off.
+   */
+  const playsAlone = isGameMaster && campaign.table === null && asPlayer;
+  const [putOff, setPutOff] = useState(false);
+  /** Passages of the story they asked to see. */
+  const [revealed, setRevealed] = useState<ReadonlySet<string>>(new Set());
+  const asksHero =
+    dialog?.kind === 'choose-hero' ||
+    (!dialog &&
+      !putOff &&
+      (!isGameMaster || playsAlone) &&
+      mustChoose(account.id, characters, heroes));
   /** One after the other, so every one of a row of clicks counts. */
   const placements = useRef(Promise.resolve());
   const { busy, error, submit, clearError } = useSubmit();
@@ -246,7 +295,8 @@ function Table({ campaign, onRefresh }: LoadedCampaign) {
   const openPage = pageId === undefined ? story?.[0] : story?.find(({ id }) => id === pageId);
   const settingsOpen = panel === 'settings' && scene !== undefined;
   const draft: SceneInput | undefined =
-    scene && (edited?.sceneId === scene.id ? edited.input : { name: scene.name, grid: scene.grid });
+    scene &&
+    (edited?.imageId === scene.imageId ? edited.input : { name: scene.name, grid: scene.grid });
   const isShown = scene !== undefined && scene.id === scenes?.activeId;
   const isAligning = aligning && settingsOpen;
   const isFogging = fogOpen && isGameMaster && scene !== undefined;
@@ -262,7 +312,10 @@ function Table({ campaign, onRefresh }: LoadedCampaign) {
     onAligned: (grid) => {
       setAligning(false);
       if (scene && draft) {
-        setEdited({ sceneId: scene.id, input: { ...draft, grid: { ...draft.grid, ...grid } } });
+        setEdited({
+          imageId: scene.imageId,
+          input: { ...draft, grid: { ...draft.grid, ...grid } },
+        });
       }
     },
     onFog: (area) => changeFog((sceneId) => api.addFogArea(campaign.id, sceneId, area)),
@@ -307,6 +360,7 @@ function Table({ campaign, onRefresh }: LoadedCampaign) {
   useEffect(() => view.setDraftGrid(draftGrid), [view, draftGrid]);
   useEffect(() => view.setAligning(isAligning), [view, isAligning]);
   useEffect(() => view.setFogTool(activeFogTool), [view, activeFogTool]);
+  useEffect(() => view.setAsPlayer(asPlayer), [view, asPlayer]);
   useEffect(() => view.setTurn(combat?.turn ?? null), [view, combat?.turn]);
   // Asked for once: loading the table again starts as always.
   const navigate = useNavigate();
@@ -347,9 +401,9 @@ function Table({ campaign, onRefresh }: LoadedCampaign) {
     sheetPart === 'inventory';
 
   const closeDialog = () => setDialog(undefined);
-  function openChat(open: boolean) {
+  function openChat(open: boolean, side = sides.side) {
     setChatOpen(open);
-    setUnread(0);
+    sides.show(side);
     setToast(undefined);
     // There is room for one of them there.
     if (open && smallScreen.matches) openPanel(undefined);
@@ -368,6 +422,12 @@ function Table({ campaign, onRefresh }: LoadedCampaign) {
     if (open) setSelectedId(null);
     // It would cover the map being drawn on.
     if (open && smallScreen.matches) setChatOpen(false);
+  }
+
+  function seeAsPlayer(on: boolean) {
+    setAsPlayer(on);
+    keepPlayerView(campaign.id, on);
+    if (on) setSelectedId(null);
   }
 
   function changeFog(change: (sceneId: string) => Promise<void>) {
@@ -425,6 +485,8 @@ function Table({ campaign, onRefresh }: LoadedCampaign) {
     void submit(async () => {
       const { id } = await api.addScene(campaign.id, file);
       table.view(id);
+      // Without its size in the name, the grid is only a guess to be checked.
+      if (!/\d\s*[x×]\s*\d/i.test(file.name)) openPanel('settings');
     });
 
   async function saveToken(token: Token | undefined, input: TokenInput, picture: PictureChange) {
@@ -447,6 +509,7 @@ function Table({ campaign, onRefresh }: LoadedCampaign) {
     character: Character | undefined,
     input: CharacterInput,
     portrait: PortraitChoice | undefined,
+    plays = false,
   ) {
     if (character) await api.updateCharacter(campaign.id, character.id, input);
     else {
@@ -454,7 +517,29 @@ function Table({ campaign, onRefresh }: LoadedCampaign) {
       setOpenedId(id);
       // By now the character is there, even if its picture is refused.
       if (portrait) await api.setPortrait(campaign.id, id, portrait).catch(report);
+      if (plays) await playAs(id).catch(report);
     }
+    closeDialog();
+  }
+
+  async function makeCharacter(
+    input: NewCharacterInput,
+    portrait: PortraitChoice | undefined,
+    plays = false,
+  ) {
+    const { id } = await api.makeCharacter(campaign.id, input);
+    setOpenedId(id);
+    if (portrait) await api.setPortrait(campaign.id, id, portrait).catch(report);
+    if (plays) await playAs(id).catch(report);
+    closeDialog();
+  }
+
+  async function playAs(id: string) {
+    await api.playCharacter(campaign.id, id, { alone: playsAlone });
+    setOpenedId(id);
+    setPutOff(true);
+    // The story goes on beside the map; without one, the sheet is what they need next.
+    if (!isGameMaster && !smallScreen.matches) openPanel('characters');
     closeDialog();
   }
 
@@ -620,6 +705,7 @@ function Table({ campaign, onRefresh }: LoadedCampaign) {
   const sheetOf = (character: Character) => ({
     ...{ campaign, character, compendium, rolls, connected, openerOf },
     ...{ part: sheetPart, onPart: setSheetPart },
+    calls: callsInCampaign(campaign.id, character.id),
     onEdit: () => setDialog({ kind: 'character', character }),
     onHitPoints: (change: HitPointChange) => api.changeHitPoints(campaign.id, character.id, change),
     onChange: (change: CharacterChange) => changeCharacter(character.id, change),
@@ -641,6 +727,7 @@ function Table({ campaign, onRefresh }: LoadedCampaign) {
 
   const isFighting = combat?.combatants.some(({ tokenId }) => tokenId === selected?.id) ?? false;
   const { members } = campaign;
+  const backTo = campaign.table?.plays ? copy.tables.backTo(campaign.table.name) : campaign.name;
   const problem = error ?? refused;
   const classes = [
     'table',
@@ -660,9 +747,9 @@ function Table({ campaign, onRefresh }: LoadedCampaign) {
       <header className="table-bar">
         <Link
           className="icon-button"
-          to={`/campaigns/${campaign.id}`}
-          aria-label={campaign.name}
-          title={campaign.name}
+          to={campaign.table?.plays ? `/tables/${campaign.table.id}` : `/campaigns/${campaign.id}`}
+          aria-label={backTo}
+          title={backTo}
         >
           <ArrowLeft aria-hidden />
         </Link>
@@ -705,22 +792,36 @@ function Table({ campaign, onRefresh }: LoadedCampaign) {
           <TurnNotice board={board} isGameMaster={isGameMaster} connected={connected} onAct={act} />
         )}
         {/* During a fight in front of everyone, whose turn it is matters more. */}
-        {isGameMaster && scene && !isAligning && !activeFogTool && !(isShown && combat) && (
-          <p className={isShown ? 'table-notice table-notice-shown' : 'table-notice'}>
-            {isShown ? <Eye aria-hidden /> : <EyeOff aria-hidden />}
-            {isShown ? text.shown : text.private}
-            {!isShown && (
-              <button
-                type="button"
-                className="button button-primary"
-                disabled={busy}
-                onClick={() => void submit(() => api.showScene(campaign.id, scene.id))}
-              >
-                {text.show}
-              </button>
-            )}
+        {asPlayer && scene && !isAligning && !activeFogTool && (
+          <p className="table-notice">
+            <VenetianMask aria-hidden />
+            {text.asPlayer}
+            <button type="button" className="button" onClick={() => seeAsPlayer(false)}>
+              {text.asMaster}
+            </button>
           </p>
         )}
+        {isGameMaster &&
+          !asPlayer &&
+          scene &&
+          !isAligning &&
+          !activeFogTool &&
+          !(isShown && combat) && (
+            <p className={isShown ? 'table-notice table-notice-shown' : 'table-notice'}>
+              {isShown ? <Eye aria-hidden /> : <EyeOff aria-hidden />}
+              {isShown ? text.shown : text.private}
+              {!isShown && (
+                <button
+                  type="button"
+                  className="button button-primary"
+                  disabled={busy}
+                  onClick={() => void submit(() => api.showScene(campaign.id, scene.id))}
+                >
+                  {text.show}
+                </button>
+              )}
+            </p>
+          )}
         {problem && (
           <p className="table-notice form-error" role="alert">
             {problem}
@@ -774,6 +875,12 @@ function Table({ campaign, onRefresh }: LoadedCampaign) {
               label={copy.fog.title}
               pressed={isFogging}
               onClick={() => openFog(!isFogging)}
+            />
+            <ToolButton
+              icon={VenetianMask}
+              label={text.seeAsPlayer}
+              pressed={asPlayer}
+              onClick={() => seeAsPlayer(!asPlayer)}
             />
           </>
         )}
@@ -849,8 +956,12 @@ function Table({ campaign, onRefresh }: LoadedCampaign) {
           <ScenesPanel
             list={scenes}
             viewedId={scene?.id}
+            blurred={playsAlone}
             onView={table.view}
             onAdjust={() => openPanel('settings')}
+            onOrder={(sceneIds) => {
+              if (!busy) void submit(() => api.orderScenes(campaign.id, sceneIds));
+            }}
             uploading={busy}
             onUpload={upload}
           />
@@ -859,15 +970,16 @@ function Table({ campaign, onRefresh }: LoadedCampaign) {
       {settingsOpen && draft && !isAligning && (
         <TablePanel title={copy.sceneSettings.title} onClose={() => openPanel(undefined)}>
           <SceneSettings
-            key={scene.id}
+            key={scene.imageId}
             scene={scene}
             draft={draft}
-            onDraft={(input) => setEdited({ sceneId: scene.id, input })}
+            onDraft={(input) => setEdited({ imageId: scene.imageId, input })}
             onAlign={() => setAligning(true)}
             onSave={async (input) => {
               await api.updateScene(campaign.id, scene.id, input);
               openPanel(undefined);
             }}
+            onReplace={(file) => api.replaceMap(campaign.id, scene.id, file)}
             onRemove={() => setDialog({ kind: 'remove-scene' })}
           />
         </TablePanel>
@@ -875,7 +987,9 @@ function Table({ campaign, onRefresh }: LoadedCampaign) {
       {panel === 'tokens' && board && (
         <TablePanel title={copy.tokens.title} onClose={() => openPanel(undefined)}>
           <TokensPanel
-            tokens={board.tokens.filter(({ insideId }) => insideId === null)}
+            tokens={board.tokens.filter(
+              (token) => token.insideId === null && !(asPlayer && isSurprise(board.scene, token)),
+            )}
             selectedId={selected?.id}
             onSelect={findToken}
             onCreate={isGameMaster ? () => editToken(undefined) : undefined}
@@ -920,6 +1034,11 @@ function Table({ campaign, onRefresh }: LoadedCampaign) {
               onOpen={setOpenedId}
               onCreate={() => setDialog({ kind: 'character', character: undefined })}
               onBring={() => setDialog({ kind: 'bring-character' })}
+              onChoose={
+                playsAlone || (!isGameMaster && heroes && heroes.length > 0)
+                  ? () => setDialog({ kind: 'choose-hero' })
+                  : undefined
+              }
             />
           )}
         </TablePanel>
@@ -971,6 +1090,14 @@ function Table({ campaign, onRefresh }: LoadedCampaign) {
           onClose={() => openPanel(undefined)}
         >
           <StoryPanel
+            spoilers={
+              playsAlone
+                ? {
+                    revealed,
+                    onReveal: (written) => setRevealed((before) => new Set(before).add(written)),
+                  }
+                : undefined
+            }
             campaignId={campaign.id}
             story={story}
             openPage={openPage}
@@ -990,6 +1117,7 @@ function Table({ campaign, onRefresh }: LoadedCampaign) {
             rolls={rolls}
             onSay={(message) => table.send('say', { text: message, to: 'everyone' })}
             connected={connected}
+            marksMissing={bestiary.monsters !== undefined && compendium.srd !== undefined}
           />
         </TablePanel>
       )}
@@ -1013,6 +1141,7 @@ function Table({ campaign, onRefresh }: LoadedCampaign) {
               token={selected}
               stack={selectedStack}
               item={selectedItem}
+              onStack={(input) => api.setTokenStack(campaign.id, selected.id, input)}
               onCoins={(coins) => api.setTokenCoins(campaign.id, selected.id, coins)}
               connected={connected}
               openerOf={openerOf}
@@ -1081,17 +1210,31 @@ function Table({ campaign, onRefresh }: LoadedCampaign) {
             chat={table.chat}
             findSpell={compendium.findSpell}
             loadEarlier={table.loadEarlier}
-            rolls={rolls}
+            rolls={{
+              ...rolls,
+              // The dice that were written lie on the table already.
+              roll: (roll) =>
+                hand.isDraft ? (diceRef.current?.throwForMe() ?? false) : rolls.roll(roll),
+            }}
             connected={connected}
-            draft={draftMessage}
-            onDraft={setDraftMessage}
+            sides={{
+              ...sides,
+              show: (side) => {
+                sides.show(side);
+                setToast(undefined);
+              },
+            }}
           />
         </TablePanel>
       )}
 
       <div role="status">
-        {toast && !chatOpen && (
-          <button type="button" className="table-toast" onClick={() => openChat(true)}>
+        {toast && (
+          <button
+            type="button"
+            className="table-toast"
+            onClick={() => openChat(true, sideOf(toast.to))}
+          >
             <Message message={toast} members={members} />
           </button>
         )}
@@ -1272,6 +1415,19 @@ function Table({ campaign, onRefresh }: LoadedCampaign) {
           </div>
         )}
 
+      <DiceLayer
+        ref={diceRef}
+        rolling={table.rolling}
+        watches={rolls.choice.dice !== 'off'}
+        onSettled={table.settle}
+        hand={hand.hand}
+        takesFocus={!hand.isDraft}
+        covered={smallScreen.matches && (panel !== undefined || chatOpen)}
+        connected={connected}
+        onThrow={hand.throwHand}
+        onPutAway={hand.putAway}
+      />
+
       {dialog?.kind === 'take' && (
         <TakerDialog
           itemName={dialog.token.name}
@@ -1358,15 +1514,42 @@ function Table({ campaign, onRefresh }: LoadedCampaign) {
           }}
         />
       )}
-      {dialog?.kind === 'character' && (
+      {dialog?.kind === 'character' && !dialog.character && !dialog.byHand && (
+        <Suspense>
+          <CreationDialog
+            campaign={campaign}
+            onCreate={(input, portrait) => makeCharacter(input, portrait, dialog.plays)}
+            onByHand={() => setDialog({ ...dialog, byHand: true })}
+            onClose={closeDialog}
+          />
+        </Suspense>
+      )}
+      {dialog?.kind === 'character' && (dialog.character || dialog.byHand) && (
         <CharacterForm
           campaign={campaign}
           character={dialog.character}
           onClose={closeDialog}
-          onSave={(input, portrait) => saveCharacter(dialog.character, input, portrait)}
+          onSave={(input, portrait) =>
+            saveCharacter(dialog.character, input, portrait, dialog.plays)
+          }
           onRemove={() => {
             const { character } = dialog;
             if (character) setDialog({ kind: 'remove-character', character });
+          }}
+        />
+      )}
+      {asksHero && heroes && characters && (
+        <HeroPicker
+          campaign={campaign}
+          heroes={heroes}
+          characters={characters}
+          alone={playsAlone}
+          onPlay={playAs}
+          onCreate={() => setDialog({ kind: 'character', character: undefined, plays: true })}
+          onBring={() => setDialog({ kind: 'bring-character', plays: true })}
+          onClose={() => {
+            setPutOff(true);
+            closeDialog();
           }}
         />
       )}
@@ -1374,8 +1557,9 @@ function Table({ campaign, onRefresh }: LoadedCampaign) {
         <BringDialog
           campaign={campaign}
           onClose={closeDialog}
-          onBrought={(id) => {
+          onBrought={async (id) => {
             setOpenedId(id);
+            if (dialog.plays) await playAs(id).catch(report);
             closeDialog();
           }}
         />

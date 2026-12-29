@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, MapPin, MapPinOff, MapPinPlus, Pencil } from 'lu
 import { useEffect, useRef } from 'react';
 import { copy } from '../copy.js';
 import { ToolButton } from '../ui/ToolButton.js';
-import { RichText } from '../text/RichText.js';
+import { RichText, type Spoilers } from '../text/RichText.js';
 
 const text = copy.story;
 
@@ -25,6 +25,9 @@ interface PageViewProps {
   readonly onRoll: (formula: Formula) => void;
   readonly onSay: (message: string) => boolean;
   readonly connected: boolean;
+  /** Whether everything a link can open is here, to tell which open nothing. */
+  readonly marksMissing: boolean;
+  readonly spoilers: Spoilers | undefined;
 }
 
 /** One page of the story, to read at the table. */

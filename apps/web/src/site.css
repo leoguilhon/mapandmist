@@ -421,7 +421,7 @@ body:not(:has(.table)) {
   gap: 0.35rem;
 }
 
-.campaign-card h3 {
+.campaign-card :is(h2, h3) {
   font-size: 1.35rem;
 }
 
@@ -480,6 +480,114 @@ body:not(:has(.table)) {
   color: var(--moss);
 }
 
+/* The public tables */
+
+.find-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 12rem 12rem auto;
+  align-items: end;
+  gap: 1rem 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.find-filters .check {
+  min-height: 2.9rem;
+}
+
+.find-more {
+  display: flex;
+  margin: 2rem auto 0;
+}
+
+.fact-live {
+  color: var(--online);
+  font-weight: 600;
+}
+
+.public-master {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+/* Requests to join, and the notices about them */
+
+.way-in {
+  display: grid;
+  justify-items: start;
+  gap: 0.9rem;
+  width: min(100%, 30rem);
+}
+
+.way-in .field {
+  width: 100%;
+}
+
+.requests {
+  display: grid;
+  gap: 1rem;
+}
+
+.requests li {
+  display: grid;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.request-person {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.request-person a {
+  color: inherit;
+}
+
+.request-message {
+  color: var(--muted);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.notices {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgb(24 31 35 / 80%);
+}
+
+.notices h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.notices h2 svg {
+  color: var(--lantern);
+}
+
+.notices li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.notices li p {
+  overflow-wrap: anywhere;
+}
+
 /* A campaign and an invitation */
 
 .hero,
@@ -500,8 +608,35 @@ body:not(:has(.table)) {
   background: rgb(24 31 35 / 80%);
 }
 
-.campaign-side {
+.campaign-side,
+.lobby-main {
   gap: 1.25rem;
+}
+
+/* A picture for a cover: the one a campaign has, or the one of an empty table. */
+img.cover-map {
+  object-fit: cover;
+}
+
+.kept {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.kept li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.kept a {
+  color: inherit;
+  font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 .campaign-columns {
@@ -555,6 +690,22 @@ body:not(:has(.table)) {
   }
 
   .campaign-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 60rem) {
+  .find-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .find-filters > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 40rem) {
+  .find-filters {
     grid-template-columns: minmax(0, 1fr);
   }
 }

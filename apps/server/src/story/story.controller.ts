@@ -1,5 +1,11 @@
 import { Body, Controller, Delete, HttpCode, Inject, Post, Put, UseGuards } from '@nestjs/common';
-import { StoryOrderInput, StoryPageInput, StoryPlaceInput, type CreatedItem } from '@app/shared';
+import {
+  ChapterNameInput,
+  StoryOrderInput,
+  StoryPageInput,
+  StoryPlaceInput,
+  type CreatedItem,
+} from '@app/shared';
 import { CurrentUser, SessionGuard } from '../auth/session.guard.js';
 import { CampaignsService } from '../campaigns/campaigns.service.js';
 import type { User } from '../generated/prisma/client.js';
@@ -35,6 +41,17 @@ export class StoryController {
   ): Promise<void> {
     await this.campaigns.requireGameMaster(user.id, id);
     await this.story.reorder(id, parseBody(StoryOrderInput, body).pageIds);
+  }
+
+  @Put('chapter')
+  @HttpCode(204)
+  async renameChapter(
+    @CurrentUser() user: User,
+    @IdParam('id') id: string,
+    @Body() body: unknown,
+  ): Promise<void> {
+    await this.campaigns.requireGameMaster(user.id, id);
+    await this.story.renameChapter(id, parseBody(ChapterNameInput, body));
   }
 
   @Put(':pageId')

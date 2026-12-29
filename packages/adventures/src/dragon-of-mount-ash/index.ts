@@ -51,13 +51,13 @@ export const DRAGON_OF_MOUNT_ASH = inEachLanguage<ReadyCampaign>((say, language)
       ],
       treasure: [
         // What Bertha keeps under the counter, one for each.
-        { ...healing(say), at: [11, 5], hidden: true },
-        { ...healing(say), at: [11, 6], hidden: true },
-        { ...healing(say), at: [11, 7], hidden: true },
-        { ...healing(say), at: [11, 8], hidden: true },
+        { ...healing(say), at: [11.1, 5], size: 0.5, hidden: true },
+        { ...healing(say), at: [11.1, 5.7], size: 0.5, hidden: true },
+        { ...healing(say), at: [11.1, 6.4], size: 0.5, hidden: true },
+        { ...healing(say), at: [11.1, 7.1], size: 0.5, hidden: true },
         // What Sister Helen brings to their table.
-        { item: 'holy-water', at: [5, 11], quantity: 2, hidden: true },
-        { item: 'red-scale', at: [27, 14] },
+        { item: 'holy-water', at: [5.1, 11.35], size: 0.5, quantity: 2, hidden: true },
+        { item: 'red-scale', at: [27.3, 14.5], size: 0.5 },
       ],
     },
     {
@@ -89,21 +89,22 @@ export const DRAGON_OF_MOUNT_ASH = inEachLanguage<ReadyCampaign>((say, language)
         { creature: 'goblin', name: say('Flea', 'Pulga'), at: [21, 18] },
         { creature: 'king-grolk', at: [29, 6] },
         { creature: 'bugbear', name: say('Thump', 'Tranco'), at: [28, 8] },
-        { creature: 'goblin', at: [30, 10] },
+        { creature: 'goblin', at: [29, 10] },
       ],
       treasure: [
-        { item: 'old-boot', at: [16, 7], gold: 34 },
-        { item: 'silver-mirror', at: [18, 4], hidden: true },
-        { item: 'wedding-dress', at: [22, 10] },
+        { item: 'old-boot', at: [16.1, 7.05], size: 0.5, gold: 34 },
+        { item: 'silver-mirror', at: [18.25, 4], size: 0.5, hidden: true },
+        { item: 'wedding-dress', at: [21.5, 10.05] },
         // On the shoulders of the king.
         {
           item: 'cloak-of-protection',
           name: say('Fur cape', 'Capa de pele'),
-          at: [28, 6],
+          at: [28.25, 6.25],
+          size: 0.5,
           hidden: true,
         },
         {
-          ...{ item: 'chest', at: [31, 9], gold: 85 },
+          ...{ item: 'chest', at: [30.7, 9.1], gold: 85 },
           inside: [healing(say), { item: 'mountain-map' }],
         },
       ],
@@ -131,14 +132,14 @@ export const DRAGON_OF_MOUNT_ASH = inEachLanguage<ReadyCampaign>((say, language)
       ],
       treasure: [
         // In the closed coffins.
-        { item: 'pouch', at: [18, 9], gold: 20, hidden: true },
-        { item: 'pouch', at: [9, 15], gold: 20, hidden: true },
+        { item: 'pouch', at: [17.95, 9.35], size: 0.5, gold: 20, hidden: true },
+        { item: 'pouch', at: [9.5, 15.15], size: 0.5, gold: 20, hidden: true },
         // On the body of the tomb robber.
-        { item: 'pouch', at: [10, 21], gold: 60, hidden: true },
-        { ...healing(say), at: [11, 21], hidden: true },
-        { item: 'robbers-page', at: [11, 22] },
-        { item: 'aldrics-sword', at: [27, 12] },
-        { item: 'three-oaks-shield', at: [28, 12], hidden: true },
+        { item: 'pouch', at: [10.25, 21.3], size: 0.5, gold: 60, hidden: true },
+        { ...healing(say), at: [11, 21.2], size: 0.5, hidden: true },
+        { item: 'robbers-page', at: [11.25, 22.2], size: 0.5 },
+        { item: 'aldrics-sword', at: [26.6, 12] },
+        { item: 'three-oaks-shield', at: [27.75, 12.25], size: 0.5, hidden: true },
       ],
     },
     {
@@ -173,12 +174,18 @@ export const DRAGON_OF_MOUNT_ASH = inEachLanguage<ReadyCampaign>((say, language)
       ],
       treasure: [
         // In the tents.
-        { item: 'pouch', at: [12, 3], gold: 48, hidden: true },
-        { item: 'dice-set', note: say('Made of bone', 'De osso'), at: [15, 2], hidden: true },
-        { item: 'potion-of-climbing', at: [18, 4], hidden: true },
+        { item: 'pouch', at: [12.15, 3.75], size: 0.5, gold: 48, hidden: true },
+        {
+          item: 'dice-set',
+          note: say('Made of bone', 'De osso'),
+          at: [14.95, 2.75],
+          size: 0.5,
+          hidden: true,
+        },
+        { item: 'potion-of-climbing', at: [18.35, 4.15], size: 0.5, hidden: true },
         // The tribute, ready to go up.
         {
-          ...{ item: 'chest', at: [23, 2], gold: 640 },
+          ...{ item: 'chest', at: [23.2, 1.6], gold: 640 },
           inside: [
             { item: 'tribute-silver' },
             healing(say),
@@ -211,7 +218,7 @@ export const DRAGON_OF_MOUNT_ASH = inEachLanguage<ReadyCampaign>((say, language)
       treasure: [
         // In plain sight, under the dragon.
         {
-          ...{ item: 'chest', at: [30, 8], open: true, gold: 3000 },
+          ...{ item: 'chest', at: [29.7, 8.1], open: true, gold: 3000 },
           name: say('The dragon’s gold', 'O ouro do dragão'),
           inside: [
             { item: 'hoard-jewels' },
@@ -221,7 +228,7 @@ export const DRAGON_OF_MOUNT_ASH = inEachLanguage<ReadyCampaign>((say, language)
             { item: 'wand-of-magic-missiles', hidden: true },
           ],
         },
-        { item: 'chapel-bell', at: [28, 13] },
+        { item: 'chapel-bell', at: [28.3, 12.7] },
       ],
     },
   ],

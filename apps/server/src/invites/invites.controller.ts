@@ -1,5 +1,5 @@
 import { Controller, Get, HttpCode, Inject, Param, Post, UseGuards } from '@nestjs/common';
-import type { InvitePreview, JoinedCampaign } from '@app/shared';
+import type { InvitePreview, JoinedTable } from '@app/shared';
 import { CurrentUser, SessionGuard } from '../auth/session.guard.js';
 import type { User } from '../generated/prisma/client.js';
 import { InvitesService } from './invites.service.js';
@@ -18,7 +18,7 @@ export class InvitesController {
   @Post('join')
   @HttpCode(200)
   @UseGuards(SessionGuard)
-  join(@CurrentUser() user: User, @Param('code') code: string): Promise<JoinedCampaign> {
+  join(@CurrentUser() user: User, @Param('code') code: string): Promise<JoinedTable> {
     return this.invites.join(user.id, code);
   }
 }

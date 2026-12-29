@@ -7,6 +7,7 @@ import {
   Inject,
   Post,
   Put,
+  Req,
   UseGuards,
 } from '@nestjs/common';
 import {
@@ -16,10 +17,12 @@ import {
   type CampaignSummary,
   type TableSeat,
 } from '@app/shared';
+import type { Request } from 'express';
 import { CurrentUser, SessionGuard } from '../auth/session.guard.js';
 import type { User } from '../generated/prisma/client.js';
 import { parseBody } from '../http/errors.js';
 import { IdParam } from '../http/params.js';
+import { readUpload } from '../images/read-upload.js';
 import { TableRooms } from '../tables/table-rooms.js';
 import { CampaignsService } from './campaigns.service.js';
 
@@ -57,30 +60,26 @@ export class CampaignsController {
     return this.campaigns.update(user.id, id, parseBody(CampaignInput, body));
   }
 
+  @Put(':id/cover')
+  async setCover(
+    @CurrentUser() user: User,
+    @CampaignId() id: string,
+    @Req() request: Request,
+  ): Promise<CampaignDetail> {
+    await this.campaigns.requireGameMaster(user.id, id);
+    return this.campaigns.setCover(user.id, id, await readUpload(request));
+  }
+
+  @Delete(':id/cover')
+  async removeCover(@CurrentUser() user: User, @CampaignId() id: string): Promise<CampaignDetail> {
+    await this.campaigns.requireGameMaster(user.id, id);
+    return this.campaigns.removeCover(user.id, id);
+  }
+
   @Delete(':id')
   @HttpCode(204)
   remove(@CurrentUser() user: User, @CampaignId() id: string): Promise<void> {
     return this.campaigns.remove(user.id, id);
-  }
-
-  @Post(':id/invite')
-  createInvite(@CurrentUser() user: User, @CampaignId() id: string): Promise<CampaignDetail> {
-    return this.campaigns.createInvite(user.id, id);
-  }
-
-  @Delete(':id/invite')
-  removeInvite(@CurrentUser() user: User, @CampaignId() id: string): Promise<CampaignDetail> {
-    return this.campaigns.removeInvite(user.id, id);
-  }
-
-  @Delete(':id/members/:memberId')
-  @HttpCode(204)
-  removeMember(
-    @CurrentUser() user: User,
-    @CampaignId() id: string,
-    @IdParam('memberId') memberId: string,
-  ): Promise<void> {
-    return this.campaigns.removeMember(user.id, id, memberId);
   }
 
   /** A place at the campaign's live table, to connect to over WebSocket. */

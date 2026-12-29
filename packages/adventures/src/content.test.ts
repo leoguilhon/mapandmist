@@ -24,7 +24,15 @@ import {
 } from '@app/shared';
 import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
-import { READY_CAMPAIGNS, type ReadyLoot, type ReadyScene } from './index.js';
+import { READY_CAMPAIGNS, readyCharacters, type ReadyLoot, type ReadyScene } from './index.js';
+
+it('tells every ready character apart by their look', () => {
+  const [english, ...others] = LANGUAGES.map((language) =>
+    readyCharacters(language).map(({ look }) => look),
+  );
+  expect(new Set(english).size).toBe(english!.length);
+  for (const looks of others) expect(looks).toEqual(english);
+});
 
 const mapOf = (campaign: string, scene: string) =>
   new URL(`../maps/${campaign}/${scene}.webp`, import.meta.url);
@@ -35,6 +43,21 @@ const everythingIn = ({ treasure }: ReadyScene): readonly ReadyLoot[] =>
 
 /** Without what differs from one language to another. */
 const untold = ({ name: _name, note: _note, ...same }: ReadyLoot) => same;
+
+/** What each ready character should have with what they wear. */
+const ARMOR_CLASSES: Readonly<Record<string, number>> = {
+  ...{ 'human-fighter': 19, 'dwarf-cleric': 18, 'halfling-rogue': 14, 'elf-wizard': 13 },
+  ...{
+    'human-barbarian': 14,
+    'halfling-cleric': 18,
+    'dwarf-ranger': 16,
+    'tiefling-sorcerer': 15,
+  },
+  ...{ 'half-orc-paladin': 18, 'elf-druid': 16, 'halfling-ranger': 14, 'tiefling-bard': 13 },
+  ...{ 'dragonborn-fighter': 16, 'human-cleric': 18, 'gnome-rogue': 13, 'half-elf-wizard': 12 },
+  ...{ 'half-orc-fighter': 18, 'gnome-cleric': 17, 'half-elf-monk': 15, 'dragonborn-sorcerer': 14 },
+  ...{ 'human-rogue': 14, 'dwarf-paladin': 18, 'elf-bard': 14, 'tiefling-wizard': 12 },
+};
 
 const inEveryLanguage = LANGUAGES.flatMap((language) =>
   READY_CAMPAIGNS[language].map((ready) => ({ language, name: ready.name, ready })),
@@ -71,15 +94,19 @@ describe.each(inEveryLanguage)('$name ($language)', ({ language, ready }) => {
       for (const { id } of spells) expect(catalog.spell(id), `${name}: ${id}`).toBeDefined();
       expect(spells.length > 0, name).toBe(sheet.spellcasting.ability !== null);
     }
-    const classes = characters.map(({ sheet, items }) => {
+    const classes = characters.map(({ look, sheet, items }) => {
       const held = items.map(({ id, quantity = 1, equipped = false }) => ({
         ...{ id: crypto.randomUUID(), item: id, quantity, equipped },
         ...{ attuned: false, proficient: true, note: '' },
       }));
       const whole = { ...sheet, attacks: [] };
-      return armorClassOf(whole, kitOf({ ...newState(whole), items: held }, catalog).items).total;
+      const { total } = armorClassOf(
+        whole,
+        kitOf({ ...newState(whole), items: held }, catalog).items,
+      );
+      return [look, total];
     });
-    expect(classes).toEqual([19, 18, 14, 13]);
+    expect(classes).toEqual(characters.map(({ look }) => [look, ARMOR_CLASSES[look]]));
   });
 
   it('names nothing twice', () => {
@@ -106,15 +133,16 @@ describe.each(inEveryLanguage)('$name ($language)', ({ language, ready }) => {
     const { width, height } = await sharp(fileURLToPath(file)).metadata();
     expect(width! / scene.columns).toBe(height! / scene.rows);
 
-    const taken = new Set<string>();
-    const place = (column: number, row: number, size: number) => {
-      for (let x = column; x < column + size; x++) {
-        for (let y = row; y < row + size; y++) {
-          expect(x >= 0 && y >= 0 && x < scene.columns && y < scene.rows).toBe(true);
-          expect(taken).not.toContain(`${x},${y}`);
-          taken.add(`${x},${y}`);
-        }
-      }
+    const taken: { x: number; y: number; size: number }[] = [];
+    const place = (x: number, y: number, size: number) => {
+      expect(x >= 0 && y >= 0 && x + size <= scene.columns && y + size <= scene.rows).toBe(true);
+      const covered = taken.filter(
+        (one) =>
+          Math.max(one.x - x - size, x - one.x - one.size) < 0 &&
+          Math.max(one.y - y - size, y - one.y - one.size) < 0,
+      );
+      expect(covered, `${x}, ${y}`).toEqual([]);
+      taken.push({ x, y, size });
     };
     for (const { creature: id, name, at } of scene.tokens) {
       const creature = creatureOf(id);
@@ -133,8 +161,8 @@ describe.each(inEveryLanguage)('$name ($language)', ({ language, ready }) => {
         SRD_LIBRARY[language].items.find((srd) => srd.id === id)?.choices ?? {};
       if (kinds.length > 0) expect(kinds, id).toContain(note);
     }
-    for (const { at, item, inside } of scene.treasure) {
-      place(at[0], at[1], 1);
+    for (const { at, size = 1, item, inside } of scene.treasure) {
+      place(at[0], at[1], size);
       // A chest is there for what it holds.
       if (item === 'chest') expect(inside).toBeDefined();
     }
@@ -172,6 +200,7 @@ describe.each(inEveryLanguage)('$name ($language)', ({ language, ready }) => {
       }
       expect(text.replace(/\[\[[^\]]+\]\]/g, ''), title).not.toMatch(/\[\[|\]\]/);
       expect(text.split('**').length % 2, title).toBe(1);
+      for (const line of text.split('\n')) expect(line.split('||').length % 2, line).toBe(1);
     }
   });
 
@@ -201,7 +230,7 @@ describe('the two languages', () => {
       en.pages.forEach(({ title, text }, index) => {
         const other = pt.pages[index]!.text;
         expect(numbers(other), title).toEqual(numbers(text));
-        for (const mark of [/\[\[/g, /^> /gm, /^- /gm, /^## /gm, /\n/g]) {
+        for (const mark of [/\[\[/g, /^> /gm, /^- /gm, /^## /gm, /\|\|/g, /\n/g]) {
           expect(count(other, mark), `${title}: ${mark}`).toBe(count(text, mark));
         }
       });

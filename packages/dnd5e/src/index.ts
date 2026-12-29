@@ -1,5 +1,6 @@
 export * from './abilities.js';
 export * from './character-state.js';
+export * from './classes.js';
 export * from './checks.js';
 export * from './equipment.js';
 export * from './hit-points.js';

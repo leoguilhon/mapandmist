@@ -49,7 +49,8 @@ const { abilities: abilityNames, skills: skillNames } = copy.rules;
 const { distance } = units;
 
 interface CharacterFormProps {
-  readonly campaign: CampaignDetail;
+  /** Null for a character at home, which is always of the person. */
+  readonly campaign: CampaignDetail | null;
   /** The character to edit; a new one when left out. */
   readonly character: Character | undefined;
   /** A new character may come with its portrait; later the sheet has its own way to it. */
@@ -67,7 +68,7 @@ export function CharacterForm({
   onClose,
 }: CharacterFormProps) {
   const account = useAccount();
-  const isGameMaster = campaign.role === 'gm';
+  const isGameMaster = campaign?.role === 'gm';
   const [input, setInput] = useState<CharacterInput>(
     () => character ?? { name: '', ownerId: isGameMaster ? null : account.id, sheet: newSheet() },
   );
@@ -95,7 +96,10 @@ export function CharacterForm({
         onSubmit={(event) => {
           event.preventDefault();
           // Only what the form edits: the state changes apart from the sheet.
-          void submit(() => onSave({ name, ownerId, sheet }, portrait));
+          const { offered } = input;
+          void submit(() =>
+            onSave({ name, ownerId, sheet, ...(isGameMaster && { offered }) }, portrait),
+          );
         }}
       >
         <div className="field-pair">
@@ -109,7 +113,7 @@ export function CharacterForm({
             value={name}
             onChange={(event) => setInput({ ...input, name: event.target.value })}
           />
-          {isGameMaster && (
+          {campaign && isGameMaster && (
             <Field label={text.owner}>
               {(control) => (
                 <select
@@ -117,9 +121,10 @@ export function CharacterForm({
                   value={ownerId ?? ''}
                   onChange={(event) => setInput({ ...input, ownerId: event.target.value || null })}
                 >
-                  <option value="">{text.onlyGameMaster}</option>
+                  <option value="">{text.nobody}</option>
+                  <option value={account.id}>{text.yourself}</option>
                   {campaign.members
-                    .filter(({ role }) => role === 'player')
+                    .filter(({ userId }) => userId !== account.id)
                     .map(({ userId, displayName }) => (
                       <option key={userId} value={userId}>
                         {displayName}
@@ -130,6 +135,16 @@ export function CharacterForm({
             </Field>
           )}
         </div>
+        {isGameMaster && (
+          <label className="check">
+            <input
+              type="checkbox"
+              checked={input.offered ?? false}
+              onChange={({ target }) => setInput({ ...input, offered: target.checked })}
+            />
+            {text.offered}
+          </label>
+        )}
         <div className="field-pair">
           <TextField
             label={text.race}

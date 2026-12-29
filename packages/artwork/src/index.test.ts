@@ -9,7 +9,8 @@ import { HERO_ARTWORK } from './hero-artwork.js';
 import { HEROES } from './hero-descriptions.js';
 import { artworkFile, artworkName, CREATURE_ARTWORK } from './index.js';
 import { ITEM_ARTWORK, openArtwork, OPEN_ITEM_ARTWORK } from './item-artwork.js';
-import { ITEMS, OPEN_ITEMS } from './item-descriptions.js';
+import { ITEMS, OPEN_ITEMS, STORY_ITEMS } from './item-descriptions.js';
+import { STORY_ITEM_ARTWORK } from './story-item-artwork.js';
 
 const everyone = [
   ...SRD_MONSTERS.en.map(({ id }) => id),
@@ -37,11 +38,45 @@ const KINDS = [
     // The others look open already, or nobody would open them.
     shown: ['chest', 'barrel', 'backpack'],
   },
+  {
+    ...{ folder: 'story', ids: STORY_ITEM_ARTWORK, looks: STORY_ITEMS },
+    // The others look like something of the SRD.
+    shown: READY_CAMPAIGNS.en.flatMap(({ items }) =>
+      items.filter(({ basedOn }) => !basedOn).map(({ id }) => id),
+    ),
+  },
 ];
 
 it('shows an item that opens in its other picture', () => {
   expect(openArtwork(ITEM_ARTWORK.chest!)).toBe(OPEN_ITEM_ARTWORK.chest);
   expect(openArtwork(ITEM_ARTWORK.sack!)).toBe(ITEM_ARTWORK.sack);
+});
+
+describe.each(READY_CAMPAIGNS.en)('everything in $id', ({ scenes, items, characters }) => {
+  const hasPicture = (id: string) => {
+    const { basedOn = id } = items.find((own) => own.id === id) ?? {};
+    return basedOn in ITEM_ARTWORK || id in STORY_ITEM_ARTWORK;
+  };
+
+  it('has a picture', () => {
+    const tokens = scenes.flatMap((scene) => scene.tokens);
+    const found = scenes
+      .flatMap(({ treasure }) => treasure)
+      .flatMap((one) => [one, ...(one.inside ?? [])]);
+    const missing = [
+      ...tokens
+        .filter(({ creature, look = creature, disguise }) =>
+          disguise ? !(disguise in ITEM_ARTWORK) : !(look in CREATURE_ARTWORK),
+        )
+        .map(({ creature }) => creature),
+      ...[...items, ...characters.flatMap((one) => one.items)]
+        .map(({ id }) => id)
+        .concat(found.map(({ item }) => item))
+        .filter((id) => !hasPicture(id)),
+      ...characters.filter(({ look }) => !(look in HERO_ARTWORK)).map(({ name }) => name),
+    ];
+    expect(missing).toEqual([]);
+  });
 });
 
 describe.each(KINDS)('the pictures of $folder', ({ folder, ids, looks, shown }) => {

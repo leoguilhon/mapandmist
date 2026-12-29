@@ -1,6 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { CHAT_PAGE, type ChatMessage, type ChatPage } from '@app/shared';
+import { CHAT_PAGE, type Chat, type ChatMessage, type ChatPage, type ChatSide } from '@app/shared';
 import type { Viewer } from '../characters/character-store.js';
+import { isInGroup } from '../campaigns/access.js';
 import type { ChatMessage as MessageRow, Prisma } from '../generated/prisma/client.js';
 import { DATABASE, type Database } from '../store/database.js';
 
@@ -9,10 +10,11 @@ export function mayRead({ userId, role }: Viewer, { to, authorId }: ChatMessage)
   return role === 'gm' || to === 'everyone' || to === userId || authorId === userId;
 }
 
-/** The same rule as `mayRead`, for the database. */
-function readableBy({ userId, role }: Viewer): Prisma.ChatMessageWhereInput {
-  if (role === 'gm') return {};
-  return { OR: [{ private: false }, { recipientId: userId }, { authorId: userId }] };
+/** The same rule as `mayRead`, for one side of the chat in the database. */
+function readableBy({ userId, role }: Viewer, side: ChatSide): Prisma.ChatMessageWhereInput {
+  if (side === 'everyone') return { private: false };
+  if (role === 'gm') return { private: true };
+  return { private: true, OR: [{ recipientId: userId }, { authorId: userId }] };
 }
 
 function messageOf(row: MessageRow): ChatMessage {
@@ -32,10 +34,24 @@ function messageOf(row: MessageRow): ChatMessage {
 export class ChatStore {
   constructor(@Inject(DATABASE) private readonly db: Database) {}
 
-  /** The latest messages this person may read, or the ones before a message. */
-  async page(campaignId: string, viewer: Viewer, before?: string): Promise<ChatPage> {
+  /** The latest messages this person may read. */
+  async latest(campaignId: string, viewer: Viewer): Promise<Chat> {
+    const [everyone, secret] = await Promise.all([
+      this.page(campaignId, viewer, 'everyone'),
+      this.page(campaignId, viewer, 'private'),
+    ]);
+    return { everyone, private: secret };
+  }
+
+  /** The latest messages of one side, or the ones before a message. */
+  async page(
+    campaignId: string,
+    viewer: Viewer,
+    side: ChatSide,
+    before?: string,
+  ): Promise<ChatPage> {
     const rows = await this.db.chatMessage.findMany({
-      where: { campaignId, ...(before ? { id: { lt: before } } : {}), ...readableBy(viewer) },
+      where: { campaignId, ...(before && { id: { lt: before } }), ...readableBy(viewer, side) },
       orderBy: { id: 'desc' },
       take: CHAT_PAGE + 1,
     });
@@ -64,8 +80,7 @@ export class ChatStore {
     return messageOf(row);
   }
 
-  async isMember(campaignId: string, userId: string): Promise<boolean> {
-    const count = await this.db.campaignMember.count({ where: { campaignId, userId } });
-    return count > 0;
+  isMember(campaignId: string, userId: string): Promise<boolean> {
+    return isInGroup(this.db, userId, campaignId);
   }
 }

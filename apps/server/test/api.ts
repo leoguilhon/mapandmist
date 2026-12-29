@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { NestFactory } from '@nestjs/core';
 import type { Language } from '@app/dnd5e';
-import type { Account, CampaignDetail } from '@app/shared';
+import type { Account, CampaignDetail, TableDetail, TableInput } from '@app/shared';
 import { expect, inject } from 'vitest';
 import { AppModule } from '../src/app.module.js';
 import { configureHttp } from '../src/http/configure.js';
@@ -20,6 +20,11 @@ export const CAMPAIGN = {
   coverBiome: 'forest',
   coverSeed: 42,
   acceptsSaved: false,
+};
+
+export const TABLE: TableInput = {
+  ...{ name: 'Mesa de sexta', description: '' },
+  ...{ access: 'private', seats: 5, language: 'pt' },
 };
 
 export interface Person {
@@ -113,9 +118,23 @@ export async function startApi({
     return reply.body;
   }
 
+  /** A table that plays a campaign, or none yet. */
+  async function createTable(
+    { cookie }: Person,
+    campaignId: string | null = null,
+    changes: Partial<TableInput> = {},
+  ): Promise<TableDetail> {
+    const reply = await call<TableDetail>('POST', '/tables', {
+      body: { ...TABLE, ...changes, campaignId },
+      cookie,
+    });
+    expect(reply.status).toBe(201);
+    return reply.body;
+  }
+
   /** The code of a new invite link. */
-  async function invite({ cookie }: Person, campaignId: string): Promise<string> {
-    const reply = await call<CampaignDetail>('POST', `/campaigns/${campaignId}/invite`, { cookie });
+  async function invite({ cookie }: Person, tableId: string): Promise<string> {
+    const reply = await call<TableDetail>('POST', `/tables/${tableId}/invite`, { cookie });
     expect(reply.status).toBe(201);
     return reply.body.inviteCode!;
   }
@@ -132,14 +151,15 @@ export async function startApi({
     return found;
   }
 
-  /** A new campaign of the same game master, with players by name. */
+  /** A new campaign of the same game master, at a table with players by name. */
   async function group(...names: string[]) {
     const people = await Promise.all(['Mestre', ...names].map((name) => person(name)));
     const [gm, ...players] = people as [Person, ...Person[]];
     const { id } = await createCampaign(gm);
-    const code = await invite(gm, id);
+    const { id: tableId } = await createTable(gm, id);
+    const code = await invite(gm, tableId);
     for (const player of players) await join(player, code);
-    return { gm, players, id, code };
+    return { gm, players, id, tableId, code };
   }
 
   async function close(): Promise<void> {
@@ -157,6 +177,7 @@ export async function startApi({
     signUp,
     person,
     createCampaign,
+    createTable,
     invite,
     join,
     group,

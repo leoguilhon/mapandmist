@@ -1,9 +1,19 @@
 import type { OwnProfile, SavedCharacter } from '@app/shared';
-import { BookmarkPlus, DoorOpen, RefreshCw, Trash2, UserRound } from 'lucide-react';
+import {
+  BookmarkPlus,
+  DoorOpen,
+  Images,
+  Lock,
+  RefreshCw,
+  ScrollText,
+  Trash2,
+  UserRound,
+} from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { api } from '../api.js';
 import { describe } from '../characters/describe.js';
+import { GalleryDialog } from '../characters/GalleryDialog.js';
 import { copy } from '../copy.js';
 import { ConfirmDialog } from '../ui/ConfirmDialog.js';
 import { useSubmit } from '../ui/use-submit.js';
@@ -23,15 +33,12 @@ export function OwnCharacters({ profile, onChange }: OwnCharactersProps) {
   const { busy, error, submit } = useSubmit();
   const [removing, setRemoving] = useState<SavedCharacter>();
   const [leaving, setLeaving] = useState<SavedCharacter>();
+  const [sharing, setSharing] = useState<SavedCharacter>();
   const save = (characterId: string) =>
     void submit(async () => onChange(await api.saveCharacter(characterId)));
 
   return (
-    <section aria-labelledby="characters-title">
-      <header className="section-header">
-        <h2 id="characters-title">{text.title}</h2>
-      </header>
-      <p className="muted section-intro">{text.intro}</p>
+    <section aria-label={copy.atHome.mine}>
       {error && (
         <p className="form-error" role="alert">
           {error}
@@ -41,10 +48,18 @@ export function OwnCharacters({ profile, onChange }: OwnCharactersProps) {
       {characters.length > 0 && (
         <ul className="character-cards">
           {characters.map((character) => {
-            const { id, name, origin } = character;
+            const { id, name, origin, inGallery } = character;
             return (
-              <CharacterCard key={id} character={character} isMemory={!origin}>
+              <CharacterCard key={id} character={character}>
                 {origin?.changed && <p className="character-card-note">{text.changed}</p>}
+                <Link
+                  className="button button-primary character-card-take"
+                  aria-label={copy.atHome.openNamed(name)}
+                  to={`/characters/${id}`}
+                >
+                  <ScrollText aria-hidden />
+                  {copy.atHome.open}
+                </Link>
                 <button
                   type="button"
                   className="button character-card-take"
@@ -66,11 +81,16 @@ export function OwnCharacters({ profile, onChange }: OwnCharactersProps) {
                       {text.update}
                     </button>
                   )}
-                  {origin && !origin.changed && (
-                    <Link className="button" to={`/campaigns/${origin.campaignId}`}>
-                      {text.open}
-                    </Link>
-                  )}
+                  <button
+                    type="button"
+                    className="button button-quiet"
+                    aria-label={`${name}: ${inGallery ? copy.atHome.shared : copy.atHome.private}`}
+                    title={copy.gallery.choose}
+                    onClick={() => setSharing(character)}
+                  >
+                    {inGallery ? <Images aria-hidden /> : <Lock aria-hidden />}
+                    {inGallery ? copy.atHome.shared : copy.atHome.private}
+                  </button>
                   <button
                     type="button"
                     className="icon-button"
@@ -119,6 +139,16 @@ export function OwnCharacters({ profile, onChange }: OwnCharactersProps) {
             ))}
           </ul>
         </>
+      )}
+      {sharing && (
+        <GalleryDialog
+          character={sharing}
+          onChanged={async () => {
+            onChange(await api.profile());
+            setSharing(undefined);
+          }}
+          onClose={() => setSharing(undefined)}
+        />
       )}
       {leaving && (
         <TakeDialog

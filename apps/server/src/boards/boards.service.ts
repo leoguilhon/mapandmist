@@ -31,18 +31,27 @@ import {
   type SceneInput,
   type Token,
   type TokenInput,
+  type TokenStackInput,
 } from '@app/shared';
 import { CharacterStore } from '../characters/character-store.js';
 import { CreatureStore } from '../creatures/creature-store.js';
+import { isInGroup } from '../campaigns/access.js';
 import { Prisma, type Token as TokenRow } from '../generated/prisma/client.js';
 import { refuse } from '../http/errors.js';
 import { ImagesService } from '../images/images.service.js';
 import { PictureStore } from '../pictures/picture-store.js';
 import { DATABASE, type Database } from '../store/database.js';
 import { TableRooms } from '../tables/table-rooms.js';
-import { sceneOf, tokenOf } from './board-store.js';
+import { middleOnMap, sceneOf, tokenOf } from './board-store.js';
 import { freeSpot } from './free-spot.js';
-import { creatureColumns, isChest, itemColumns, pictureColumns } from './token-columns.js';
+import { fitPicture } from './new-picture.js';
+import {
+  creatureColumns,
+  isChest,
+  itemColumns,
+  pictureColumns,
+  recounted,
+} from './token-columns.js';
 import { freeName, nextName } from './token-names.js';
 
 /** Below this brightness a map is dark and gets light grid lines. */
@@ -63,7 +72,7 @@ export class BoardsService {
     @Inject(TableRooms) private readonly tables: TableRooms,
   ) {}
 
-  /** A new scene stays private until the game master shows it. */
+  /** A new scene is the last one, and stays private until the game master shows it. */
   async addScene(
     campaignId: string,
     { name, fileName }: { name: string; fileName: string },
@@ -72,12 +81,17 @@ export class BoardsService {
     if ((await this.db.scene.count({ where: { campaignId } })) >= SCENES_MAX) {
       throw refuse('limit-reached');
     }
+    const last = await this.db.scene.aggregate({
+      where: { campaignId },
+      _max: { position: true },
+    });
     const scene = await this.images.store(upload, 'map', (image) => {
       const guess = guessGridSize(image.originalWidth, image.originalHeight, fileName);
       const size = (guess * image.row.width) / image.originalWidth;
       return this.db.scene.create({
         data: {
           name,
+          position: (last._max.position ?? -1) + 1,
           gridSize: Math.min(GRID_SIZE_MAX, Math.max(GRID_SIZE_MIN, size)),
           gridTone: image.brightness < DARK_BELOW ? 'light' : 'dark',
           campaign: { connect: { id: campaignId } },
@@ -107,6 +121,74 @@ export class BoardsService {
       },
     });
     if (count === 0) throw refuse('not-found');
+    this.tables.refreshBoard(campaignId);
+  }
+
+  /** Changes the picture under everything that is on a map, which stays on its squares. */
+  async replaceImage(
+    campaignId: string,
+    sceneId: string,
+    fileName: string,
+    upload: Buffer,
+  ): Promise<void> {
+    // Before the picture is worked on.
+    if (!(await this.db.scene.findFirst({ where: { id: sceneId, campaignId } }))) {
+      throw refuse('not-found');
+    }
+    await this.images.store(upload, 'map', ({ row, originalWidth, originalHeight }) =>
+      this.db.$transaction(async (db) => {
+        await db.$queryRaw`SELECT 1 FROM "Scene" WHERE "id" = ${sceneId}::uuid FOR UPDATE`;
+        const before = await db.scene.findFirst({
+          where: { id: sceneId, campaignId },
+          include: { image: true, tokens: true, pages: true },
+        });
+        if (!before) throw refuse('not-found');
+        const { width, height } = row;
+        const { fogAreas, ...grid } = fitPicture(sceneOf(before), Fog.parse(before.fogAreas), {
+          ...{ fileName, originalWidth, originalHeight, width, height },
+        });
+        const after = await db.scene.update({
+          where: { id: sceneId },
+          data: {
+            ...grid,
+            fogAreas,
+            // Players must not be served the map under the fog as it was.
+            veilId: before.veilId && randomUUID(),
+            image: { create: { ...row, campaignId } },
+          },
+          include: { image: true },
+        });
+        // A smaller map must not leave anything out of reach.
+        for (const token of before.tokens.map(tokenOf)) {
+          const place = keepOnMap(sceneOf(after), token.size, token);
+          if (place.x === token.x && place.y === token.y) continue;
+          await db.token.update({ where: { id: token.id }, data: place });
+        }
+        for (const page of before.pages) {
+          await db.storyPage.update({
+            where: { id: page.id },
+            data: middleOnMap(sceneOf(after), page),
+          });
+        }
+      }),
+    );
+    await this.images.removeUnused(campaignId);
+    this.tables.refreshBoard(campaignId);
+    this.tables.refreshStory(campaignId);
+  }
+
+  /** Refuses an order that misses a map, as when another one was sent in the meantime. */
+  async orderScenes(campaignId: string, sceneIds: readonly string[]): Promise<void> {
+    await this.db.$transaction(async (db) => {
+      await db.$queryRaw`SELECT 1 FROM "Campaign" WHERE "id" = ${campaignId}::uuid FOR UPDATE`;
+      const scenes = await db.scene.findMany({ where: { campaignId }, select: { id: true } });
+      const named = new Set(sceneIds);
+      const isWhole = named.size === sceneIds.length && named.size === scenes.length;
+      if (!isWhole || scenes.some(({ id }) => !named.has(id))) throw refuse('invalid-request');
+      for (const [position, id] of sceneIds.entries()) {
+        await db.scene.update({ where: { id }, data: { position } });
+      }
+    });
     this.tables.refreshBoard(campaignId);
   }
 
@@ -435,6 +517,25 @@ export class BoardsService {
     await this.showPicture(campaignId, tokenId, look);
   }
 
+  /** Changes how many there are of an item on the map, and what is noted about it. */
+  async setTokenStack(
+    campaignId: string,
+    tokenId: string,
+    { quantity, note }: TokenStackInput,
+  ): Promise<void> {
+    const { item, name } = await this.findToken(campaignId, tokenId);
+    if (!item) throw refuse('invalid-request');
+    await this.db.token.updateMany({
+      where: { id: tokenId },
+      data: {
+        item: { ...item, quantity, note },
+        // A name that says how many there are goes on telling the truth.
+        name: recounted(name, item.quantity, quantity),
+      },
+    });
+    this.tables.refreshBoard(campaignId);
+  }
+
   /** Puts coins with an item of the map, in place of the ones it had. */
   async setTokenCoins(campaignId: string, tokenId: string, coins: Purse): Promise<void> {
     const { item } = await this.findToken(campaignId, tokenId);
@@ -522,10 +623,7 @@ export class BoardsService {
     // The hit points of a character are on the sheet.
     if (characterId && (creatureId || maxHitPoints !== null)) throw refuse('invalid-request');
     const [owner, character, creature] = await Promise.all([
-      ownerId &&
-        this.db.campaignMember.findUnique({
-          where: { campaignId_userId: { campaignId, userId: ownerId } },
-        }),
+      ownerId && isInGroup(this.db, ownerId, campaignId),
       characterId && this.db.character.findFirst({ where: { id: characterId, campaignId } }),
       creatureId && this.creatures.find(campaignId, creatureId),
     ]);

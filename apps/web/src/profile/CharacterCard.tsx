@@ -7,13 +7,11 @@ import { copy } from '../copy.js';
 
 interface CharacterCardProps {
   readonly character: SavedCharacter;
-  /** Says that the campaign or the character is gone. */
-  readonly isMemory?: boolean;
   readonly children?: ReactNode;
 }
 
 /** A character on a profile. */
-export function CharacterCard({ character, isMemory = false, children }: CharacterCardProps) {
+export function CharacterCard({ character, children }: CharacterCardProps) {
   const { name, campaignName, portrait } = character;
   return (
     <li className="character-card">
@@ -27,8 +25,7 @@ export function CharacterCard({ character, isMemory = false, children }: Charact
       <div className="character-card-body">
         <h3>{name}</h3>
         <p>{describe(character)}</p>
-        <p className="muted">{copy.profile.characters.from(campaignName)}</p>
-        {isMemory && <p className="character-card-note">{copy.profile.characters.ended}</p>}
+        {campaignName && <p className="muted">{copy.profile.characters.from(campaignName)}</p>}
         {children}
       </div>
     </li>

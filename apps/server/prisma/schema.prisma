@@ -31,7 +31,12 @@ model User {
   achievements  Achievement[]
   saved         SavedCharacter[]
   sessions      Session[]
-  memberships   CampaignMember[]
+  memberships   TableMember[]
+  tables        Table[]
+  refusals      TableRefusal[]
+  requests      TableRequest[]
+  campaigns     Campaign[]
+  brought       Campaign[]       @relation("brought")
   tokens        Token[]
   characters    Character[]
   messages      ChatMessage[]
@@ -49,21 +54,32 @@ model Session {
 }
 
 model Campaign {
-  id            String           @id @default(uuid()) @db.Uuid
-  name          String           @db.VarChar(60)
-  description   String           @db.VarChar(600)
+  id            String        @id @default(uuid()) @db.Uuid
+  name          String        @db.VarChar(60)
+  description   String        @db.VarChar(600)
   /// Rule system, such as "dnd5e"; the values live in packages/shared.
-  system        String           @db.VarChar(16)
+  system        String        @db.VarChar(16)
   /// The generated cover map: the same biome and seed always draw the same map.
-  coverBiome    String           @db.VarChar(16)
+  coverBiome    String        @db.VarChar(16)
   coverSeed     Int
+  /// A picture the game master brought, shown in place of the generated map.
+  coverImageId  String?       @unique @db.Uuid
+  coverImage    Image?        @relation("cover", fields: [coverImageId], references: [id], onDelete: SetNull)
   /// Whether players may bring characters they keep on their profile.
-  acceptsSaved  Boolean          @default(false)
-  /// The secret part of the invite link; without one nobody can join.
-  inviteCode    String?          @unique @db.VarChar(32)
-  createdAt     DateTime         @default(now())
-  updatedAt     DateTime         @updatedAt
-  members       CampaignMember[]
+  acceptsSaved  Boolean       @default(false)
+  /// Whose it is: who made it or, at a table, the game master there.
+  authorId      String        @db.Uuid
+  author        User          @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  /// The table that plays it or keeps it for later. Without the table it goes back to its author.
+  tableId       String?       @db.Uuid
+  table         Table?        @relation("kept", fields: [tableId], references: [id], onDelete: SetNull)
+  /// Who brought it to the table, and gets a copy when someone else becomes game master.
+  broughtById   String?       @db.Uuid
+  broughtBy     User?         @relation("brought", fields: [broughtById], references: [id], onDelete: SetNull)
+  /// The same table, while this is what it plays.
+  playedAt      Table?        @relation("played")
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
   scenes        Scene[]
   images        Image[]
   pictures      Picture[]
@@ -73,8 +89,12 @@ model Campaign {
   pages         StoryPage[]
   messages      ChatMessage[]
   /// The scene the players see.
-  activeSceneId String?          @unique @db.Uuid
-  activeScene   Scene?           @relation("active", fields: [activeSceneId], references: [id], onDelete: SetNull)
+  activeSceneId String?       @unique @db.Uuid
+  activeScene   Scene?        @relation("active", fields: [activeSceneId], references: [id], onDelete: SetNull)
+
+  @@index([authorId])
+  @@index([broughtById])
+  @@index([tableId])
 }
 
 enum CampaignRole {
@@ -82,15 +102,83 @@ enum CampaignRole {
   player
 }
 
-model CampaignMember {
-  campaignId String       @db.Uuid
-  campaign   Campaign     @relation(fields: [campaignId], references: [id], onDelete: Cascade)
-  userId     String       @db.Uuid
-  user       User         @relation(fields: [userId], references: [id], onDelete: Cascade)
-  role       CampaignRole
-  joinedAt   DateTime     @default(now())
+/// Who may join a table without an invite: nobody, anyone while there is a seat, or whom
+/// its owner or game master accepts.
+enum TableAccess {
+  private
+  open
+  closed
+}
 
-  @@id([campaignId, userId])
+enum RequestAnswer {
+  accepted
+  refused
+}
+
+/// A group of people who play together, one campaign at a time.
+model Table {
+  id          String         @id @default(uuid()) @db.Uuid
+  name        String         @db.VarChar(60)
+  description String         @db.VarChar(600)
+  /// Who takes care of the table itself; whoever runs the game is its "gm" member.
+  ownerId     String         @db.Uuid
+  owner       User           @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  /// The secret part of the invite link; without one nobody can join.
+  inviteCode  String?        @unique @db.VarChar(32)
+  /// What it plays now: one of its campaigns, or none yet.
+  campaignId  String?        @unique @db.Uuid
+  campaign    Campaign?      @relation("played", fields: [campaignId], references: [id], onDelete: SetNull)
+  campaigns   Campaign[]     @relation("kept")
+  members     TableMember[]
+  access      TableAccess    @default(private)
+  /// What the group speaks: "en" or "pt".
+  language    String         @default("en") @db.VarChar(2)
+  /// How many players fit; the game master takes no seat.
+  seats       Int            @default(5)
+  refusals    TableRefusal[]
+  requests    TableRequest[]
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  @@index([ownerId])
+  @@index([access, createdAt])
+}
+
+/// Someone who asked to join a table. An answered one stays until they put it away.
+model TableRequest {
+  tableId   String         @db.Uuid
+  table     Table          @relation(fields: [tableId], references: [id], onDelete: Cascade)
+  userId    String         @db.Uuid
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  message   String         @db.VarChar(300)
+  answer    RequestAnswer?
+  createdAt DateTime       @default(now())
+
+  @@id([tableId, userId])
+  @@index([userId])
+}
+
+/// Someone who was removed from a table or not accepted, and only comes back to it by an invite.
+model TableRefusal {
+  tableId   String   @db.Uuid
+  table     Table    @relation(fields: [tableId], references: [id], onDelete: Cascade)
+  userId    String   @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@id([tableId, userId])
+  @@index([userId])
+}
+
+model TableMember {
+  tableId  String       @db.Uuid
+  table    Table        @relation(fields: [tableId], references: [id], onDelete: Cascade)
+  userId   String       @db.Uuid
+  user     User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role     CampaignRole
+  joinedAt DateTime     @default(now())
+
+  @@id([tableId, userId])
   @@index([userId])
 }
 
@@ -107,6 +195,7 @@ model Image {
   pictures   Picture[]
   portraits  Character[] @relation("portrait")
   faces      Character[] @relation("face")
+  coverOf    Campaign?   @relation("cover")
 
   @@index([campaignId])
 }
@@ -152,6 +241,8 @@ model Scene {
   veilId      String?     @unique @db.Uuid
   /// The fight in this scene: round, turn and the order of its tokens.
   fight       Json?
+  /// Its place among the maps of the campaign.
+  position    Int
   createdAt   DateTime    @default(now())
   activeIn    Campaign?   @relation("active")
   tokens      Token[]
@@ -221,6 +312,8 @@ model Character {
   ownerId    String?          @db.Uuid
   owner      User?            @relation(fields: [ownerId], references: [id], onDelete: SetNull)
   name       String           @db.VarChar(60)
+  /// Whether players may choose it as theirs while it has no owner.
+  offered    Boolean          @default(false)
   /// What the character is, in the shape of the campaign's rule system.
   sheet      Json
   /// How they are right now and what they carry; it changes apart from the sheet.
@@ -342,7 +435,8 @@ model SavedCharacter {
   /// The one it was copied from, while there is one.
   characterId  String?    @db.Uuid
   character    Character? @relation(fields: [characterId], references: [id], onDelete: SetNull)
-  campaignName String     @db.VarChar(60)
+  /// Null for one that was made or copied away from any campaign.
+  campaignName String?    @db.VarChar(60)
   name         String     @db.VarChar(60)
   sheet        Json
   /// What they carried and the spells they knew. Its items have pictures of their own in
@@ -354,8 +448,11 @@ model SavedCharacter {
   faceCrop     Json?
   /// The face the character had, to know when it got another one.
   faceOriginId String?    @db.Uuid
+  /// Whether anyone may see it and take a copy.
+  inGallery    Boolean    @default(false)
   savedAt      DateTime   @default(now())
 
   @@unique([userId, characterId])
   @@index([characterId])
+  @@index([inGallery, savedAt])
 }

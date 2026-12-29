@@ -9,6 +9,8 @@ export interface Run {
   /** The name of what it opens. */
   readonly link?: string;
   readonly roll?: Formula;
+  /** Which passage of the line that gives something away it is part of. */
+  readonly spoiler?: number;
 }
 export type Line = readonly Run[];
 
@@ -26,7 +28,7 @@ const CELL_EDGE = ' | ';
  * Reads the markup of pages, spells and items. Every line is a paragraph, "## " a
  * subtitle, "- " an item, "> " something to read aloud and "a | b" a row of a
  * table, the first of which has its titles; lines of the last three that follow
- * each other belong together. **Bold** and [[links]] go inside them.
+ * each other belong together. **Bold**, [[links]] and ||spoilers|| go inside them.
  */
 export function readText(text: string): Block[] {
   const blocks: Block[] = [];
@@ -61,10 +63,22 @@ export function readText(text: string): Block[] {
 }
 
 function readLine(line: string): Run[] {
-  const parts = line.split('**');
+  const parts = splitBy('||', line);
+  return parts.flatMap((part, index) =>
+    index % 2 === 1 ? readBold(part).map((run) => ({ ...run, spoiler: index })) : readBold(part),
+  );
+}
+
+function readBold(line: string): Run[] {
+  return splitBy('**', line).flatMap((part, index) => readRuns(part, index % 2 === 1));
+}
+
+/** What is between a pair of marks is in the odd places. */
+function splitBy(mark: string, line: string): string[] {
+  const parts = line.split(mark);
   // One that is never closed is only text.
-  if (parts.length % 2 === 0) parts.push(`${parts.splice(-2, 1)[0]!}**${parts.pop()!}`);
-  return parts.flatMap((part, index) => readRuns(part, index % 2 === 1));
+  if (parts.length % 2 === 0) parts.push(`${parts.splice(-2, 1)[0]!}${mark}${parts.pop()!}`);
+  return parts;
 }
 
 function readRuns(text: string, strong: boolean): Run[] {
@@ -83,6 +97,17 @@ function readRuns(text: string, strong: boolean): Run[] {
   }
   addText(text.slice(end));
   return runs;
+}
+
+/** A line cut where a spoiler starts or ends. */
+export function passagesOf(line: Line): Line[] {
+  const passages: Run[][] = [];
+  for (const run of line) {
+    const last = passages.at(-1);
+    if (last && last[0]!.spoiler === run.spoiler) last.push(run);
+    else passages.push([run]);
+  }
+  return passages;
 }
 
 /** Something to read aloud as chat messages: a single one unless it is too long. */

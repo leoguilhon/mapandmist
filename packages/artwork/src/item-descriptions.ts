@@ -545,3 +545,51 @@ export const OPEN_ITEMS: Readonly<Record<string, string>> = {
   backpack:
     'a brown leather backpack with buckles and a front pocket, seen from the front and slightly from above, open: the top flap is thrown back, its two straps are undone, and the mouth gapes, empty and dark inside',
 };
+
+/** Items of the ready campaigns that nothing in the SRD looks like. */
+export const STORY_ITEMS: Readonly<Record<string, string>> = {
+  'red-scale':
+    'a single large dragon scale, deep red and glossy with a darker edge, as big as a hand, with a hole near the top and a leather cord tied through it to be worn as a pendant',
+  'old-boot':
+    'one single old left leather boot, worn out and muddy, with a floppy shaft, a hole at the toe and a missing lace',
+  'wedding-dress':
+    'a white wedding dress with long sleeves and hand-embroidered flowers, a little crumpled and dusty, hanging by itself on a wooden stand',
+  'tribute-silver':
+    'a heap of old village silverware: engraved silver plates, two candlesticks and several cups, piled up on a piece of sackcloth',
+  'cell-key':
+    'one single heavy iron key, large and plain, with a ring at one end and a simple bit at the other, lying diagonally',
+  'paper-flower-crown':
+    'a crown of flowers folded out of old handwritten letters and account paper, cream and faded ink blue, tied together with red thread',
+  'troll-skin':
+    'a thick, folded green-grey troll hide with a warty, leathery texture and a pale inner side, tied with a cord',
+  'giant-soup-spoon':
+    'one single enormous old iron soup spoon made for a giant, with a dented bowl and a long worn handle, lying diagonally across a small wooden table that looks tiny under it',
+  'clay-token':
+    'one single small round token of baked reddish clay, thick and slightly uneven, a simple cup stamped in relief on its face, worn edges',
+  'sun-arc':
+    'one single curved piece of thick ancient gold, a third of a broken ring, pointed sun rays along its outer edge, fine engraved lines, rough at both ends where it was pried off',
+  'sun-rim':
+    'one single complete large ring of ancient gold, pointed sun rays all around its outer edge, fine engraved lines, empty in the middle, giving off a soft warm light',
+  'tithe-coin':
+    'A single old, thick gold coin, wet and slightly worn, showing ten short strokes in a row with one of them crossed out, a few drops of sea water around it.',
+  'merfolk-conch':
+    'A large spiral conch shell in cream and rose with a worn silver mouthpiece and a cord of braided seaweed to carry it.',
+  'hester-harpoon':
+    'An old whaling harpoon with a barbed head of black iron without any rust on a pale ash shaft, a long pale rope neatly coiled and tied to its end.',
+  'black-splinter':
+    'one single long splinter of black wood, as long as a finger, sharp at both ends, with a cold violet sheen along its grain, lying diagonally',
+  'jar-of-years':
+    'a small round glass jar filled with thick golden honey that glows softly from within, a cloth lid tied down with string and a blank cream paper label hanging from it',
+  'heart-acorn':
+    'one single large acorn of polished gold-brown with a carved-looking dark cap, a warm golden light shining through fine cracks in its shell, a tiny green sprout with two leaves at the tip',
+  'bronze-nail':
+    "Three short thick cobbler's nails of old bronze with broad round heads and a little green patina, lying on the worn leather heel of an old boot, one of them standing upright on its head, very faint rings in the air around it as if it were ticking.",
+  'page-piece':
+    'One torn piece of a very old sheet of music on thick yellowed paper, ragged on two sides, with staves and a few handwritten notes in brown ink, folded so often that the creases are almost worn through, no words, lying on dark wood in candlelight.',
+  'blank-invitation':
+    'An elegant blank invitation card of thick cream paper with a fine violet border and one empty line in the middle, no writing at all, half out of its envelope with a broken violet wax seal showing a small arched bridge.',
+  'tuning-fork':
+    'A slender two-pronged steel tuning fork with a turned brass handle, a little oil shining on it, fine rings of sound faintly visible in the air around its tips, lying on a folded piece of green felt.',
+  'noon-rose':
+    'A single white rose in full bloom on a thorny green stem, its petals glowing from inside with warm golden midday sunlight, a few drops of bright water on the leaves.',
+};

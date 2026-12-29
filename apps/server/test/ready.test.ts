@@ -1,6 +1,7 @@
 import { READY_CAMPAIGNS, type ReadyLoot } from '@app/adventures';
 import { CREATURE_ARTWORK } from '@app/artwork';
 import { ITEM_ARTWORK, OPEN_ITEM_ARTWORK } from '@app/artwork/items';
+import { STORY_ITEM_ARTWORK } from '@app/artwork/story-items';
 import { SRD_CATALOG } from '@app/dnd5e/compendium';
 import {
   isInFog,
@@ -14,7 +15,7 @@ import { startApi, type Api, type Person } from './api.js';
 import { change } from './scenes.js';
 import { sit } from './seat.js';
 
-const [MILL] = READY_CAMPAIGNS.pt as [(typeof READY_CAMPAIGNS.pt)[0]];
+const MILL = READY_CAMPAIGNS.pt.find(({ id }) => id === 'windless-mill')!;
 
 let api: Api;
 
@@ -121,6 +122,8 @@ describe('ready campaigns', () => {
       );
     });
 
+    const ownId = (name: string) => told.items!.find(({ item }) => item.name === name)!.id;
+
     for (const [index, scene] of ready.scenes.entries()) {
       master.room.send('view', { sceneId: sceneIds[index]! });
       await vi.waitFor(() => expect(told.board?.scene.id).toBe(sceneIds[index]));
@@ -138,8 +141,8 @@ describe('ready campaigns', () => {
       expect(creatures.map(({ x, y }) => [x, y])).toEqual(scene.tokens.map(({ at }) => at));
       for (const { health } of creatures) expect(health!.hitPoints).toBe(health!.maximum);
       expect(creatures.map(({ imageId }) => imageId)).toEqual(
-        scene.tokens.map(({ creature, look = creature, disguised }) =>
-          disguised ? null : (CREATURE_ARTWORK[look] ?? null),
+        scene.tokens.map(({ creature, look = creature, disguise }) =>
+          disguise ? ITEM_ARTWORK[disguise] : CREATURE_ARTWORK[look],
         ),
       );
       expect(party).toHaveLength(ready.characters.length);
@@ -148,33 +151,41 @@ describe('ready campaigns', () => {
       for (const token of party) expect(token.imageId).toBe(faceOf(token.characterId));
       const { item: srdItem } = SRD_CATALOG[who === 'Master' ? 'en' : 'pt'];
       expect(treasure).toMatchObject(
-        scene.treasure.flatMap(({ at: [x, y], inside, open = false, locked = false, ...found }) => {
-          const expected = ({ item: id, quantity = 1, note = '', gold, ...rest }: ReadyLoot) => {
-            const own = ready.items.find((item) => item.id === id);
-            const { name = own?.item.name ?? srdItem(id)!.name, hidden = false } = rest;
-            return {
-              ...{ x, y, hidden, size: 1, coins: gold ? { gold } : null },
-              name: quantity > 1 ? `${name} × ${quantity}` : name,
-              imageId: ITEM_ARTWORK[own ? (own.basedOn ?? '') : id] ?? null,
-              item: { item: own?.item ?? id, quantity, note },
+        scene.treasure.flatMap(
+          ({ at: [x, y], size = 1, inside, open = false, locked = false, ...found }) => {
+            const expected = ({ item: id, quantity = 1, note = '', gold, ...rest }: ReadyLoot) => {
+              const own = ready.items.find((item) => item.id === id);
+              const { name = own?.item.name ?? srdItem(id)!.name, hidden = false } = rest;
+              return {
+                ...{ x, y, hidden, size: 1, coins: gold ? { gold } : null },
+                name: quantity > 1 ? `${name} × ${quantity}` : name,
+                // One drawn for the campaign is an image of it, like those of the game master.
+                imageId: STORY_ITEM_ARTWORK[id]
+                  ? told.pictures!.items[ownId(own!.item.name)]
+                  : ITEM_ARTWORK[own?.basedOn ?? id],
+                item: { item: own?.item ?? id, quantity, note },
+              };
             };
-          };
-          const container = board.tokens.find((token) => token.x === x && token.y === y)!;
-          return [
-            {
-              ...expected(found),
-              ...{ insideId: null, takeable: !locked, open: inside ? open : null },
-              ...(open && { imageId: OPEN_ITEM_ARTWORK[found.item] }),
-            },
-            ...(inside ?? []).map((held) => ({
-              ...expected(held),
-              ...{ insideId: container.id, takeable: true, open: null },
-            })),
-          ];
-        }),
+            const container = board.tokens.find((token) => token.x === x && token.y === y)!;
+            return [
+              {
+                ...expected(found),
+                size,
+                ...{ insideId: null, takeable: !locked, open: inside ? open : null },
+                ...(open && { imageId: OPEN_ITEM_ARTWORK[found.item] }),
+              },
+              ...(inside ?? []).map((held) => ({
+                ...expected(held),
+                ...{ insideId: container.id, takeable: true, open: null },
+              })),
+            ];
+          },
+        ),
       );
-      // The players find it as they go.
+      // The players find it as they go, but for a backpack that someone packs for them.
+      const packed = treasure.find(({ item }) => item?.item === 'backpack')?.id;
       for (const token of treasure) {
+        if (packed && [token.id, token.insideId].includes(packed)) continue;
         expect(token.hidden || isInFog(board.scene, token), token.name).toBe(true);
       }
       // Everyone arrives where they can see something.
@@ -185,7 +196,7 @@ describe('ready campaigns', () => {
   it('keeps the story and what the fog hides from the players', async () => {
     const [gm, bia] = [await api.person('Mestre'), await api.person('Bia')];
     const { id } = await start(gm, MILL.id);
-    await api.join(bia, await api.invite(gm, id));
+    await api.join(bia, await api.invite(gm, (await api.createTable(gm, id)).id));
     const [master, player] = [await sit(api, gm, id), await sit(api, bia, id)];
     await vi.waitFor(() => expect(master.told.scenes).toBeDefined());
     expect(player.told.board ?? null).toBeNull();
@@ -222,8 +233,8 @@ describe('ready campaigns', () => {
     const images = (campaignId: string) =>
       api.database.image.findMany({ where: { campaignId }, select: { id: true } });
     const [first, second] = [await images(one.id), await images(two.id)];
-    // The maps, and of each character the whole portrait and the face.
-    expect(first).toHaveLength(MILL.scenes.length + 2 * MILL.characters.length);
+    // The maps, the key drawn for this story, and of each character the whole portrait and the face.
+    expect(first).toHaveLength(MILL.scenes.length + 1 + 2 * MILL.characters.length);
     expect(first.map(({ id }) => id)).not.toEqual(expect.arrayContaining(second.map((i) => i.id)));
 
     expect((await api.call('DELETE', `/campaigns/${one.id}`, { cookie: gm.cookie })).status).toBe(

@@ -40,7 +40,7 @@ const SHEET = {
 
 /** A campaign with everyone at the table and nothing said yet. */
 async function table(...names: string[]) {
-  const { gm, players, id } = await api.group(...names);
+  const { gm, players, id, tableId } = await api.group(...names);
   const seats = await Promise.all([gm, ...players].map((person) => sit(api, person, id)));
   for (const { told } of seats) await vi.waitFor(() => expect(told.chat).toBeDefined());
   const send = (
@@ -60,7 +60,7 @@ async function table(...names: string[]) {
     expect(reply.status).toBe(201);
     return reply.body.id;
   }
-  return { gm, players, id, seats, send, addCharacter };
+  return { gm, players, tableId, id, seats, send, addCharacter };
 }
 
 type Seat = Awaited<ReturnType<typeof sit>>;
@@ -101,18 +101,22 @@ describe('chat', () => {
 
     // The history follows the same rule, both at the table and from the API.
     const histories = [
-      [gm, ['Escondo o anel.', 'Há um dragão adiante.', 'Você ouve passos.', 'Fim.']],
-      [players[0]!, ['Escondo o anel.', 'Fim.']],
-      [players[1]!, ['Você ouve passos.', 'Fim.']],
+      [gm, ['Escondo o anel.', 'Há um dragão adiante.', 'Você ouve passos.']],
+      [players[0]!, ['Escondo o anel.']],
+      [players[1]!, ['Você ouve passos.']],
     ] as const;
     for (const [person, expected] of histories) {
       const { told } = await sit(api, person, id);
-      await vi.waitFor(() => expect(told.chat?.messages.map(textOf)).toEqual(expected));
-      const before = `ffffffff-ffff-7fff-bfff-ffffffffffff`;
-      const page = await api.call<ChatPage>('GET', `/campaigns/${id}/messages?before=${before}`, {
-        cookie: person.cookie,
-      });
-      expect(page.body.messages.map(textOf)).toEqual(expected);
+      await vi.waitFor(() => expect(told.chat).toBeDefined());
+      for (const [side, texts] of [
+        ['everyone', ['Fim.']],
+        ['private', expected],
+      ] as const) {
+        expect(told.chat![side].messages.map(textOf)).toEqual(texts);
+        const path = `/campaigns/${id}/messages?side=${side}&before=ffffffff-ffff-7fff-bfff-ffffffffffff`;
+        const page = await api.call<ChatPage>('GET', path, { cookie: person.cookie });
+        expect(page.body.messages.map(textOf)).toEqual(texts);
+      }
     }
   });
 
@@ -162,13 +166,24 @@ describe('chat', () => {
         content: { kind: 'text', text: `${index}` },
       })),
     });
+    await api.database.chatMessage.create({
+      data: {
+        id: '01900000-0000-7000-8000-000000000001',
+        ...{ campaignId: id, authorId: gm.id, authorName: 'Mestre' },
+        ...{ private: true, recipientId: players[0]!.id },
+        content: { kind: 'text', text: 'Só para você' },
+      },
+    });
     const { told } = await sit(api, players[0]!, id);
     await vi.waitFor(() => expect(told.chat).toBeDefined());
-    expect(told.chat).toMatchObject({ more: true });
-    expect(told.chat!.messages.map(textOf)).toEqual(
+    const { everyone } = told.chat!;
+    expect(everyone.more).toBe(true);
+    expect(everyone.messages.map(textOf)).toEqual(
       Array.from({ length: CHAT_PAGE }, (_, index) => `${index + 5}`),
     );
-    const path = `/campaigns/${id}/messages?before=${told.chat!.messages[0]!.id}`;
+    // Older than all of them, and still there without asking for more.
+    expect(told.chat!.private).toMatchObject({ more: false, messages: [{ to: players[0]!.id }] });
+    const path = `/campaigns/${id}/messages?side=everyone&before=${everyone.messages[0]!.id}`;
     const earlier = await api.call<ChatPage>('GET', path, { cookie: players[0]!.cookie });
     expect(earlier.body.more).toBe(false);
     expect(earlier.body.messages.map(textOf)).toEqual(['0', '1', '2', '3', '4']);
@@ -176,10 +191,10 @@ describe('chat', () => {
     const stranger = await api.signUp('Estranho');
     expect((await api.call('GET', path, { cookie: stranger.cookie })).status).toBe(404);
     expect((await api.call('GET', path)).status).toBe(401);
-    const wrong = await api.call('GET', `/campaigns/${id}/messages?before=1`, {
-      cookie: gm.cookie,
-    });
-    expect(wrong.status).toBe(400);
+    for (const query of ['side=everyone&before=1', path.replace(/.*side=everyone&/, '')]) {
+      const wrong = `/campaigns/${id}/messages?${query}`;
+      expect((await api.call('GET', wrong, { cookie: gm.cookie })).status).toBe(400);
+    }
   });
 });
 
@@ -270,6 +285,7 @@ describe('characters', () => {
       id: kira,
       name: 'Kira',
       ownerId: players[0]!.id,
+      offered: false,
       sheet: SHEET,
       state: newState(SHEET),
       portrait: null,
@@ -359,11 +375,17 @@ describe('characters', () => {
   });
 
   it('stay with the game master when their player is removed', async () => {
-    const { gm, players, id, seats, addCharacter } = await table('Bia');
-    await addCharacter({ ownerId: players[0]!.id });
-    await api.call('DELETE', `/campaigns/${id}/members/${players[0]!.id}`, { cookie: gm.cookie });
+    const { gm, players, id, tableId } = await api.group('Bia');
+    const [bia] = players;
+    const body = { name: 'Kira', ownerId: bia!.id, sheet: SHEET };
+    await api.call('POST', `/campaigns/${id}/characters`, { body, cookie: gm.cookie });
+    // The player came first: whoever is after them must not be forgotten when they go.
+    await sit(api, bia!, id);
+    const { told } = await sit(api, gm, id);
+    await vi.waitFor(() => expect(told.characters).toMatchObject([{ ownerId: bia!.id }]));
+    await api.call('DELETE', `/tables/${tableId}/members/${bia!.id}`, { cookie: gm.cookie });
     await vi.waitFor(() =>
-      expect(seats[0]!.told.characters).toMatchObject([{ name: 'Kira', ownerId: null }]),
+      expect(told.characters).toMatchObject([{ name: 'Kira', ownerId: null }]),
     );
   });
 });

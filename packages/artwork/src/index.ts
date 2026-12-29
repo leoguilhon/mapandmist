@@ -1,6 +1,7 @@
 import pictures from './creatures.json' with { type: 'json' };
 import { HERO_ARTWORK } from './hero-artwork.js';
 import { ITEM_ARTWORK, OPEN_ITEM_ARTWORK } from './item-artwork.js';
+import { STORY_ITEM_ARTWORK } from './story-item-artwork.js';
 
 /**
  * The pictures that come with the platform, by the name of who they show: a monster of
@@ -21,6 +22,7 @@ const files = new Map(
     heroes: HERO_ARTWORK,
     items: ITEM_ARTWORK,
     open: OPEN_ITEM_ARTWORK,
+    story: STORY_ITEM_ARTWORK,
   }).flatMap(([folder, ids]) => Object.entries(ids).map(([name, id]) => [id, `${folder}/${name}`])),
 );
 

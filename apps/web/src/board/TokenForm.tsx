@@ -200,7 +200,7 @@ export function TokenForm({
                 >
                   <option value="">{text.onlyGameMaster}</option>
                   {members
-                    .filter(({ role }) => role === 'player')
+                    .filter(({ role, userId }) => role === 'player' || userId === input.ownerId)
                     .map(({ userId, displayName }) => (
                       <option key={userId} value={userId}>
                         {displayName}

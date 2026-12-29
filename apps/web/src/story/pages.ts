@@ -1,5 +1,6 @@
 import type { StoryPage } from '@app/shared';
 import type { Pin } from '../board/board-view.js';
+import { swap, type Step } from '../ui/swap.js';
 
 export interface Chapter {
   /** Empty for pages without one. */
@@ -29,8 +30,6 @@ export function pinsOf(pages: readonly StoryPage[], openId: string | undefined):
   );
 }
 
-type Step = -1 | 1;
-
 /** The ids in their new order; undefined at the end of the way. */
 export function movePage(
   pages: readonly StoryPage[],
@@ -51,16 +50,4 @@ export function moveChapter(
   return swap(chaptersOf(pages), (chapter) => chapter.name === name, step)?.flatMap((chapter) =>
     chapter.pages.map((page) => page.id),
   );
-}
-
-/** The list with one item in the place of the next or the one before. */
-function swap<Item>(
-  items: readonly Item[],
-  isIt: (item: Item) => boolean,
-  step: Step,
-): readonly Item[] | undefined {
-  const from = items.findIndex(isIt);
-  const [item, other] = [items[from], items[from + step]];
-  if (!item || !other) return undefined;
-  return items.with(from, other).with(from + step, item);
 }

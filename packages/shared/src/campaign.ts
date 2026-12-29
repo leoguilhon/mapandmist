@@ -33,10 +33,15 @@ export interface CampaignSummary {
   readonly system: RuleSystem;
   readonly coverBiome: CoverBiome;
   readonly coverSeed: number;
+  /** The picture in place of the generated cover, or null for that one. */
+  readonly coverId: string | null;
   readonly acceptsSaved: boolean;
   /** The role of the person asking. */
   readonly role: CampaignRole;
+  /** Everyone at its table, or only its author without one. */
   readonly memberCount: number;
+  /** The table that plays it or keeps it for later. */
+  readonly table: { readonly id: string; readonly name: string; readonly plays: boolean } | null;
   /** ISO 8601. */
   readonly createdAt: string;
   readonly updatedAt: string;
@@ -49,7 +54,6 @@ export interface CampaignMember extends Looks {
 }
 
 export interface CampaignDetail extends CampaignSummary {
+  /** The people of its table, who can have characters in it. */
   readonly members: readonly CampaignMember[];
-  /** The code of the invite link, or null without one. Only the game master receives it. */
-  readonly inviteCode?: string | null;
 }

@@ -1,6 +1,6 @@
 import { SRD_ATTRIBUTION } from '@app/dnd5e';
 import type { CampaignDetail, Character } from '@app/shared';
-import { DoorOpen, Plus } from 'lucide-react';
+import { DoorOpen, Plus, UserRoundCheck } from 'lucide-react';
 import { useAccount } from '../account/account-context.js';
 import { copy } from '../copy.js';
 import { Loading } from '../ui/Notice.js';
@@ -15,6 +15,8 @@ interface CharactersPanelProps {
   readonly onOpen: (characterId: string) => void;
   readonly onCreate: () => void;
   readonly onBring: () => void;
+  /** Asks who they want to play; undefined for a game master with a group. */
+  readonly onChoose: (() => void) | undefined;
 }
 
 /** Every sheet this person may open. */
@@ -24,13 +26,29 @@ export function CharactersPanel({
   onOpen,
   onCreate,
   onBring,
+  onChoose,
 }: CharactersPanelProps) {
   const account = useAccount();
   const ownerOf = ({ ownerId }: Character) =>
     campaign.members.find(({ userId }) => userId === ownerId)?.displayName;
+  const isFree = ({ ownerId, offered }: Character) => ownerId === null && offered;
+  const plays = characters?.some(({ ownerId }) => ownerId === account.id);
   return (
     <>
-      <button type="button" className="button button-primary" onClick={onCreate}>
+      {onChoose && (
+        <button type="button" className="button button-primary" onClick={onChoose}>
+          <UserRoundCheck aria-hidden />
+          {plays ? copy.heroes.change : copy.heroes.choose}
+        </button>
+      )}
+      {!onChoose && characters?.some(isFree) && (
+        <p className="field-hint">{copy.heroes.masterHint}</p>
+      )}
+      <button
+        type="button"
+        className={onChoose ? 'button' : 'button button-primary'}
+        onClick={onCreate}
+      >
         <Plus aria-hidden />
         {text.create}
       </button>
@@ -53,9 +71,15 @@ export function CharactersPanel({
                 <span className="character-row">
                   <strong>{name}</strong>
                   <span className="muted">{describe(sheet)}</span>
-                  {campaign.role === 'gm' && ownerId !== account.id && (
+                  {campaign.role === 'gm' && (
                     <span className="token-yours">
-                      {owner ? text.of(owner) : text.gameMasterOnly}
+                      {ownerId === account.id
+                        ? copy.heroes.yours
+                        : owner
+                          ? text.of(owner)
+                          : isFree(character)
+                            ? copy.heroes.free
+                            : text.gameMasterOnly}
                     </span>
                   )}
                 </span>

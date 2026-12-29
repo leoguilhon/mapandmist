@@ -6,6 +6,7 @@ import { BoardStore } from './boards/board-store.js';
 import { LootStore } from './boards/loot-store.js';
 import { BoardsController } from './boards/boards.controller.js';
 import { BoardsService } from './boards/boards.service.js';
+import { CampaignCopier } from './campaigns/campaign-copier.js';
 import { CampaignsController } from './campaigns/campaigns.controller.js';
 import { CampaignsService } from './campaigns/campaigns.service.js';
 import { CharacterStore } from './characters/character-store.js';
@@ -18,6 +19,12 @@ import { ChatController } from './chat/chat.controller.js';
 import { CreatureStore } from './creatures/creature-store.js';
 import { CreaturesController } from './creatures/creatures.controller.js';
 import { CreaturesService } from './creatures/creatures.service.js';
+import { GroupsController } from './groups/groups.controller.js';
+import { GroupsService } from './groups/groups.service.js';
+import { PublicTablesController } from './groups/public-tables.controller.js';
+import { PublicTablesService } from './groups/public-tables.service.js';
+import { RequestsController } from './groups/requests.controller.js';
+import { RequestsService } from './groups/requests.service.js';
 import { HealthController } from './http/health.controller.js';
 import { ImagesController } from './images/images.controller.js';
 import { ARTWORK_FOLDER, ImagesService, UPLOADS_FOLDER } from './images/images.service.js';
@@ -30,6 +37,11 @@ import { PictureStore } from './pictures/picture-store.js';
 import { PicturesController } from './pictures/pictures.controller.js';
 import { PicturesService } from './pictures/pictures.service.js';
 import { ProfilesController } from './profiles/profiles.controller.js';
+import {
+  GalleryController,
+  HomeCharactersController,
+} from './profiles/home-characters.controller.js';
+import { HomeCharactersService } from './profiles/home-characters.service.js';
 import { ProfilesService } from './profiles/profiles.service.js';
 import { RecordStore } from './profiles/record-store.js';
 import { ReadyCampaignsController } from './ready/ready-campaigns.controller.js';
@@ -58,6 +70,11 @@ export class AppModule {
         HealthController,
         AuthController,
         ProfilesController,
+        HomeCharactersController,
+        GalleryController,
+        GroupsController,
+        PublicTablesController,
+        RequestsController,
         CampaignsController,
         ReadyCampaignsController,
         InvitesController,
@@ -96,6 +113,11 @@ export class AppModule {
         SessionGuard,
         RecordStore,
         ProfilesService,
+        HomeCharactersService,
+        GroupsService,
+        PublicTablesService,
+        RequestsService,
+        CampaignCopier,
         CampaignsService,
         ReadyCampaignsService,
         InvitesService,

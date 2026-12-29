@@ -29,6 +29,10 @@ export const INITIATIVE_BONUS_MAX = 20;
 
 /** Limits of an uploaded image. The server stores its own smaller copy. */
 export const IMAGE_BYTES_MAX = 25 * 1024 * 1024;
+/** A small file can hold a huge picture; larger ones are refused before being decoded. */
+export const IMAGE_PIXELS_MAX = 150_000_000;
+/** Longest side of a stored map: detailed when zoomed in, and still fine for phones. */
+export const MAP_SIDE_MAX = 6144;
 export const IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/webp'] as const;
 
 export const GRID_SIZE_MIN = 8;
@@ -72,6 +76,14 @@ export const SceneInput = z.strictObject({
   grid: GridSchema,
 });
 export type SceneInput = z.infer<typeof SceneInput>;
+
+/** Every map of the campaign, in the order the game master wants them. */
+export const SceneOrderInput = z.strictObject({ sceneIds: z.array(z.uuid()).max(SCENES_MAX) });
+export type SceneOrderInput = z.infer<typeof SceneOrderInput>;
+
+/** How many there are of an item on the map, and what is noted about it. */
+export const TokenStackInput = ItemStack.pick({ quantity: true, note: true });
+export type TokenStackInput = z.infer<typeof TokenStackInput>;
 
 export const ActiveSceneInput = z.strictObject({ sceneId: z.uuid() });
 export type ActiveSceneInput = z.infer<typeof ActiveSceneInput>;
@@ -291,18 +303,24 @@ export function keepOnMap(
 const COMMON_SIZES = [140, 100, 70, 50];
 const USUAL_COLUMNS = 30;
 
-/**
- * A first guess of a map's square size in pixels: from dimensions in the file
- * name such as "Taverna 30x20.png", else a common size that divides the image
- * evenly, else squares that make an ordinary map.
- */
-export function guessGridSize(width: number, height: number, fileName: string): number {
-  const inRange = (size: number) => size >= GRID_SIZE_MIN && size <= GRID_SIZE_MAX;
+/** The square size that dimensions in the file name give, as in "Taverna 30x20.png". */
+export function gridSizeIn(fileName: string, width: number, height: number): number | undefined {
   for (const [, columns, rows] of fileName.matchAll(/(\d{1,3})\s*[x×]\s*(\d{1,3})(?!\d)/gi)) {
     const size = width / Number(columns);
+    const inRange = size >= GRID_SIZE_MIN && size <= GRID_SIZE_MAX;
     // Numbers that do not match the image's shape mean something else.
-    if (inRange(size) && Math.abs(height / size - Number(rows)) < 0.5) return size;
+    if (inRange && Math.abs(height / size - Number(rows)) < 0.5) return size;
   }
+  return undefined;
+}
+
+/**
+ * A first guess of a map's square size in pixels: the one in the file name, else a common
+ * size that divides the image evenly, else squares that make an ordinary map.
+ */
+export function guessGridSize(width: number, height: number, fileName: string): number {
+  const written = gridSizeIn(fileName, width, height);
+  if (written) return written;
   const common = COMMON_SIZES.find(
     (size) => width % size === 0 && height % size === 0 && width / size >= 8,
   );

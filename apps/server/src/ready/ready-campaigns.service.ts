@@ -6,23 +6,21 @@ import {
   READY_CAMPAIGNS,
   type Area,
   type ReadyCampaign,
-  type ReadyCharacter,
   type ReadyLoot,
   type ReadyScene,
   type ReadyToken,
   type ReadyTreasure,
 } from '@app/adventures';
 import { HERO_ARTWORK, HERO_FACE } from '@app/artwork/heroes';
+import { ITEM_ARTWORK } from '@app/artwork/items';
+import { STORY_ITEM_ARTWORK } from '@app/artwork/story-items';
 import {
   DEFAULT_LANGUAGE,
   emptyPurse,
   fullHealth,
-  newState,
   squaresOf,
-  type CharacterState,
   type ItemStack,
   type Language,
-  type Sheet,
 } from '@app/dnd5e';
 import { SRD_CATALOG } from '@app/dnd5e/compendium';
 import { findMonster } from '@app/dnd5e/monsters';
@@ -34,7 +32,7 @@ import {
   type FogArea,
   type ReadyCampaignSummary,
 } from '@app/shared';
-import { itemColumns } from '../boards/token-columns.js';
+import { itemColumns, pictureColumns } from '../boards/token-columns.js';
 import { freeName } from '../boards/token-names.js';
 import { CampaignsService } from '../campaigns/campaigns.service.js';
 import type { Prisma } from '../generated/prisma/client.js';
@@ -42,6 +40,7 @@ import { refuse } from '../http/errors.js';
 import { ImagesService, type StoredImage } from '../images/images.service.js';
 import { artworkOfStack } from '../pictures/picture-store.js';
 import { DATABASE, type Database } from '../store/database.js';
+import { sheetAndState } from './ready-character.js';
 
 /** Injection token of the folder with the maps of the ready campaigns. */
 export const READY_MAPS_FOLDER = Symbol('READY_MAPS_FOLDER');
@@ -86,9 +85,14 @@ export class ReadyCampaignsService {
         ({ look }) => HERO_ARTWORK[look] && this.images.read(HERO_ARTWORK[look]),
       ),
     );
+    // Like a picture the game master gives to an item, which goes along with it.
+    const drawn = await Promise.all(
+      drawnItems(ready).map(({ id }) => this.images.read(STORY_ITEM_ARTWORK[id]!)),
+    );
     const campaignId = await this.images.storeAll(
       [
         ...maps.map((upload) => ({ upload, shape: 'map' as const })),
+        ...drawn.map((upload) => ({ upload, shape: 'whole' as const })),
         ...portraits.flatMap((upload) =>
           upload
             ? [
@@ -122,8 +126,15 @@ export class ReadyCampaignsService {
       rowId: randomUUID(),
       image: images[index]!.row,
     }));
-    /** After the maps, the whole picture and the face of whoever has one. */
-    const faces = images.slice(scenes.length).map(({ row }) => row.id);
+    /** After the maps, one for each item that was drawn for the campaign. */
+    const drawn = new Map(
+      drawnItems(ready).map(({ id }, index) => [id, images[scenes.length + index]!.row.id]),
+    );
+    const items = ready.items.map((own) => ({
+      ...{ ...own, rowId: randomUUID(), pictureId: drawn.get(own.id) },
+    }));
+    /** At last the whole picture and the face of whoever has one. */
+    const faces = images.slice(scenes.length + drawn.size).map(({ row }) => row.id);
     const characters = ready.characters.map((character) => {
       const [portraitId, faceId] = HERO_ARTWORK[character.look] ? faces.splice(0, 2) : [];
       return { ...character, id: randomUUID(), portraitId, faceId };
@@ -144,7 +155,7 @@ export class ReadyCampaignsService {
       });
       return [
         ...creatureTokens(scene, creatures, language),
-        ...treasureTokens(scene, ready, language),
+        ...treasureTokens(scene, items, language),
         ...party,
       ].map((token, index) => ({ ...token, sceneId: rowId, createdAt: at(index) }));
     });
@@ -158,7 +169,7 @@ export class ReadyCampaignsService {
           system: 'dnd5e',
           coverBiome: ready.coverBiome,
           coverSeed: ready.coverSeed,
-          members: { create: { userId, role: 'gm' } },
+          authorId: userId,
         },
       }),
       this.db.image.createMany({ data: images.map(({ row }) => ({ ...row, campaignId })) }),
@@ -174,8 +185,7 @@ export class ReadyCampaignsService {
             veilId: randomUUID(),
             fogAreas: fogOf(scene, image.width / scene.columns),
           }),
-          // The last one created comes first.
-          createdAt: at(scenes.length - index),
+          position: index,
         })),
       }),
       this.db.creature.createMany({
@@ -188,15 +198,20 @@ export class ReadyCampaignsService {
         })),
       }),
       this.db.item.createMany({
-        data: ready.items.map(({ item, basedOn }) => ({
-          ...{ campaignId, name: item.name, item, basedOn },
+        data: items.map(({ rowId, item, basedOn }) => ({
+          ...{ id: rowId, campaignId, name: item.name, item, basedOn },
         })),
+      }),
+      this.db.picture.createMany({
+        data: items.flatMap(({ rowId, pictureId: imageId }) =>
+          imageId ? [{ campaignId, kind: 'items' as const, subjectId: rowId, imageId }] : [],
+        ),
       }),
       this.db.character.createMany({
         data: characters.map((character) => {
           const { id, name, portraitId, faceId } = character;
           return {
-            ...{ id, campaignId, name, ...sheetAndState(character) },
+            ...{ id, campaignId, name, offered: true, ...sheetAndState(character) },
             ...(portraitId && { portraitId, faceId, faceCrop: HERO_FACE }),
           };
         }),
@@ -216,6 +231,9 @@ export class ReadyCampaignsService {
   }
 }
 
+/** Its own items that nothing in the SRD looks like. */
+const drawnItems = ({ items }: ReadyCampaign) => items.filter(({ id }) => STORY_ITEM_ARTWORK[id]);
+
 function summaryOf(ready: ReadyCampaign): ReadyCampaignSummary {
   const { id, name, summary, coverBiome, coverSeed, levels, players, sessions } = ready;
   return {
@@ -224,26 +242,6 @@ function summaryOf(ready: ReadyCampaign): ReadyCampaignSummary {
     maps: ready.scenes.map((scene) => ({ id: scene.id, name: scene.name })),
     pageCount: ready.pages.length,
     characters: ready.characters.map((character) => character.name),
-  };
-}
-
-/** Whole and rested, with what they carry and know. */
-function sheetAndState({ sheet: { attacks, ...sheet }, items, gold, spells }: ReadyCharacter): {
-  sheet: Sheet;
-  state: CharacterState;
-} {
-  const state = newState(sheet);
-  return {
-    sheet: { ...sheet, attacks: attacks.map((attack) => ({ ...attack, id: randomUUID() })) },
-    state: {
-      ...state,
-      coins: { ...state.coins, gold },
-      items: items.map(({ id, quantity = 1, equipped = false }) => ({
-        ...{ id: randomUUID(), item: id, quantity, equipped },
-        ...{ attuned: false, proficient: true, note: '' },
-      })),
-      spells: spells.map(({ id, prepared }) => ({ id: randomUUID(), spell: id, prepared })),
-    },
   };
 }
 
@@ -257,7 +255,7 @@ function creatureTokens(
 ): TokenRow[] {
   const names: string[] = [];
   return tokens.map((token: ReadyToken) => {
-    const { creature: id, name: ownName, hidden, disguised, look = id } = token;
+    const { creature: id, name: ownName, hidden, disguise, look = id } = token;
     const [x, y] = token.at;
     const own = creatures.find((creature) => creature.id === id);
     const creature = own ?? findMonster(id, language);
@@ -268,8 +266,8 @@ function creatureTokens(
       name,
       size: squaresOf(creature.statBlock.size),
       color: own?.color ?? TOKEN_COLORS[0],
-      symbol: disguised ? null : creature.statBlock.type,
-      artwork: disguised ? null : look,
+      symbol: disguise ? null : creature.statBlock.type,
+      ...(disguise ? pictureColumns(ITEM_ARTWORK[disguise] ?? null) : { artwork: look }),
       ...{ x, y, hidden: hidden ?? false },
       ...(own ? { creatureId: own.rowId } : { monsterId: id }),
       health: fullHealth(creature.statBlock.hitPoints),
@@ -280,7 +278,7 @@ function creatureTokens(
 /** Each with the looks of what it is, and right after it what it holds. */
 function treasureTokens(
   { treasure }: ReadyScene,
-  { items }: ReadyCampaign,
+  items: readonly (ReadyCampaign['items'][number] & { readonly pictureId: string | undefined })[],
   language: Language,
 ): TokenRow[] {
   const tokenOf = (thing: ReadyLoot) => {
@@ -290,21 +288,22 @@ function treasureTokens(
     if (!item) throw new Error(`Unknown item in a ready campaign: ${id}`);
     const stack: ItemStack = {
       ...{ item: own?.item ?? id, quantity, note },
+      ...(own?.pictureId && { pictureId: own.pictureId }),
       ...(own?.basedOn && { basedOn: own.basedOn }),
     };
     return {
-      ...itemColumns(item, quantity, artworkOfStack(stack)),
+      ...itemColumns(item, quantity, stack.pictureId ?? artworkOfStack(stack)),
       ...(name && { name }),
       ...{ id: randomUUID(), hidden, item: stack },
       ...(gold && { coins: { ...emptyPurse(), gold } }),
     };
   };
   return treasure.flatMap((found: ReadyTreasure) => {
-    const { at, inside, open = false, locked = false } = found;
+    const { at, size = 1, inside, open = false, locked = false } = found;
     const [x, y] = at;
     const token = tokenOf(found);
     return [
-      { ...token, x, y, takeable: !locked, open: inside ? open : null },
+      { ...token, x, y, size, takeable: !locked, open: inside ? open : null },
       ...(inside ?? []).map((thing) => ({ ...tokenOf(thing), x, y, insideId: token.id })),
     ];
   });

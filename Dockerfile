@@ -45,6 +45,7 @@ COPY packages/artwork/creatures artwork/creatures
 COPY packages/artwork/heroes artwork/heroes
 COPY packages/artwork/items artwork/items
 COPY packages/artwork/open artwork/open
+COPY packages/artwork/story artwork/story
 RUN mkdir -p /data/uploads && chown node:node /data/uploads
 USER node
 EXPOSE 3100

@@ -27,10 +27,19 @@ export function pictureColumns(id: string | null) {
 /** Gold, for treasure; the white around what is selected stands out from it. */
 const ITEM_COLOR = '#ffd166' satisfies TokenInput['color'];
 
+const countOf = (quantity: number) => (quantity > 1 ? ` × ${quantity}` : '');
+
 /** What some of an item is called. */
-export function stackName({ name }: Item, quantity: number): string {
-  const count = quantity > 1 ? ` × ${quantity}` : '';
+export function stackName({ name }: Pick<Item, 'name'>, quantity: number): string {
+  const count = countOf(quantity);
   return name.slice(0, TOKEN_NAME_MAX - count.length).trim() + count;
+}
+
+/** The name when there are more or fewer of it; one that never told how many stays as it is. */
+export function recounted(name: string, before: number, now: number): string {
+  const count = countOf(before);
+  if (before === now || !name.endsWith(count)) return name;
+  return stackName({ name: name.slice(0, name.length - count.length) }, now);
 }
 
 /** What the token of an item is like at first: named and drawn after it. */

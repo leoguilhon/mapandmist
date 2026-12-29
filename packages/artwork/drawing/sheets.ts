@@ -1,10 +1,10 @@
 import { CREATURES } from '../src/descriptions.ts';
 import { HEROES } from '../src/hero-descriptions.ts';
-import { ITEMS, MUNDANE_WEAPONS, OPEN_ITEMS } from '../src/item-descriptions.ts';
+import { ITEMS, MUNDANE_WEAPONS, OPEN_ITEMS, STORY_ITEMS } from '../src/item-descriptions.ts';
 
 /** What is drawn: several on one sheet, which costs as much as one alone. */
 export interface Kind {
-  readonly folder: 'creatures' | 'heroes' | 'items' | 'open';
+  readonly folder: 'creatures' | 'heroes' | 'items' | 'open' | 'story';
   readonly looks: Readonly<Record<string, string>>;
   /** How many panels a sheet has on each side. */
   readonly side: number;
@@ -46,6 +46,7 @@ export const KINDS: readonly Kind[] = [
     style: ICON,
   },
   { folder: 'open', looks: OPEN_ITEMS, side: 2, size: 400, style: ICON },
+  { folder: 'story', looks: STORY_ITEMS, side: 3, size: 400, style: ICON },
 ];
 
 const PLACES: Readonly<Record<number, readonly string[]>> = {

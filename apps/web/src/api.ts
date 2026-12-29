@@ -1,4 +1,4 @@
-import type { CharacterChange, HitPointChange, Item, Purse } from '@app/dnd5e';
+import type { CharacterChange, HitPointChange, Item, Language, LevelUp, Purse } from '@app/dnd5e';
 import type {
   Account,
   CampaignDetail,
@@ -9,33 +9,54 @@ import type {
   CreatureTokenInput,
   ItemTokenInput,
   ChatPage,
+  ChatSide,
   CreatedItem,
   Crop,
   ErrorCode,
   FogArea,
   InvitePreview,
-  JoinedCampaign,
+  JoinedTable,
+  JoinRequestInput,
+  Gallery,
+  NewCharacterInput,
+  GalleryChoice,
+  GalleryQuery,
+  GuidedCharacterInput,
+  HomeCharacter,
+  HomeCharacterInput,
   LanguageInput,
+  LevelGain,
   LoginInput,
   NewCreatureInput,
   NewItemInput,
+  NewTableInput,
   NewTokenInput,
   OwnProfile,
+  OwnRequest,
   PictureKind,
+  PlayInput,
   PreferencesInput,
   Profile,
   ProfileInput,
+  PublicTable,
+  PublicTables,
   ReadyCampaignSummary,
   RegisterInput,
+  RolesInput,
   SavedCharacterInput,
   SceneInput,
   SeatInput,
   StoryPageInput,
   StoryPlace,
   SuggestedPortrait,
+  TableAccess,
+  TableDetail,
+  TableInput,
   TableSeat,
+  TableSummary,
   Token,
   TokenInput,
+  TokenStackInput,
 } from '@app/shared';
 import { IMAGE_BYTES_MAX, IMAGE_TYPES, isErrorCode, sceneNameFrom } from '@app/shared';
 import type { PortraitChoice } from './characters/PortraitPicker.js';
@@ -91,6 +112,28 @@ export function checkImage(file: File): File {
   return file;
 }
 
+export interface PublicTablesFilter {
+  readonly search: string;
+  /** Undefined for any. */
+  readonly language: Language | undefined;
+  /** How one joins; undefined for any way. */
+  readonly access: Exclude<TableAccess, 'private'> | undefined;
+  /** Only tables with a seat left. */
+  readonly free: boolean;
+  readonly page: number;
+}
+
+/** Sends a file or the name of a suggested one, with the square of it to show. */
+async function sendPortrait(path: string, choice: PortraitChoice): Promise<void> {
+  const { crop } = choice;
+  if ('look' in choice) {
+    const suggested: SuggestedPortrait = { look: choice.look, crop };
+    return request<void>('PUT', `${path}/suggested`, suggested);
+  }
+  const query = new URLSearchParams({ x: `${crop.x}`, y: `${crop.y}`, size: `${crop.size}` });
+  return request<void>('PUT', `${path}?${query}`, checkImage(choice.file));
+}
+
 export const api = {
   me: () => request<Account>('GET', '/auth/me'),
   register: (input: RegisterInput) => request<Account>('POST', '/auth/register', input),
@@ -110,8 +153,69 @@ export const api = {
   /** Copies a character to the profile, or copies it again. */
   saveCharacter: (characterId: string) =>
     request<OwnProfile>('PUT', `/profiles/me/characters/${characterId}`),
+  addHomeCharacter: (input: HomeCharacterInput) =>
+    request<CreatedItem>('POST', '/home-characters', input),
+  makeHomeCharacter: (input: GuidedCharacterInput) =>
+    request<CreatedItem>('POST', '/home-characters/guided', input),
+  homeCharacter: (id: string) => request<HomeCharacter>('GET', `/home-characters/${id}`),
+  updateHomeCharacter: (id: string, input: HomeCharacterInput) =>
+    request<void>('PUT', `/home-characters/${id}`, input),
+  levelUpAtHome: (id: string, choice: LevelUp) =>
+    request<LevelGain>('POST', `/home-characters/${id}/level`, choice),
+  changeHomeCharacter: (id: string, change: CharacterChange) =>
+    request<void>('POST', `/home-characters/${id}/changes`, change),
+  setHomePortrait: (id: string, choice: PortraitChoice) =>
+    sendPortrait(`/home-characters/${id}/portrait`, choice),
+  cropHomePortrait: (id: string, crop: Crop) =>
+    request<void>('PUT', `/home-characters/${id}/portrait/crop`, crop),
+  removeHomePortrait: (id: string) => request<void>('DELETE', `/home-characters/${id}/portrait`),
+  shareCharacter: (id: string, choice: GalleryChoice) =>
+    request<void>('PUT', `/home-characters/${id}/gallery`, choice),
+  gallery: ({ search, page }: GalleryQuery) =>
+    request<Gallery>('GET', `/gallery?${new URLSearchParams({ search, page: `${page}` })}`),
+  copyFromGallery: (id: string) => request<CreatedItem>('POST', `/gallery/${id}/copy`),
+  copyReadyCharacter: (look: string) =>
+    request<CreatedItem>('POST', `/gallery/ready/${encodeURIComponent(look)}/copy`),
   removeSavedCharacter: (savedId: string) =>
     request<OwnProfile>('DELETE', `/profiles/me/saved-characters/${savedId}`),
+  tables: () => request<TableSummary[]>('GET', '/tables'),
+  table: (id: string) => request<TableDetail>('GET', `/tables/${id}`),
+  createTable: (input: NewTableInput) => request<TableDetail>('POST', '/tables', input),
+  updateTable: (id: string, input: TableInput) =>
+    request<TableDetail>('PUT', `/tables/${id}`, input),
+  removeTable: (id: string) => request<void>('DELETE', `/tables/${id}`),
+  /** Plays a campaign at the table, or none; the one before stays there for later. */
+  playCampaign: (id: string, campaignId: string | null) =>
+    request<TableDetail>('PUT', `/tables/${id}/campaign`, { campaignId }),
+  releaseCampaign: (id: string, campaignId: string) =>
+    request<TableDetail>('DELETE', `/tables/${id}/campaigns/${campaignId}`),
+  createInvite: (id: string) => request<TableDetail>('POST', `/tables/${id}/invite`),
+  removeInvite: (id: string) => request<TableDetail>('DELETE', `/tables/${id}/invite`),
+  /** Removes someone, or leaves; a game master who leaves may take a copy of what they brought. */
+  removeMember: (id: string, userId: string, keepCopy = false) =>
+    request<void>('DELETE', `/tables/${id}/members/${userId}${keepCopy ? '?keepCopy=1' : ''}`),
+  changeRoles: (id: string, input: RolesInput) =>
+    request<TableDetail>('PUT', `/tables/${id}/roles`, input),
+  answerRequest: (id: string, userId: string, accept: boolean) =>
+    request<void>('POST', `/tables/${id}/requests/${userId}`, { accept }),
+  /** What this person asked for, and the answers. */
+  requests: () => request<OwnRequest[]>('GET', '/requests'),
+  askToJoin: (tableId: string, input: JoinRequestInput) =>
+    request<void>('PUT', `/requests/${tableId}`, input),
+  /** Takes a request back, or puts its answer away. */
+  withdrawRequest: (tableId: string) => request<void>('DELETE', `/requests/${tableId}`),
+  publicTables: ({ search, language, access, free, page }: PublicTablesFilter) =>
+    request<PublicTables>(
+      'GET',
+      `/public-tables?${new URLSearchParams({
+        ...{ search, page: `${page}` },
+        ...(language && { language }),
+        ...(access && { access }),
+        ...(free && { free: '1' }),
+      })}`,
+    ),
+  publicTable: (id: string) => request<PublicTable>('GET', `/public-tables/${id}`),
+  joinPublicTable: (id: string) => request<JoinedTable>('POST', `/public-tables/${id}/join`),
   campaigns: () => request<CampaignSummary[]>('GET', '/campaigns'),
   campaign: (id: string) => request<CampaignDetail>('GET', `/campaigns/${id}`),
   readyCampaigns: () => request<ReadyCampaignSummary[]>('GET', '/ready-campaigns'),
@@ -121,16 +225,16 @@ export const api = {
   createCampaign: (input: CampaignInput) => request<CampaignDetail>('POST', '/campaigns', input),
   updateCampaign: (id: string, input: CampaignInput) =>
     request<CampaignDetail>('PUT', `/campaigns/${id}`, input),
+  /** A picture for the cover, or null to go back to the drawn map. */
+  setCover: (id: string, cover: File | null) =>
+    cover
+      ? request<CampaignDetail>('PUT', `/campaigns/${id}/cover`, checkImage(cover))
+      : request<CampaignDetail>('DELETE', `/campaigns/${id}/cover`),
   removeCampaign: (id: string) => request<void>('DELETE', `/campaigns/${id}`),
-  createInvite: (id: string) => request<CampaignDetail>('POST', `/campaigns/${id}/invite`),
-  removeInvite: (id: string) => request<CampaignDetail>('DELETE', `/campaigns/${id}/invite`),
-  removeMember: (id: string, userId: string) =>
-    request<void>('DELETE', `/campaigns/${id}/members/${userId}`),
   takeSeat: (id: string, input: SeatInput) =>
     request<TableSeat>('POST', `/campaigns/${id}/seat`, input),
   invite: (code: string) => request<InvitePreview>('GET', `/invites/${encodeURIComponent(code)}`),
-  join: (code: string) =>
-    request<JoinedCampaign>('POST', `/invites/${encodeURIComponent(code)}/join`),
+  join: (code: string) => request<JoinedTable>('POST', `/invites/${encodeURIComponent(code)}/join`),
 
   imageUrl: (imageId: string) => `/api/images/${imageId}`,
   smallImageUrl: (imageId: string) => `/api/images/${imageId}/small`,
@@ -143,6 +247,14 @@ export const api = {
   },
   updateScene: (id: string, sceneId: string, input: SceneInput) =>
     request<void>('PUT', `/campaigns/${id}/scenes/${sceneId}`, input),
+  /** Another picture for the same map. */
+  replaceMap: async (id: string, sceneId: string, file: File) => {
+    const query = new URLSearchParams({ fileName: file.name });
+    const path = `/campaigns/${id}/scenes/${sceneId}/image?${query}`;
+    return request<void>('PUT', path, checkImage(file));
+  },
+  orderScenes: (id: string, sceneIds: readonly string[]) =>
+    request<void>('PUT', `/campaigns/${id}/scenes/order`, { sceneIds }),
   removeScene: (id: string, sceneId: string) =>
     request<void>('DELETE', `/campaigns/${id}/scenes/${sceneId}`),
   showScene: (id: string, sceneId: string) =>
@@ -174,6 +286,8 @@ export const api = {
     request<void>('PUT', `/campaigns/${id}/tokens/${tokenId}/original-picture`),
 
   /** The coins whoever takes the item gets with it. */
+  setTokenStack: (id: string, tokenId: string, input: TokenStackInput) =>
+    request<void>('PUT', `/campaigns/${id}/tokens/${tokenId}/stack`, input),
   setTokenCoins: (id: string, tokenId: string, coins: Purse) =>
     request<void>('PUT', `/campaigns/${id}/tokens/${tokenId}/coins`, coins),
   /** Puts an item of the map in another one, or takes it out again with null. */
@@ -185,31 +299,30 @@ export const api = {
   removePicture: (id: string, kind: PictureKind, subjectId: string) =>
     request<void>('DELETE', `/campaigns/${id}/pictures/${kind}/${subjectId}`),
 
-  earlierMessages: (id: string, before: string) =>
-    request<ChatPage>('GET', `/campaigns/${id}/messages?before=${before}`),
+  earlierMessages: (id: string, side: ChatSide, before: string) =>
+    request<ChatPage>('GET', `/campaigns/${id}/messages?side=${side}&before=${before}`),
   addCharacter: (id: string, input: CharacterInput) =>
     request<CreatedItem>('POST', `/campaigns/${id}/characters`, input),
+  makeCharacter: (id: string, input: NewCharacterInput) =>
+    request<CreatedItem>('POST', `/campaigns/${id}/characters/guided`, input),
   /** A copy of a character of the profile. */
   bringCharacter: (id: string, input: SavedCharacterInput) =>
     request<CreatedItem>('POST', `/campaigns/${id}/characters/saved`, input),
   updateCharacter: (id: string, characterId: string, input: CharacterInput) =>
     request<void>('PUT', `/campaigns/${id}/characters/${characterId}`, input),
+  /** The person plays it from now on. */
+  playCharacter: (id: string, characterId: string, input: PlayInput) =>
+    request<void>('POST', `/campaigns/${id}/characters/${characterId}/play`, input),
+  levelUp: (id: string, characterId: string, choice: LevelUp) =>
+    request<LevelGain>('POST', `/campaigns/${id}/characters/${characterId}/level`, choice),
   changeHitPoints: (id: string, characterId: string, change: HitPointChange) =>
     request<void>('POST', `/campaigns/${id}/characters/${characterId}/hit-points`, change),
   changeCharacter: (id: string, characterId: string, change: CharacterChange) =>
     request<void>('POST', `/campaigns/${id}/characters/${characterId}/changes`, change),
   removeCharacter: (id: string, characterId: string) =>
     request<void>('DELETE', `/campaigns/${id}/characters/${characterId}`),
-  setPortrait: async (id: string, characterId: string, choice: PortraitChoice) => {
-    const path = `/campaigns/${id}/characters/${characterId}/portrait`;
-    const { crop } = choice;
-    if ('look' in choice) {
-      const suggested: SuggestedPortrait = { look: choice.look, crop };
-      return request<void>('PUT', `${path}/suggested`, suggested);
-    }
-    const query = new URLSearchParams({ x: `${crop.x}`, y: `${crop.y}`, size: `${crop.size}` });
-    return request<void>('PUT', `${path}?${query}`, checkImage(choice.file));
-  },
+  setPortrait: (id: string, characterId: string, choice: PortraitChoice) =>
+    sendPortrait(`/campaigns/${id}/characters/${characterId}/portrait`, choice),
   cropPortrait: (id: string, characterId: string, crop: Crop) =>
     request<void>('PUT', `/campaigns/${id}/characters/${characterId}/portrait/crop`, crop),
   removePortrait: (id: string, characterId: string) =>
@@ -232,6 +345,8 @@ export const api = {
     request<void>('PUT', `/campaigns/${id}/pages/${pageId}`, input),
   placePage: (id: string, pageId: string, place: StoryPlace | null) =>
     request<void>('PUT', `/campaigns/${id}/pages/${pageId}/place`, { place }),
+  renameChapter: (id: string, chapter: string, name: string) =>
+    request<void>('PUT', `/campaigns/${id}/pages/chapter`, { chapter, name }),
   orderPages: (id: string, pageIds: readonly string[]) =>
     request<void>('PUT', `/campaigns/${id}/pages/order`, { pageIds }),
   removePage: (id: string, pageId: string) =>

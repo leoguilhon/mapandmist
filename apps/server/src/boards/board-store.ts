@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { changeHealth, Health, ItemStack, Purse, type HitPointChange } from '@app/dnd5e';
-import { Fog, type Grid, type Scene, type Token, type TokenInput } from '@app/shared';
+import { Fog, keepOnMap, type Grid, type Scene, type Token, type TokenInput } from '@app/shared';
 import { Fight } from '../combat/fight.js';
 import {
   Prisma,
@@ -22,6 +22,12 @@ export interface StoredScenes {
   readonly activeId: string | null;
   readonly scenes: readonly StoredScene[];
 }
+
+const SCENE_ORDER: Prisma.SceneOrderByWithRelationInput[] = [
+  { position: 'asc' },
+  { createdAt: 'asc' },
+  { id: 'asc' },
+];
 
 /** The scene as its game master sees it. */
 export function sceneOf(row: SceneRow & { image: Image }): Scene {
@@ -71,11 +77,11 @@ export function tokenOf(row: TokenRow): Token {
 export class BoardStore {
   constructor(@Inject(DATABASE) private readonly db: Database) {}
 
-  /** Newest scene first. */
+  /** In the order the game master gave them. */
   async scenes(campaignId: string): Promise<StoredScenes> {
     const campaign = await this.db.campaign.findUnique({
       where: { id: campaignId },
-      include: { scenes: { include: { image: true }, orderBy: { createdAt: 'desc' } } },
+      include: { scenes: { include: { image: true }, orderBy: SCENE_ORDER } },
     });
     return {
       activeId: campaign?.activeSceneId ?? null,
@@ -129,4 +135,13 @@ export class BoardStore {
       return health;
     });
   }
+}
+
+/** Pins are placed by their middle, tokens by their corner. */
+export function middleOnMap(
+  scene: Pick<Scene, 'width' | 'height' | 'grid'>,
+  { x, y }: { readonly x: number; readonly y: number },
+) {
+  const corner = keepOnMap(scene, 1, { x: x - 0.5, y: y - 0.5 });
+  return { x: corner.x + 0.5, y: corner.y + 0.5 };
 }

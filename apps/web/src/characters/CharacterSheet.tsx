@@ -6,6 +6,7 @@ import {
   copyItem,
   copySpell,
   initiativeModifier,
+  LEVEL_MAX,
   newItem,
   newSpell,
   passivePerception,
@@ -20,8 +21,9 @@ import {
   type Sheet,
 } from '@app/dnd5e';
 import type { CampaignDetail, Character } from '@app/shared';
-import { ArrowLeft, ImagePlus, MoonStar, Pencil } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { ArrowLeft, ChevronsUp, ImagePlus, MoonStar, Pencil } from 'lucide-react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { useAccount } from '../account/account-context.js';
 import { RollOptions } from '../chat/RollOptions.js';
 import type { Rolls } from '../chat/use-rolls.js';
 import { ItemForm } from '../compendium/ItemForm.js';
@@ -31,6 +33,7 @@ import { copy } from '../copy.js';
 import { ConfirmDialog } from '../ui/ConfirmDialog.js';
 import { LoadError, Loading } from '../ui/Notice.js';
 import { Attacks } from './Attacks.js';
+import type { CharacterCalls } from './calls.js';
 import { describe, SKILLS_BY_NAME } from './describe.js';
 import { Face } from './Face.js';
 import { formatDistance, signed } from './format.js';
@@ -41,7 +44,14 @@ import type { TileActions } from './ItemTile.js';
 import { KnownSpellPage } from './KnownSpellPage.js';
 import { newId } from './new-id.js';
 import { PortraitDialog } from './PortraitDialog.js';
+import { SaveCharacter } from './SaveCharacter.js';
 import { Spellbook } from './Spellbook.js';
+
+/** With what every class gains at every level, which few games need. */
+const LevelUpDialog = lazy(async () => {
+  const { LevelUpDialog: component } = await import('./LevelUpDialog.js');
+  return { default: component };
+});
 
 const text = copy.sheet;
 const { abilities: abilityNames, skills: skillNames } = copy.rules;
@@ -50,8 +60,10 @@ export const SHEET_PARTS = ['sheet', 'inventory', 'spells'] as const;
 export type SheetPart = (typeof SHEET_PARTS)[number];
 
 interface CharacterSheetProps {
-  readonly campaign: CampaignDetail;
+  /** Null for a character at home, where there are no dice and nothing is spent. */
+  readonly campaign: CampaignDetail | null;
   readonly character: Character;
+  readonly calls: CharacterCalls;
   readonly compendium: Compendium;
   readonly rolls: Rolls;
   readonly connected: boolean;
@@ -79,6 +91,7 @@ interface CharacterSheetProps {
 export function CharacterSheet({
   campaign,
   character,
+  calls,
   compendium,
   rolls,
   connected,
@@ -100,7 +113,12 @@ export function CharacterSheet({
   /** The item or spell on screen instead of the sheet, by its id in the character. */
   const [openId, setOpenId] = useState<string>();
   const [lastId, setLastId] = useState<string>();
-  const [dialog, setDialog] = useState<'item' | 'spell' | 'edit' | 'rest' | 'portrait'>();
+  const [dialog, setDialog] = useState<'item' | 'spell' | 'edit' | 'rest' | 'portrait' | 'level'>();
+  const account = useAccount();
+  /** As the server has it: their own, or one of nobody in a campaign they run. */
+  const canSave =
+    campaign !== null &&
+    (character.ownerId === account.id || (campaign.role === 'gm' && character.ownerId === null));
   const kit = compendium.kitOf(state);
   const held = kit?.items.find((one) => one.id === openId);
   const known = kit?.spells.find((one) => one.id === openId);
@@ -138,7 +156,24 @@ export function CharacterSheet({
   const dialogs = (
     <>
       {dialog === 'portrait' && (
-        <PortraitDialog campaignId={campaign.id} character={character} onClose={closeDialog} />
+        <PortraitDialog calls={calls} character={character} onClose={closeDialog} />
+      )}
+      {dialog === 'level' && (
+        <Suspense fallback={null}>
+          <LevelUpDialog
+            calls={calls}
+            isHome={!campaign}
+            character={character}
+            spellName={(srdId) => compendium.findSpell(srdId)?.name ?? srdId}
+            canSave={canSave}
+            onSpells={() => {
+              closeDialog();
+              onPart('spells');
+              onFind('spells');
+            }}
+            onClose={closeDialog}
+          />
+        </Suspense>
       )}
       {dialog === 'rest' && (
         <ConfirmDialog
@@ -189,8 +224,10 @@ export function CharacterSheet({
       ...textActions(held?.item.name ?? known?.spell.name ?? ''),
     };
     return (
-      <div ref={ref} className="sheet">
-        <RollOptions choice={rolls.choice} onChange={rolls.setChoice} campaign={campaign} />
+      <div ref={ref} className={campaign ? 'sheet' : 'sheet sheet-home'}>
+        {campaign && (
+          <RollOptions choice={rolls.choice} onChange={rolls.setChoice} campaign={campaign} />
+        )}
         {held && (
           <HeldItemPage
             key={held.id}
@@ -230,7 +267,7 @@ export function CharacterSheet({
   }
 
   return (
-    <div ref={ref} className="sheet">
+    <div ref={ref} className={campaign ? 'sheet' : 'sheet sheet-home'}>
       <header className="sheet-header">
         <button
           type="button"
@@ -272,7 +309,7 @@ export function CharacterSheet({
           </button>
         ))}
       </div>
-      {part !== 'inventory' && (
+      {campaign && part !== 'inventory' && (
         <RollOptions choice={rolls.choice} onChange={rolls.setChoice} campaign={campaign} />
       )}
       {!kit &&
@@ -284,16 +321,31 @@ export function CharacterSheet({
 
       {part === 'sheet' && (
         <>
-          <HitPoints health={{ ...state, maximum: sheet.maxHitPoints }} onChange={onHitPoints} />
-          <button
-            type="button"
-            className="button button-quiet long-rest"
-            onClick={() => setDialog('rest')}
-          >
-            <MoonStar aria-hidden />
-            {text.longRest}
-          </button>
+          {campaign && (
+            <HitPoints health={{ ...state, maximum: sheet.maxHitPoints }} onChange={onHitPoints} />
+          )}
+          <div className="sheet-growth">
+            {campaign && (
+              <button type="button" className="button" onClick={() => setDialog('rest')}>
+                <MoonStar aria-hidden />
+                {text.longRest}
+              </button>
+            )}
+            {sheet.level < LEVEL_MAX && (
+              <button type="button" className="button" onClick={() => setDialog('level')}>
+                <ChevronsUp aria-hidden />
+                {copy.levelUp.open(sheet.level + 1)}
+              </button>
+            )}
+            {canSave && <SaveCharacter character={character} />}
+          </div>
           <dl className="sheet-facts">
+            {!campaign && (
+              <div>
+                <dt>{copy.atHome.hitPoints}</dt>
+                <dd>{sheet.maxHitPoints}</dd>
+              </div>
+            )}
             <div>
               <dt>{text.armorClass}</dt>
               <dd>{kit ? armorClassOf(sheet, kit.items).total : '…'}</dd>
@@ -409,7 +461,7 @@ export function CharacterSheet({
           onPrepare={(spellId, prepared) =>
             change({ kind: 'change-spell', id: spellId, to: { prepared } })
           }
-          onSlots={(level, used) => change({ kind: 'slots', level, used })}
+          onSlots={campaign && ((level, used) => change({ kind: 'slots', level, used }))}
           onFind={() => onFind('spells')}
           onWrite={() => setDialog('spell')}
         />

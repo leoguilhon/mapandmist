@@ -10,7 +10,9 @@ export const FOG_AREAS_MAX = 400;
 export const FOG_POINTS_MAX = 160;
 
 /** Room around the largest map, so an area may go past its edges. */
-const Pixel = z.int().min(-10_000).max(20_000);
+const PIXEL_MIN = -10_000;
+const PIXEL_MAX = 20_000;
+const Pixel = z.int().min(PIXEL_MIN).max(PIXEL_MAX);
 
 export const FogArea = z.strictObject({
   /** False covers again what was revealed. */
@@ -30,6 +32,16 @@ export type Fog = readonly FogArea[];
 
 export const FogInput = z.strictObject({ on: z.boolean() });
 export type FogInput = z.infer<typeof FogInput>;
+
+/** The same areas on a map whose squares are larger or smaller by this much. */
+export function scaleFog(fog: Fog, scale: number): FogArea[] {
+  const pixel = (value: number) =>
+    Math.min(PIXEL_MAX, Math.max(PIXEL_MIN, Math.round(value * scale)));
+  return fog.map(({ reveals, points }) => ({
+    reveals,
+    points: points.map(([x, y]) => [pixel(x), pixel(y)]),
+  }));
+}
 
 /** An area over everything, a little past the edges. */
 export function wholeMap({ width, height }: Pick<Scene, 'width' | 'height'>): Points {

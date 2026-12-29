@@ -1,5 +1,6 @@
+import { isDeepStrictEqual } from 'node:util';
 import { randomInt } from 'node:crypto';
-import { parseFormula, rollFormula, type Formula } from '@app/dice';
+import { canThrow, parseFormula, rolledDice, rollFormula, type Formula } from '@app/dice';
 import {
   abilityModifier,
   castingNumbers,
@@ -41,9 +42,11 @@ import {
   type CampaignRole,
   type Character,
   type ChatMessage,
+  type DiceThrow,
   type DropContent,
   type ErrorCode,
   type GiveContent,
+  type Hero,
   type PartyMember,
   type Scene,
   type TableMessages,
@@ -115,7 +118,11 @@ interface Seat extends Member {
   characters: Set<string>;
 }
 
-type NewMessage = Pick<ChatMessage, 'content'> & { readonly speaker?: string | null };
+type NewMessage = Pick<ChatMessage, 'content'> & {
+  readonly speaker?: string | null;
+  /** How the dice of a roll left a hand, for its readers to watch; it is not kept. */
+  readonly thrown?: DiceThrow | undefined;
+};
 
 /** A token as it is right now: moved and hurt without reading everything again. */
 type LiveToken = Token & { x: number; y: number; health: Health | null; open: boolean | null };
@@ -171,6 +178,7 @@ export class TableRoom extends Room {
   private readonly seats = new Map<string, Seat>();
   private scenes: StoredScenes = { activeId: null, scenes: [] };
   private party: readonly PartyMember[] = [];
+  private heroes: readonly Hero[] = [];
   private opened = new Map<string, OpenScene>();
   private readonly boardTasks = new TaskQueue();
   private readonly chatTasks = new TaskQueue();
@@ -222,6 +230,7 @@ export class TableRoom extends Room {
       }),
       this.chatTasks.add(async () => {
         this.party = await characters.party(campaignId);
+        this.heroes = await characters.heroes(campaignId);
       }),
     ]);
   }
@@ -247,11 +256,12 @@ export class TableRoom extends Room {
     void this.chatTasks.add(async () => {
       await this.showCharacters(client);
       this.sendTo(client, 'party', this.party);
+      this.sendTo(client, 'heroes', this.heroes);
       await this.showCreatures(client);
       await this.showItems(client);
       await this.showPictures(client);
       await this.showStory(client);
-      this.sendTo(client, 'chat', await TableRoom.services.chat.page(this.campaignId, member));
+      this.sendTo(client, 'chat', await TableRoom.services.chat.latest(this.campaignId, member));
     });
   }
 
@@ -274,6 +284,11 @@ export class TableRoom extends Room {
     this.broadcast(type, message);
   }
 
+  hasGroup(): boolean {
+    const roles = new Set([...this.seats.values()].map(({ role }) => role));
+    return roles.has('gm') && roles.has('player');
+  }
+
   /** Reads the scenes and tokens again and sends everyone their view. */
   refreshBoard(): void {
     void this.boardTasks.add(async () => {
@@ -282,7 +297,9 @@ export class TableRoom extends Room {
         .filter((token) => token !== undefined);
       this.scenes = await TableRoom.services.boards.scenes(this.campaignId);
       this.opened = new Map();
-      for (const client of this.clients) await this.show(client);
+      // A copy, here and wherever sending waits: someone may leave in the meantime, and then
+      // the one after them would be left out.
+      for (const client of [...this.clients]) await this.show(client);
       // Tokens being dragged stay in the hand that holds them.
       for (const { id, x, y } of inTheAir) {
         const token = this.findToken(id);
@@ -301,6 +318,7 @@ export class TableRoom extends Room {
     void this.chatTasks.add(async () => {
       const character = await TableRoom.services.characters.find(this.campaignId, id);
       this.updateParty(id, character);
+      await this.updateHeroes();
       for (const client of this.clients) {
         const seat = this.seats.get(client.sessionId);
         if (!seat) continue;
@@ -323,6 +341,14 @@ export class TableRoom extends Room {
     this.tell('party', this.party);
   }
 
+  /** Nobody is told when what they know of the offered characters stays the same. */
+  private async updateHeroes(): Promise<void> {
+    const heroes = await TableRoom.services.characters.heroes(this.campaignId);
+    if (isDeepStrictEqual(heroes, this.heroes)) return;
+    this.heroes = heroes;
+    this.tell('heroes', heroes);
+  }
+
   /** Sends a creature to the game master, or tells them it is gone. */
   refreshCreature(id: string): void {
     void this.chatTasks.add(async () => {
@@ -342,7 +368,7 @@ export class TableRoom extends Room {
   /** Players are not told about what they do not see. */
   refreshPictures(areOpenToPlayers: boolean): void {
     void this.chatTasks.add(async () => {
-      for (const client of this.clients) {
+      for (const client of [...this.clients]) {
         if (areOpenToPlayers || this.seats.get(client.sessionId)?.role === 'gm') {
           await this.showPictures(client);
         }
@@ -367,15 +393,16 @@ export class TableRoom extends Room {
     void this.chatTasks.add(async () => {
       this.party = await TableRoom.services.characters.party(this.campaignId);
       this.tell('party', this.party);
-      for (const client of this.clients) await this.showCharacters(client);
+      await this.updateHeroes();
+      for (const client of [...this.clients]) await this.showCharacters(client);
     });
   }
 
   /** Closes every connection of one person, or of everyone. */
-  dismiss(userId?: string): void {
+  dismiss(userId?: string, code = TABLE_CLOSED): void {
     for (const client of [...this.clients]) {
       if (userId === undefined || this.seats.get(client.sessionId)?.userId === userId) {
-        client.leave(TABLE_CLOSED);
+        client.leave(code);
       }
     }
   }
@@ -407,7 +434,7 @@ export class TableRoom extends Room {
   private async roll(
     seat: Seat,
     client: Client,
-    { formula, label, tokenId, mode, to }: RollMessage,
+    { formula, label, tokenId, mode, to, thrown }: RollMessage,
   ): Promise<void> {
     const parsed = parseFormula(formula);
     if (!parsed) return;
@@ -420,6 +447,7 @@ export class TableRoom extends Room {
     await this.say(seat, client, to === 'everyone' && token?.isSecret ? 'gm' : to, {
       speaker: token?.name ?? null,
       content: { kind: 'roll', label, check: null, note: '', mode: applied, result },
+      thrown,
     });
   }
 
@@ -819,7 +847,7 @@ export class TableRoom extends Room {
   private async check(
     seat: Seat,
     client: Client,
-    { characterId, check, mode, to }: CheckMessage,
+    { characterId, check, mode, to, thrown }: CheckMessage,
   ): Promise<void> {
     const character = await TableRoom.services.characters.find(this.campaignId, characterId);
     const allowed = character && mayOpen(seat, character) ? character : undefined;
@@ -841,6 +869,7 @@ export class TableRoom extends Room {
         mode: takesMode(check) ? mode : 'normal',
         result,
       },
+      thrown,
     });
     if (said && check.kind === 'initiative') {
       const modifier = initiativeModifier(allowed.sheet);
@@ -921,17 +950,23 @@ export class TableRoom extends Room {
     return true;
   }
 
-  /** Keeps a message and sends it to those who may read it. */
+  /**
+   * Keeps a message and sends it to those who may read it. The throw of a roll goes with it and
+   * never by itself: whoever may not read the roll must not learn that there was one.
+   */
   private async publish(
     seat: Seat,
     to: Audience,
-    { content, speaker = null }: NewMessage,
+    { content, speaker = null, thrown }: NewMessage,
   ): Promise<void> {
     const { chat } = TableRoom.services;
     const message = await chat.record(this.campaignId, seat, { to, speaker, content });
+    const canBeSeen = content.kind === 'roll' && canThrow(rolledDice(content.result).map(sidesOf));
     for (const other of this.clients) {
       const reader = this.seats.get(other.sessionId);
-      if (reader && mayRead(reader, message)) this.sendTo(other, 'said', message);
+      if (!reader || !mayRead(reader, message)) continue;
+      if (thrown && canBeSeen) this.sendTo(other, 'thrown', { message, thrown });
+      else this.sendTo(other, 'said', message);
     }
   }
 
@@ -1100,7 +1135,9 @@ export class TableRoom extends Room {
   }
 }
 
-/** Dice are rolled here, never by the people who hope for a number. */
+const sidesOf = ({ sides }: { readonly sides: number }) => sides;
+
+/** Dice are rolled here, never by the people who hope for a number, however they throw them. */
 function roll(formula: Formula) {
   return rollFormula(formula, (sides) => randomInt(1, sides + 1));
 }

@@ -1,4 +1,4 @@
-import type { CampaignDetail } from '@app/shared';
+import type { TableDetail } from '@app/shared';
 import { Check, Copy, Link2 } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { api } from '../api.js';
@@ -8,17 +8,17 @@ import { useSubmit } from '../ui/use-submit.js';
 const text = copy.invite;
 
 interface InvitePanelProps {
-  readonly campaign: CampaignDetail;
-  readonly onChange: (campaign: CampaignDetail) => void;
+  readonly table: TableDetail;
+  readonly onChange: (table: TableDetail) => void;
 }
 
-/** The game master's invite link: create, copy, replace or switch off. */
-export function InvitePanel({ campaign, onChange }: InvitePanelProps) {
+/** The invite link of a table: create, copy, replace or switch off. */
+export function InvitePanel({ table, onChange }: InvitePanelProps) {
   const { busy, error, submit } = useSubmit();
   const linkRef = useRef<HTMLInputElement>(null);
   const [copiedLink, setCopiedLink] = useState<string>();
   const [copyByHand, setCopyByHand] = useState(false);
-  const { id, inviteCode } = campaign;
+  const { id, inviteCode } = table;
   const link = inviteCode ? `${window.location.origin}/invite/${inviteCode}` : undefined;
   const copied = link !== undefined && copiedLink === link;
 

@@ -1,10 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import {
+  canThrow,
+  diceOf,
   formatFormula,
   modifierTerms,
   naturalD20,
   parseFormula,
   repeatFormula,
+  rolledDice,
   rollFormula,
   simplifyFormula,
 } from './index.js';
@@ -112,5 +115,30 @@ describe('combining formulas', () => {
     expect(formatFormula(simplifyFormula(repeatFormula(parseFormula('1d4 + 1')!, 3)))).toBe(
       '3d4 + 3',
     );
+  });
+});
+
+describe('dice thrown by hand', () => {
+  it('are the same before and after the roll, in the same order', () => {
+    const formula = parseFormula('2d6 + 3 - 1d4 + 2d20kh1')!;
+    expect(diceOf(formula)).toEqual([6, 6, 4, 20, 20]);
+    const rolled = rolledDice(rollFormula(formula, loaded(5, 6, 4, 2, 19)));
+    expect(rolled.map(({ sides }) => sides)).toEqual(diceOf(formula));
+    expect(rolled.map(({ value }) => value)).toEqual([5, 6, 4, 2, 19]);
+    expect(rolled.map(({ kept }) => kept)).toEqual([true, true, true, false, true]);
+  });
+
+  it.each([
+    ['1d4 + 1d6 + 1d8 + 1d10 + 1d12 + 1d20 + 1d100', true],
+    ['12d6', true],
+    ['13d6', false],
+    // Each of them is two dice.
+    ['6d100', true],
+    ['7d100', false],
+    // There is no such solid.
+    ['1d3', false],
+    ['1d20 + 1d2', false],
+  ])('%s: %s', (text, fits) => {
+    expect(canThrow(diceOf(parseFormula(text)!))).toBe(fits);
   });
 });

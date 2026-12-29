@@ -7,10 +7,11 @@ import {
   type Scene,
   type SceneInput,
 } from '@app/shared';
-import { Grid3x3, Trash2 } from 'lucide-react';
+import { Grid3x3, ImageUp, Trash2 } from 'lucide-react';
 import { useId } from 'react';
 import { copy } from '../copy.js';
 import { Field } from '../ui/Field.js';
+import { ImageInput } from '../ui/ImageInput.js';
 import { NumberInput } from '../ui/NumberInput.js';
 import { useSubmit } from '../ui/use-submit.js';
 
@@ -23,6 +24,8 @@ interface SceneSettingsProps {
   readonly onDraft: (draft: SceneInput) => void;
   readonly onAlign: () => void;
   readonly onSave: (input: SceneInput) => Promise<void>;
+  /** Puts another picture under everything that is on the map. */
+  readonly onReplace: (file: File) => Promise<void>;
   readonly onRemove: () => void;
 }
 
@@ -33,11 +36,14 @@ export function SceneSettings({
   onDraft,
   onAlign,
   onSave,
+  onReplace,
   onRemove,
 }: SceneSettingsProps) {
   const { busy, error, submit } = useSubmit();
   const { grid } = draft;
   const offsetHintId = useId();
+  const replaceHintId = useId();
+  const replacing = useSubmit();
   const setGrid = (changes: Partial<Grid>) => onDraft({ ...draft, grid: { ...grid, ...changes } });
 
   return (
@@ -118,13 +124,31 @@ export function SceneSettings({
           </label>
         ))}
       </fieldset>
+      <div className="field">
+        <ImageInput
+          disabled={busy || replacing.busy}
+          describedBy={replaceHintId}
+          onFile={(file) => void replacing.submit(() => onReplace(file))}
+        >
+          <ImageUp aria-hidden />
+          <span role="status">{replacing.busy ? text.replacing : text.replace}</span>
+        </ImageInput>
+        <p id={replaceHintId} className="field-hint">
+          {text.replaceHint}
+        </p>
+        {replacing.error && (
+          <p className="form-error" role="alert">
+            {replacing.error}
+          </p>
+        )}
+      </div>
       {error && (
         <p className="form-error" role="alert">
           {error}
         </p>
       )}
       <div className="panel-actions">
-        <button type="submit" className="button button-primary" disabled={busy}>
+        <button type="submit" className="button button-primary" disabled={busy || replacing.busy}>
           {text.save}
         </button>
         <button type="button" className="button button-danger" onClick={onRemove}>

@@ -297,7 +297,7 @@ export const PAGES = {
       - **The Pyre family** kept the key. Nobody in Waterstone has been called Pyre for three generations. Where is the key, and what does it open?
       - **The flour has traveled.** Two gray sacks were sold last week to a merchant heading for the coast.
       - **The Thirst has learned names.** Months later, someone in the group hears a familiar voice coming out of a well.
-      - **The road.** A week’s travel away is Threeoaks, where goblins have been robbing the wagons. It is the start of “The Dragon of Mount Ash”, the other ready campaign, which also begins at 1st level: a group already at 2nd can skip the first chapter.
+      - **The road.** A week’s travel away is Threeoaks, where goblins have been robbing the wagons. It is the start of “The Dragon of Mount Ash”, another ready campaign, which also begins at 1st level: a group already at 2nd can skip the first chapter.
     `,
   },
 } satisfies Readonly<Record<string, PageText>>;

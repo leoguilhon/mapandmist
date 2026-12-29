@@ -1,5 +1,6 @@
+import { randomUUID } from 'node:crypto';
 import { readdir } from 'node:fs/promises';
-import { IMAGE_BYTES_MAX, type Grid } from '@app/shared';
+import { IMAGE_BYTES_MAX, type FogArea, type Grid } from '@app/shared';
 import sharp from 'sharp';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { nextName } from '../src/boards/token-names.js';
@@ -102,6 +103,8 @@ describe('map images', () => {
     expect(await send(svg)).toEqual([415, 'image-invalid']);
     expect(await send(svg, 'image/svg+xml')).toEqual([415, 'image-invalid']);
     expect(await send(Buffer.alloc(IMAGE_BYTES_MAX + 1))).toEqual([413, 'image-too-large']);
+    const huge = await picture(16_000, 9_400).png().toBuffer();
+    expect(await send(huge)).toEqual([413, 'image-too-detailed']);
     expect(await api.database.image.count({ where: { campaignId: id } })).toBe(0);
   });
 
@@ -180,7 +183,7 @@ describe('who may change the board', () => {
   });
 
   it('gives tokens only to people of the campaign and takes them back when someone leaves', async () => {
-    const { gm, players, id, sceneId, seats, addToken } = await table('Bia');
+    const { gm, players, id, tableId, sceneId, seats, addToken } = await table('Bia');
     const stranger = await api.signUp('Estranho');
     const refused = await api.call('POST', `/campaigns/${id}/scenes/${sceneId}/tokens`, {
       body: { ...TOKEN, ownerId: stranger.id },
@@ -191,7 +194,7 @@ describe('who may change the board', () => {
     await addToken({ ownerId: bia!.id });
     const { told } = seats[0]!;
     await vi.waitFor(() => expect(told.board?.tokens[0]?.ownerId).toBe(bia!.id));
-    await api.call('DELETE', `/campaigns/${id}/members/${bia!.id}`, { cookie: gm.cookie });
+    await api.call('DELETE', `/tables/${tableId}/members/${bia!.id}`, { cookie: gm.cookie });
     await vi.waitFor(() => expect(told.board?.tokens[0]?.ownerId).toBeNull());
   });
 });
@@ -236,6 +239,143 @@ describe('scenes on the table', () => {
       // An offset of more than a square is the same as what is left over.
       expect(told.board?.scene.grid).toEqual({ ...grid, offsetX: 10 });
     }
+  });
+});
+
+describe('another picture for a map', () => {
+  const FOG: FogArea = {
+    reveals: true,
+    points: [
+      [0, 0],
+      [100, 0],
+      [100, 100],
+      [0, 100],
+    ],
+  };
+  /** The map of the table is 600 x 400, with squares of 20 pixels. */
+  async function redraw(file: Buffer, fileName = 'taverna.png') {
+    const opened = await table('Bia');
+    const { gm, id, sceneId, act, addToken, drawFog, seats } = opened;
+    const [master] = seats;
+    await act('PUT', `/scenes/${sceneId}`, {
+      name: 'Taverna',
+      grid: { size: 20, offsetX: 10, offsetY: 5, visible: true, tone: 'light' },
+    });
+    const near = await addToken({ x: 2, y: 3 });
+    const far = await addToken({ name: 'Orc', x: 28, y: 2 });
+    const page = { chapter: '', title: 'Adega', text: '' };
+    const pageId = await act('POST', '/pages', page);
+    await act('PUT', `/pages/${pageId}/place`, { place: { sceneId, x: 27.5, y: 2.5 } });
+    await act('PUT', `/scenes/${sceneId}/fog`, { on: true });
+    await drawFog(FOG);
+    const old = await api.database.scene.findUniqueOrThrow({ where: { id: sceneId } });
+    const path = `/campaigns/${id}/scenes/${sceneId}/image?${new URLSearchParams({ fileName })}`;
+    const reply = await api.upload('PUT', path, file, { cookie: gm.cookie });
+    expect(reply.status).toBe(204);
+    const scene = await api.database.scene.findUniqueOrThrow({ where: { id: sceneId } });
+    await vi.waitFor(() => expect(master!.told.board?.scene.imageId).toBe(scene.imageId));
+    const placeOf = (tokenId: string) => {
+      const { x, y } = master!.told.board!.tokens.find((token) => token.id === tokenId)!;
+      return { x, y };
+    };
+    const pin = () => api.database.storyPage.findUniqueOrThrow({ where: { id: pageId } });
+    return {
+      ...opened,
+      old,
+      scene,
+      path,
+      near: placeOf(near),
+      far: placeOf(far),
+      pin: await pin(),
+    };
+  }
+
+  it('keeps everything on its squares when the same map comes in another size', async () => {
+    const { id, old, scene, near, far, pin, seats } = await redraw(
+      await picture(1200, 800).png().toBuffer(),
+    );
+    expect(scene).toMatchObject({ gridSize: 40, gridOffsetX: 20, gridOffsetY: 10 });
+    expect(scene.fogAreas).toEqual([
+      {
+        reveals: true,
+        points: [
+          [0, 0],
+          [200, 0],
+          [200, 200],
+          [0, 200],
+        ],
+      },
+    ]);
+    expect([near, far]).toEqual([
+      { x: 2, y: 3 },
+      { x: 28, y: 2 },
+    ]);
+    expect(pin).toMatchObject({ x: 27.5, y: 2.5 });
+    // The old picture is gone, and players get the new one under the fog by another name.
+    expect(await api.database.image.count({ where: { campaignId: id } })).toBe(1);
+    expect(scene.veilId).not.toBe(old.veilId);
+    await vi.waitFor(() => expect(seats[1]!.told.board?.scene.imageId).toBe(scene.veilId));
+  });
+
+  it('keeps the size of the squares when the map got more room', async () => {
+    const { scene, far } = await redraw(await picture(900, 400).png().toBuffer());
+    expect(scene).toMatchObject({ gridSize: 20, gridOffsetX: 10, gridOffsetY: 5 });
+    expect(far).toEqual({ x: 28, y: 2 });
+  });
+
+  it('leaves nothing outside a smaller map, where nobody would find it', async () => {
+    const { near, far, pin } = await redraw(await picture(300, 400).png().toBuffer());
+    expect(near).toEqual({ x: 2, y: 3 });
+    expect(far.x).toBeLessThan(15);
+    expect(pin.x).toBeLessThan(15);
+  });
+
+  it('takes the size of the squares from the name of the file', async () => {
+    const file = await picture(1500, 500).png().toBuffer();
+    const { scene } = await redraw(file, 'taverna 30x10.png');
+    expect(scene).toMatchObject({ gridSize: 50, gridOffsetX: 25, gridOffsetY: 12.5 });
+  });
+
+  it('only comes from the game master, and only when it is one', async () => {
+    const { gm, players, path, scene } = await redraw(await picture(600, 400).png().toBuffer());
+    const send = async (person: Person, to: string, file: Buffer) =>
+      (await api.upload('PUT', to, file, { cookie: person.cookie })).status;
+    const file = await picture(600, 400).png().toBuffer();
+    expect(await send(players[0]!, path, file)).toBe(403);
+    expect(await send(await api.signUp('Estranho'), path, file)).toBe(404);
+    expect(await send(gm, path, Buffer.from('hello'))).toBe(415);
+    expect(await send(gm, path.replace(scene.id, randomUUID()), file)).toBe(404);
+    const now = await api.database.scene.findUniqueOrThrow({ where: { id: scene.id } });
+    expect(now.imageId).toBe(scene.imageId);
+  });
+});
+
+describe('the order of the maps', () => {
+  it('is the one they were sent in until the game master changes it', async () => {
+    const { gm, players, id } = await api.group('Bia');
+    const [first, second, third] = [
+      ...[await addScene(gm, id), await addScene(gm, id), await addScene(gm, id)],
+    ] as [string, string, string];
+    const { told } = await sit(api, gm, id);
+    const listed = () => told.scenes?.scenes.map((scene) => scene.id);
+    await vi.waitFor(() => expect(listed()).toEqual([first, second, third]));
+    // Without a map for the players yet, the game master starts at the first.
+    await vi.waitFor(() => expect(told.board?.scene.id).toBe(first));
+
+    const order = (sceneIds: string[], { cookie }: Person = gm) =>
+      api.call('PUT', `/campaigns/${id}/scenes/order`, { body: { sceneIds }, cookie });
+    expect((await order([third, first, second])).status).toBe(204);
+    await vi.waitFor(() => expect(listed()).toEqual([third, first, second]));
+    for (const wrong of [
+      [first, second],
+      [first, first, second],
+      [first, second, randomUUID()],
+    ]) {
+      expect((await order(wrong)).status).toBe(400);
+    }
+    expect((await order([first, second, third], players[0])).status).toBe(403);
+    const fourth = await addScene(gm, id);
+    await vi.waitFor(() => expect(listed()).toEqual([third, first, second, fourth]));
   });
 });
 

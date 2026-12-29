@@ -1,14 +1,15 @@
-import type { CoverBiome, RuleSystem } from './campaign.js';
+import type { CampaignTeaser } from './group.js';
 
 /** What anyone holding an invite link learns before joining. */
 export interface InvitePreview {
-  readonly campaignName: string;
+  readonly tableName: string;
   readonly gameMaster: string;
-  readonly system: RuleSystem;
-  readonly coverBiome: CoverBiome;
-  readonly coverSeed: number;
+  /** What the table plays, if it has chosen. */
+  readonly campaign: CampaignTeaser | null;
+  /** Whether every seat is taken. */
+  readonly isFull: boolean;
 }
 
-export interface JoinedCampaign {
-  readonly campaignId: string;
+export interface JoinedTable {
+  readonly tableId: string;
 }

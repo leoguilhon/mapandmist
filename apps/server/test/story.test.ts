@@ -50,6 +50,7 @@ describe('the story', () => {
       ['PUT', `/${pageId}`, page('Outra')],
       ['PUT', `/${pageId}/place`, { place: null }],
       ['PUT', '/order', { pageIds: [pageId] }],
+      ['PUT', '/chapter', { chapter: 'A vila', name: 'Outra' }],
       ['DELETE', `/${pageId}`, undefined],
     ] as const) {
       const send = (cookie: string | undefined) =>
@@ -86,6 +87,42 @@ describe('the story', () => {
     });
     expect(again.status).toBe(404);
     expect(master.told.closed).toBeUndefined();
+  });
+
+  it('keeps links when a page or a whole chapter gets another name', async () => {
+    const { master, act, id, gm, titles } = await table();
+    const text = 'De [[1. O poço]] até [[a vila|a praça]], com [[Goblin]] e [[O poço]].';
+    const well = await act('POST', '/pages', { ...page('1. O poço'), text });
+    await act('POST', '/pages', { ...page('Fim', 'O fundo'), text });
+    await vi.waitFor(() => expect(titles()).toHaveLength(2));
+
+    await act('PUT', `/pages/${well}`, { ...page('1. A cisterna'), text });
+    const texts = () => master.told.story?.map((one) => one.text);
+    const followed = text.replace('1. O poço', '1. A cisterna');
+    await vi.waitFor(() => expect(texts()).toEqual([followed, followed]));
+
+    await act('PUT', '/pages/chapter', { chapter: 'A vila', name: 'O moinho' });
+    const moved = followed.replace('a vila', 'O moinho');
+    await vi.waitFor(() => expect(texts()).toEqual([moved, moved]));
+    expect(master.told.story?.map(({ chapter }) => chapter)).toEqual(['O moinho', 'O fundo']);
+
+    // While another page has the name, the links stay with that one.
+    const twin = await act('POST', '/pages', page('1. A cisterna', 'O fundo'));
+    await vi.waitFor(() => expect(titles()).toHaveLength(3));
+    await act('PUT', `/pages/${twin}`, page('2. Outra', 'O fundo'));
+    await vi.waitFor(() => expect(master.told.pageChanges.at(-1)?.title).toBe('2. Outra'));
+    expect(texts()?.[0]).toBe(moved);
+
+    for (const [body, error] of [
+      [{ chapter: 'O moinho', name: ' ' }, 'invalid-request'],
+      [{ chapter: 'Outro', name: 'Novo' }, 'not-found'],
+    ] as const) {
+      const reply = await api.call('PUT', `/campaigns/${id}/pages/chapter`, {
+        body,
+        cookie: gm.cookie,
+      });
+      expect(reply.body.error).toBe(error);
+    }
   });
 
   it('has places on the maps, which go away with them', async () => {
@@ -130,9 +167,9 @@ describe('the story', () => {
 
 describe('a character that changes hands', () => {
   it('takes its tokens along, but not those of other people', async () => {
-    const { id, act, addToken, master, players } = await table();
+    const { code, act, addToken, master, players } = await table();
     const ana = await api.person('Ana');
-    await api.join(ana, await api.invite(await api.person('Mestre'), id));
+    await api.join(ana, code);
     const sheet = newSheet();
     const characterId = await act('POST', '/characters', { name: 'Kira', ownerId: null, sheet });
     const own = await addToken({ name: 'Kira', characterId });

@@ -110,7 +110,10 @@ type Calling = Pick<Sheet, 'race' | 'className' | 'level'>;
 export interface SavedCharacter extends Calling {
   readonly id: string;
   readonly name: string;
-  readonly campaignName: string;
+  /** Null for one that was not copied from a campaign. */
+  readonly campaignName: string | null;
+  /** Whether anyone may copy it, for its owner; null for other people. */
+  readonly inGallery: boolean | null;
   readonly portrait: { readonly imageId: string; readonly faceId: string } | null;
   /** ISO 8601. */
   readonly savedAt: string;

@@ -1,9 +1,13 @@
 import type { ReadyCampaignSummary } from '@app/shared';
-import { useState } from 'react';
+import { BookOpen, UserRound, UsersRound } from 'lucide-react';
+import { useId, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { api, errorText } from '../api.js';
 import { READY_ART } from '../brand/art.js';
+import { keepPlayerView } from '../board/player-view.js';
 import { copy } from '../copy.js';
+import { language } from '../language.js';
+import { useMadeCampaign } from '../groups/campaign-pick.js';
 import { Dialog } from '../ui/Dialog.js';
 import { LoadError, Loading } from '../ui/Notice.js';
 import { useLoad } from '../ui/use-load.js';
@@ -72,15 +76,35 @@ interface ReadyDialogProps {
   readonly onClose: () => void;
 }
 
-/** What is in a ready campaign, and the button that makes a copy of it. */
+/** What is in a ready campaign, and the two ways to start with a copy of it. */
 function ReadyDialog({ ready, onClose }: ReadyDialogProps) {
   const navigate = useNavigate();
+  const id = useId();
   const { busy, error, submit } = useSubmit();
+  const madeCampaign = useMadeCampaign();
+  /** The story can do without a game master, so nothing here may give it away. */
+  const canPlayAlone = ready.players[0] === 1;
+  const make = () => madeCampaign({ value: `ready:${ready.id}`, newName: '' });
   const start = () =>
     void submit(async () => {
-      const { id } = await api.startReadyCampaign(ready.id);
+      const { id } = await api.createTable({
+        ...{ name: ready.name, description: '', language },
+        // As many seats as the story is for; the door opens later, if they want.
+        ...{ access: 'private', seats: ready.players[1] },
+        campaignId: await make(),
+      });
+      await navigate(`/tables/${id}`);
+    });
+  const playAlone = () =>
+    void submit(async () => {
+      const campaignId = await make();
+      if (campaignId) keepPlayerView(campaignId, true);
+      await navigate(`/campaigns/${campaignId}/table`, { state: { readStory: true } });
+    });
+  const prepare = () =>
+    void submit(async () => {
       // The story is the first thing its game master needs.
-      await navigate(`/campaigns/${id}/table`, { state: { readStory: true } });
+      await navigate(`/campaigns/${await make()}/table`, { state: { readStory: true } });
     });
   return (
     <Dialog title={ready.name} onClose={onClose}>
@@ -88,18 +112,20 @@ function ReadyDialog({ ready, onClose }: ReadyDialogProps) {
         <Cover ready={ready} />
         <Facts ready={ready} />
         <p>{ready.summary}</p>
-        <p className="secret-note">{text.spoilers}</p>
-        <section>
-          <h3>{text.maps}</h3>
-          <ul className="ready-maps">
-            {ready.maps.map(({ id, name }) => (
-              <li key={id}>
-                <img src={api.readyMapUrl(ready.id, id)} alt="" loading="lazy" />
-                {name}
-              </li>
-            ))}
-          </ul>
-        </section>
+        <p className="secret-note">{canPlayAlone ? text.noSpoilers : text.spoilers}</p>
+        {!canPlayAlone && (
+          <section>
+            <h3>{text.maps}</h3>
+            <ul className="ready-maps">
+              {ready.maps.map(({ id, name }) => (
+                <li key={id}>
+                  <img src={api.readyMapUrl(ready.id, id)} alt="" loading="lazy" />
+                  {name}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         <section>
           <h3>{text.story(ready.pageCount)}</h3>
           <ol className="ready-chapters">
@@ -117,20 +143,55 @@ function ReadyDialog({ ready, onClose }: ReadyDialogProps) {
             {error}
           </p>
         )}
-        <div className="form-actions">
-          <button type="button" className="button" onClick={onClose}>
-            {copy.common.cancel}
-          </button>
-          <button
-            type="button"
-            className="button button-primary"
-            data-autofocus
-            disabled={busy}
-            onClick={start}
-          >
-            {busy ? text.starting : text.start}
-          </button>
-        </div>
+        <section>
+          <h3>{text.choose}</h3>
+          <ul className="ready-ways">
+            {canPlayAlone && (
+              <li>
+                <button
+                  type="button"
+                  className="button button-primary"
+                  disabled={busy}
+                  aria-describedby={`${id}-alone`}
+                  onClick={playAlone}
+                >
+                  <UserRound aria-hidden />
+                  {text.alone}
+                </button>
+                <p id={`${id}-alone`}>{text.aloneHint}</p>
+              </li>
+            )}
+            <li>
+              <button
+                type="button"
+                className={canPlayAlone ? 'button' : 'button button-primary'}
+                disabled={busy}
+                aria-describedby={`${id}-start`}
+                onClick={start}
+              >
+                <UsersRound aria-hidden />
+                {text.start}
+              </button>
+              <p id={`${id}-start`}>{text.startHint}</p>
+            </li>
+            <li>
+              <button
+                type="button"
+                className="button"
+                disabled={busy}
+                aria-describedby={`${id}-prepare`}
+                onClick={prepare}
+              >
+                <BookOpen aria-hidden />
+                {text.prepare}
+              </button>
+              <p id={`${id}-prepare`}>{text.prepareHint}</p>
+            </li>
+          </ul>
+          <p className="field-hint" role="status">
+            {busy ? text.copying : canPlayAlone ? text.whichever : text.either}
+          </p>
+        </section>
       </div>
     </Dialog>
   );

@@ -3,8 +3,9 @@ import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { Inject, Injectable } from '@nestjs/common';
 import { artworkFile } from '@app/artwork';
-import { cropInPixels, Fog, type Crop } from '@app/shared';
+import { cropInPixels, Fog, IMAGE_PIXELS_MAX, MAP_SIDE_MAX, type Crop } from '@app/shared';
 import sharp from 'sharp';
+import { knownTo, openTo, runBy, runsPublicTable } from '../campaigns/access.js';
 import { refuse } from '../http/errors.js';
 import { DATABASE, type Database } from '../store/database.js';
 import { Veils } from './veil.js';
@@ -15,12 +16,10 @@ export const UPLOADS_FOLDER = Symbol('UPLOADS_FOLDER');
 export const ARTWORK_FOLDER = Symbol('ARTWORK_FOLDER');
 
 const FORMATS = new Set(['png', 'jpeg', 'webp']);
-/** A small file can hold a huge picture; larger ones are refused before being decoded. */
-const PIXELS_MAX = 150_000_000;
-/** Longest side of a stored map: detailed when zoomed in, and still fine for phones. */
-const MAP_SIDE_MAX = 6144;
 const TOKEN_SIDE = 512;
 const WHOLE_SIDE_MAX = 1024;
+/** Covers go across a page. */
+const COVER_SIDE_MAX = 1920;
 /** Longest side of the small copy shown in lists. */
 const SMALL_SIDE = 320;
 const QUALITY = 88;
@@ -30,7 +29,7 @@ export type ImageCopy = 'full' | 'small';
  * Tokens are cut to a square: the one that was chosen, or the one around what matters
  * in the picture. The others stay whole.
  */
-export type ImageShape = 'map' | 'whole' | 'token' | Crop;
+export type ImageShape = 'map' | 'cover' | 'whole' | 'token' | Crop;
 
 /** A picture already in the uploads folder, still to be recorded in the database. */
 export interface StoredImage {
@@ -95,7 +94,7 @@ export class ImagesService {
   }
 
   /**
-   * Where to find a picture, for people of its campaign or of a profile. The map of a scene with
+   * Where to find a picture, for people of its campaign, of a public table or of a profile. The map of a scene with
    * fog is only for the game master, even for players who saw it before the fog. What
    * comes with the platform is for everyone.
    */
@@ -109,32 +108,60 @@ export class ImagesService {
     const image = await this.db.image.findFirst({
       where: {
         id: imageId,
-        campaign: { members: { some: { userId } } },
-        OR: [
-          { campaign: { members: { some: { userId, role: 'gm' } } } },
-          { scenes: { none: { veilId: { not: null } } } },
-        ],
+        campaign: openTo(userId),
+        OR: [{ campaign: runBy(userId) }, { scenes: { none: { veilId: { not: null } } } }],
       },
     });
-    if (!image && !(await this.isOnProfile(userId, imageId))) throw refuse('not-found');
+    if (
+      !image &&
+      !(await this.isPublicCover(imageId)) &&
+      !(await this.isOnProfile(userId, imageId))
+    ) {
+      throw refuse('not-found');
+    }
     return { root: this.folder, name: fileName(imageId, copy) };
   }
 
+  /** Whether it covers what a public table plays, which anyone looking for one sees. */
+  private async isPublicCover(imageId: string): Promise<boolean> {
+    const covered = await this.db.campaign.count({
+      where: { coverImageId: imageId, playedAt: { access: { not: 'private' } } },
+    });
+    return covered > 0;
+  }
+
   /**
-   * Whether it is the picture of someone, for the people they play with, or of a
-   * character on a profile this person may open.
+   * Whether it is the picture of someone, for the people who may look at them or anyone when they
+   * run a public table or have something in the gallery, of a character of theirs in a campaign that is put away, of one they
+   * may choose to play, or of one in the gallery or on a profile this person may open.
    */
   private async isOnProfile(userId: string, imageId: string): Promise<boolean> {
-    const playsWith = { some: { campaign: { members: { some: { userId } } } } };
     const people = await this.db.user.count({
-      where: { avatarId: imageId, OR: [{ id: userId }, { memberships: playsWith }] },
+      where: {
+        avatarId: imageId,
+        OR: [{ id: userId }, knownTo(userId), runsPublicTable, sharesCharacter],
+      },
     });
     if (people > 0) return true;
+    const own = await this.db.character.count({
+      where: {
+        AND: [
+          { OR: [{ portraitId: imageId }, { faceId: imageId }] },
+          { OR: [{ ownerId: userId }, { offered: true, campaign: openTo(userId) }] },
+        ],
+      },
+    });
+    if (own > 0) return true;
     const characters = await this.db.savedCharacter.count({
       where: {
         AND: [
           { OR: [{ portraitId: imageId }, { faceId: imageId }] },
-          { OR: [{ userId }, { user: { profileShared: true, memberships: playsWith } }] },
+          {
+            OR: [
+              ...[{ userId }, { inGallery: true }],
+              { user: { profileShared: true, ...knownTo(userId) } },
+            ],
+          },
         ],
       },
     });
@@ -190,7 +217,7 @@ export class ImagesService {
   async veiled(userId: string, veilId: string): Promise<Buffer | undefined> {
     if (artworkFile(veilId)) return undefined;
     const scene = await this.db.scene.findFirst({
-      where: { veilId, campaign: { members: { some: { userId } } } },
+      where: { veilId, campaign: openTo(userId) },
     });
     if (!scene) return undefined;
     const mapFile = join(this.folder, fileName(scene.imageId));
@@ -214,6 +241,7 @@ export class ImagesService {
       pictures: { none: {} },
       portraits: { none: {} },
       faces: { none: {} },
+      coverOf: null,
       NOT: { id: { in: carried.map(({ id }) => id) } },
     };
     const removed = await this.db.image.findMany({ where: unused, select: { id: true } });
@@ -233,25 +261,28 @@ export class ImagesService {
   }
 }
 
+/** Whoever has something in the gallery shows there who they are. */
+const sharesCharacter = { saved: { some: { inGallery: true } } };
+
 const fileName = (id: string, copy: ImageCopy = 'full') =>
   copy === 'full' ? `${id}.webp` : `${id}-small.webp`;
 
 async function convert(upload: Buffer, shape: ImageShape) {
   try {
-    const source = sharp(upload, { limitInputPixels: PIXELS_MAX });
+    const source = sharp(upload, { limitInputPixels: IMAGE_PIXELS_MAX });
     const { format, autoOrient } = await source.metadata();
     if (!FORMATS.has(format)) throw refuse('image-invalid');
     const upright = source.autoOrient();
-    const sideMax = shape === 'map' ? MAP_SIDE_MAX : WHOLE_SIDE_MAX;
+    const sideMax = { map: MAP_SIDE_MAX, cover: COVER_SIDE_MAX, whole: WHOLE_SIDE_MAX };
     if (typeof shape === 'object') {
       const { left, top, side } = cropInPixels(autoOrient, shape);
       upright.extract({ left, top, width: side, height: side });
     }
     const resized =
-      shape === 'map' || shape === 'whole'
+      typeof shape === 'string' && shape !== 'token'
         ? upright.resize({
-            width: sideMax,
-            height: sideMax,
+            width: sideMax[shape],
+            height: sideMax[shape],
             fit: 'inside',
             withoutEnlargement: true,
           })
@@ -278,8 +309,9 @@ async function convert(upload: Buffer, shape: ImageShape) {
       originalHeight: autoOrient.height,
       brightness: greys.reduce((sum, grey) => sum + grey, 0) / greys.length,
     };
-  } catch {
-    // Not a picture, damaged, or too many pixels.
-    throw refuse('image-invalid');
+  } catch (error) {
+    const isTooDetailed = error instanceof Error && error.message.includes('pixel limit');
+    // The rest is not a picture, or damaged.
+    throw refuse(isTooDetailed ? 'image-too-detailed' : 'image-invalid');
   }
 }

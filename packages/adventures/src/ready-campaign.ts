@@ -60,8 +60,11 @@ export interface ReadyToken {
   readonly name?: string;
   /** Until the game master reveals it. */
   readonly hidden?: true;
-  /** Nobody should tell what it is, so the token has no symbol. */
-  readonly disguised?: true;
+  /**
+   * Nobody should tell that it is a creature: the item of the SRD it looks like. The token
+   * has its picture, and no symbol.
+   */
+  readonly disguise?: string;
   /** The name of the picture of the platform it has, for people with a face of their own. */
   readonly look?: string;
 }
@@ -81,7 +84,10 @@ export interface ReadyLoot {
 }
 
 export interface ReadyTreasure extends ReadyLoot {
+  /** Its top left corner, which may be between squares: things lie on what the map shows. */
   readonly at: Square;
+  /** In squares: a whole one, or half of one for what is small, so that the map shows around it. */
+  readonly size?: 0.5;
   /** What it holds, for a chest or something like it. Its coins are in there too. */
   readonly inside?: readonly ReadyLoot[];
   /** What it holds is in plain sight. */
@@ -100,7 +106,7 @@ export interface ReadyCreature {
 export interface ReadyOwnItem {
   readonly id: string;
   readonly item: Item;
-  /** The item of the SRD whose picture it shows. */
+  /** The item of the SRD whose picture it shows, unless `@app/artwork` drew one of its own. */
   readonly basedOn?: string;
 }
 

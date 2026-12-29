@@ -874,4 +874,144 @@ export const CREATURES: Readonly<Record<string, string>> = {
   'awakened-woman': bust(
     'A villager in a trance: a young woman with a blond braid in a grey dress and flour-dusted apron with wide open empty eyes glowing faintly green, holding a harvest sickle.',
   ),
+  magpie: bust(
+    'A bandit leader: a lean woman of thirty with light brown skin, short black hair with one white streak, sharp dark eyes and a wary half smile, in a dark leather coat with a faded red scarf around the neck, holding a rapier.',
+  ),
+  'keeper-benedicta': bust(
+    'An old keeper of a mountain watchtower, with foggy mountains and no sea behind her: a sturdy woman of seventy with dark skin, white hair in a bun, soot on one cheek and lively eyes, in a thick patched grey wool coat, holding an unlit lantern.',
+  ),
+  'jarl-skadrun': bust(
+    'A frost giant jarl: a colossal old giant man with pale blue skin, a long white beard hung with icicles, calm cold eyes and a circlet of old iron, plates of clear ice grown over his shoulders and chest like armor above grey bear furs, a huge iron axe over his shoulder, a snowy hall of ice behind him.',
+  ),
+  'innkeeper-olga': bust(
+    'An innkeeper in a snowed-in village: a tall, bony woman of sixty with a long dry face, grey hair in a tight knot and two front teeth missing in a small wry smile, a crown of folded paper flowers on her head, in a thick brown wool coat with an apron over it, holding a copper ladle.',
+  ),
+  'grandmother-signe': bust(
+    'A very old drum keeper: a tiny woman of eighty-eight with a deeply wrinkled brown face, fierce bright eyes and two thin white braids, in a red wool shawl with embroidered leaves, holding up a wooden drumstick as if about to scold somebody.',
+  ),
+  'casimir-cord': bust(
+    'A firewood merchant: a well-fed man of fifty with pink cheeks, a neat brown beard and a warm, too friendly smile, in an expensive coat with a thick fur collar, a ledger under one arm, stacks of split logs behind him.',
+  ),
+  'two-finger-marta': bust(
+    'A bandit chief of a frozen lake: a broad, weathered woman of fifty with wind-burned skin, cropped grey hair under a sealskin cap and tired, shrewd eyes, in a patched bargeman coat, one hand in a glove with only two fingers resting on the hilt of a saber.',
+  ),
+  'hunter-ivo': bust(
+    'A mountain hunter held captive for months: a thin man of thirty-five with brown skin, a shaggy black beard with frost in it and lively eyes that still joke, in a worn deerskin coat with a blanket around his shoulders, blue ice behind him.',
+  ),
+  'founder-hilda': bust(
+    'The ghost of a master smith: a translucent, softly glowing broad woman of sixty with big strong hands, rolled-up sleeves, a leather apron and short curly hair, looking stern and amused, warm golden forge light shining through her.',
+  ),
+  'king-ozmereth': bust(
+    'A dead king who is almost alive again: a tall, gaunt man of great dignity, half dry parchment-colored skin and linen wrappings, half smooth new skin, with a narrow golden crown shaped like sun rays, plates of old gold over his shoulders and chest, a thin braided grey beard and calm, thirsty, pale gold eyes, holding a wide golden cup of dark water and, in the other hand, a golden sickle, in a dark cave with faint teal light. No blood.',
+  ),
+  'thirsty-cupbearer': bust(
+    'An undead royal servant: a tall, very upright figure completely wrapped in clean linen bandages with gilded edges, two dim teal lights for eyes, a broad collar of blue enamel and a short white servant apron, bowing slightly and holding a tall silver pitcher against its chest, fine grey dust trickling from the spout. No blood.',
+  ),
+  'gaspar-halfcup': bust(
+    'A desert innkeeper: a round, cheerful man of fifty-five with olive-brown skin, a short grey beard, a small embroidered round cap and tired friendly eyes, a tiny brass measuring cup on a chain around his neck, in a striped apron over a loose cream shirt with rolled sleeves, carefully pouring water into a cup and stopping halfway.',
+  ),
+  'talia-rope': bust(
+    'The warden of the town wells: a wiry woman of thirty-eight with deep tan skin, black hair tied in a rough knot with a strip of blue cloth, shadows of sleeplessness under sharp brown eyes, a thick coil of rope over one shoulder and an oil lamp in her hand, in a sleeveless brown leather vest over a faded blue linen shirt, clay on her forearms.',
+  ),
+  'cosmo-tun': bust(
+    'A rich water merchant sick with guilt: a large, soft man of sixty with light brown skin, a carefully oiled and curled dark moustache, a double chin, beads of sweat on his forehead and worried wet eyes, in an elegant plum and gold silk robe and a small round velvet hat, hands clasped together, a gold ring shaped like a little barrel.',
+  ),
+  'joss-thimble': bust(
+    'A tomb robber who can never drink enough: a very thin man of thirty with sunburnt skin, hollow cheeks, cracked lips, messy straw-colored hair and frightened grey eyes, wrapped in a ragged sand-colored cloak, holding an empty clay cup with both hands, a row of empty cups in front of him, dim lamplight.',
+  ),
+  'rhea-two-moons': bust(
+    'A bandit captain of a desert canyon: a proud, weathered woman of fifty with dark bronze skin, long black braids streaked with grey, two small crescent moons tattooed under her left eye and a dry half smile, in a rust-red scarf and a studded leather coat with rope and climbing hooks at the shoulder, a curved sword resting against her arm, red rock behind her.',
+  ),
+  'farthing-ghost': bust(
+    'The ghost of a polite old shopkeeper: a small translucent old man of pale blue-green light with a bald head, bushy eyebrows, tiny spectacles and a delighted, moved smile, in an old-fashioned buttoned vest and a neat shop apron, holding an open account book and a quill, the shelf of jars behind him visible through his body.',
+  ),
+  'captain-blacktide': bust(
+    'An undead pirate captain: a tall, gaunt man with grey-green skin like wet stone and a long dark beard full of seaweed, pale glowing sea-green eyes and a polite, tired smile, in a once magnificent long black coat with tarnished gold buttons, sea water streaming without end from its sleeves, a cutlass at his side, a dark hole in the chest of the coat, green fog behind him.',
+  ),
+  'sahuagin-tidecaller': bust(
+    'A sahuagin priest: a tall humanoid fish creature with dark green and teal scales, a crown of long spiny fins, big black eyes and a mouth full of needle teeth, wearing a breastplate of red coral and strings of pierced coins, holding a trident made of bone, arms open in prayer, dark green water around him.',
+  ),
+  'hester-hale': bust(
+    "The ghost of a harpooner: a strong, broad-shouldered woman of fifty-five with short grey hair and a stern, kind, weathered face, translucent and faintly glowing pale blue-white, in a heavy sailor's jersey with rolled-up sleeves and an oilskin apron, a rope tied around her wrist and her fist closed on it, white coral behind her.",
+  ),
+  'red-nan': bust(
+    'A living pirate captain: a small, wiry woman of forty-five with light brown skin, laughing dark eyes, a gold tooth and a thick black plait, under an enormous red hat with a long feather, in a red coat over a white shirt, two daggers in her belt and one hand on the hilt of a scimitar.',
+  ),
+  'silas-finch': bust(
+    "A dishonest shopkeeper: a slim, neat man of forty with pale skin, thinning sandy hair combed flat and a helpful smile that does not reach his eyes, in a moss-green waistcoat with a measuring tape around his neck and a pencil behind his ear, splendid shiny new boots, holding a ship's lantern with green glass.",
+  ),
+  'dot-brine': bust(
+    'The landlady of a harbour inn: a stout, strong woman of sixty with ruddy skin, white curls under a blue kerchief and a loud, fearless face, in a striped apron over a wool dress, one wooden leg, brandishing a soup ladle.',
+  ),
+  'ottilie-marsh': bust(
+    "An old ship's captain: a tall, bony woman of sixty with black skin, cropped grey hair and squinting, amused eyes, in a patched brown sea coat with one missing button and a knitted cap, a string of onions over her shoulder, arms crossed.",
+  ),
+  'old-wick': bust(
+    'A castaway: a very thin old man of seventy with deeply tanned, leathery skin, a long white beard with a small shell knotted in it and gentle, astonished blue eyes, in a tunic and trousers sewn from old sailcloth and a hat of palm leaves, holding a small knife worn thin, a tropical lagoon behind him.',
+  ),
+  'briar-root':
+    'A living bramble root as thick as a tree trunk, bursting out of the forest floor and rearing up like a snake: twisted dark wood, long thorns, a few small dark green leaves, clods of earth falling from it, no face and no eyes. The whole body is visible.',
+  'mother-briar': bust(
+    'A forest hag who keeps a tidy house: a tall old woman with grey-green skin, a long crooked nose, bright amber eyes and a warm, unsettling smile, white hair in a neat bun held by thorny twigs, patches of bark on her cheeks and hands, long root-like fingers holding a wooden ladle, in a dark purple dress and a spotless white apron.',
+  ),
+  'odile-crumb': bust(
+    'A village innkeeper: a round, unhurried woman of sixty with rosy light skin, grey curls under a mustard headscarf and kind brown eyes, a ball of red wool and knitting needles in her hands, in a brown dress and a green knitted shawl.',
+  ),
+  'garrick-thole': bust(
+    'A master woodcutter eaten by guilt: a huge, broad-shouldered man of fifty with weathered light skin, a thick dark beard going grey, deep shadows under tired blue eyes, in a worn leather vest over a red checked wool shirt, his big hands folded over the handle of an axe.',
+  ),
+  'lark-thole': bust(
+    'A stubborn village woman of twenty with freckled light skin, dark brown hair in a loose braid and determined grey eyes, looking sideways as if listening to something far away, in a green wool coat with a red scarf, a small travel bag over her shoulder.',
+  ),
+  'young-ned': bust(
+    'An old man with the look of a mischievous youth: seventy years old, thin, with light wrinkled skin, wild white hair, big ears, lively green eyes and a surprised grin, in a shirt far too wide for him, a patched blanket around his shoulders.',
+  ),
+  'faelin-the-sentry': bust(
+    'An elven sentry who never left his post: a very upright man of ageless adult looks with pale brown skin, long pointed ears, long black hair tied back and polite dark eyes, in an old-fashioned dark green uniform coat with silver leaf buttons and a grey cloak, a carved antler horn hanging from a strap across his chest.',
+  ),
+  'lady-silvaine': bust(
+    'The ghost of an elven lady: a translucent, regal woman of pale blue-green light with long pointed ears, a crown of silver leaves, long hair floating as if under water and sad, gentle eyes, in a high-necked ball gown whose wide sleeves turn into falling water.',
+  ),
+  'innkeeper-philippa': bust(
+    'An innkeeper: a plump, rosy woman of about forty-five with light freckled skin and a thick blond braid over one shoulder, a warm, capable, slightly teasing smile, in a moss-green dress with rolled-up sleeves and a white apron with a small goose embroidered on it, a dishcloth over her shoulder, a tavern fire softly glowing behind her.',
+  ),
+  'lamplighter-crispin': bust(
+    "A lamplighter: a thin, stooped man of sixty with tan skin, a long kind face, bushy grey eyebrows, a drooping grey moustache and a soft flat cap, tired gentle eyes, in a long worn brown coat with three loose threads where buttons are missing, a long brass lamplighter's pole with a small flame over his shoulder, a foggy street at night behind him.",
+  ),
+  'sergeant-pike': bust(
+    'A city guard sergeant: a huge square-shouldered man of about fifty with dark brown skin, a shaved head, a big neat black and grey moustache and a very serious, dutiful face, in a chain shirt under a blue city tabard with a small white bridge on it, a round shield on his arm.',
+  ),
+  'pickpocket-juniper': bust(
+    'A pickpocket: a quick, wiry young woman of about twenty-two with olive skin, a pointed chin, freckles, messy short black hair under a crooked cap and a cheeky sideways grin, in a patched plum-coloured jacket with far too many pockets, a silk scarf that is clearly not hers, tossing a coin.',
+  ),
+  'sister-clemence': bust(
+    'An old priestess on night duty: a small lively woman of sixty with light brown skin, many laugh lines, round spectacles and curly white hair escaping from a cream hood, bright curious eyes and an open mouth as if she were talking, in simple cream and yellow robes, holding a lit candle.',
+  ),
+  'rag-queen': bust(
+    'The queen of an underground market: a very large, majestic woman of seventy with brown skin and long grey locks, heavy-lidded clever eyes and a small knowing smile, wearing many colourful patched shawls and coats one over the other, a brass curtain ring as a crown, a needle and a half-darned sock in her hands, warm lantern light around her.',
+  ),
+  'machinist-isolde': bust(
+    'The machinist of a theater: a slim woman of forty-five with fair skin and dark red hair pinned up untidily with a small paintbrush, dark circles under tired green eyes, a little plug of wax in her ear, in a brown leather apron over a dark teal dress with rolled-up sleeves, oil on her nose, a coil of rope over her shoulder and a wooden crank in her hand, behind her in soft focus a big painted wooden crescent moon hanging on ropes and pulleys.',
+  ),
+  'brass-conductor': bust(
+    'A mechanical orchestra conductor: an automaton of polished brass in a tailcoat of black lacquer with a white bow tie, instead of a face a smooth oval brass plate on which only a curly black mustache is painted, no eyes, no mouth, a thin white baton raised in one jointed brass hand, very proud and dramatic, warm footlights and a dark red theater curtain behind him. Elegant and a little funny.',
+  ),
+  'musician-cordelia': bust(
+    'The gentle ghost of a musician: a woman of about thirty with a perfectly straight back, translucent and faintly glowing silver-grey, her hair in an elegant old-fashioned updo, downcast patient eyes, in an old grey ball gown with lace at the wrists, her hands raised over the keys of a harpsichord, dim candlelight behind her.',
+  ),
+  'bone-footman': bust(
+    'An elegant skeleton footman: a clean friendly-looking skull under a white powdered wig with a purple ribbon, in a well-brushed purple livery coat with a white cravat and white gloves, holding a folded list, standing very politely, night fog behind him. Eerie and a little funny, not gory.',
+  ),
+  'madame-goose': bust(
+    'A proud white goose: a big, spotless white goose with an orange beak, a very long stretched neck and a severe, judging look in her small dark eye, one wing slightly raised, wearing a thin blue ribbon around her neck, a warm inn kitchen softly blurred behind her.',
+  ),
+  'empty-coachman': bust(
+    "An empty coachman's coat standing as if somebody invisible wore it: a long heavy black coachman's coat with a high stiff collar and nothing but darkness inside the collar, a tall wide-brimmed black hat floating above it, empty white gloves holding a long whip, faint violet mist drifting out of the collar, foggy night behind. No face and no head at all.",
+  ),
+  'secretary-hush': bust(
+    'A city secretary: a thin, stooped, very neat man of sixty-one with pale skin, thin grey hair combed flat, a narrow face, small round glasses and a dry, joyless, polite smile, in a spotless dark grey coat with a high white collar, one fingertip stained with violet ink, a leather folder under his arm and a quill behind his ear.',
+  ),
+  'lord-gloam': bust(
+    'A melancholy vampire host: a slender, elegant man who looks neither young nor old, with very pale skin, wavy dark brown hair combed back, large sad grey eyes and a small closed-mouth smile, in an old-fashioned black evening coat with a high collar, a silver-grey cravat and a white rose of silk in the buttonhole, one gloved hand politely held out as an invitation to dance, soft candlelight and tall dark mirrors behind him. Courteous and lonely, not monstrous, no blood.',
+  ),
 };

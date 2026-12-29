@@ -68,8 +68,8 @@ describe('profiles', () => {
     });
     const { id: ownId } = await api.createCampaign(nina);
     expect((await own(nina)).playStyle).toBe('gm');
-    const { gm, id } = await api.group();
-    await api.join(nina, await api.invite(gm, id));
+    const { code } = await api.group();
+    await api.join(nina, code);
     expect(await own(nina)).toMatchObject({ playStyle: 'both', chosenStyle: null });
 
     const said = { displayName: '  Nina Luz ', bio: 'Prefiro ladinas.', playStyle: 'player' };
@@ -146,9 +146,9 @@ describe('profiles', () => {
 
 describe('the numbers of a profile', () => {
   it('count what someone did, and leave out for others what was secret', async () => {
-    const { gm, id } = await api.group();
+    const { gm, id, code } = await api.group();
     const rita = await api.signUp('Rita');
-    await api.join(rita, await api.invite(gm, id));
+    await api.join(rita, code);
     const long = new Date(Date.now() - 24 * 60 * 60 * 1000);
     await say(rita, id, roll(20), { at: long });
     await say(rita, id, roll(20), { isPrivate: true });
@@ -336,7 +336,7 @@ describe('characters who go to another campaign', () => {
 
     const master = await api.signUp('Mara');
     const next = await api.createCampaign(master, { acceptsSaved: true });
-    await api.join(bia, await api.invite(master, next.id));
+    await api.join(bia, await api.invite(master, (await api.createTable(master, next.id)).id));
     const { status, body } = await bring(bia, next.id, saved.id);
     expect(status).toBe(201);
     const row = await find(body.id);
@@ -371,7 +371,7 @@ describe('characters who go to another campaign', () => {
     const next = await api.createCampaign(master);
     expect(next.acceptsSaved).toBe(false);
     expect((await bring(bia, next.id, saved.id)).status).toBe(404);
-    await api.join(bia, await api.invite(master, next.id));
+    await api.join(bia, await api.invite(master, (await api.createTable(master, next.id)).id));
     expect(await bring(bia, next.id, saved.id)).toMatchObject({
       ...{ status: 403, body: { error: 'saved-not-accepted' } },
     });

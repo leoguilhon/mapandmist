@@ -1,0 +1,33 @@
+import type { ReadyPage } from '../ready-campaign.js';
+
+/** Where the pages with a pin are on the maps. */
+export const PLACES = {
+  feast: { scene: 'last-stump', at: [17.4, 9.4] },
+  trees: { scene: 'last-stump', at: [25, 11] },
+  ned: { scene: 'last-stump', at: [7, 15.4] },
+  bench: { scene: 'last-stump', at: [18.5, 16.4] },
+  pine: { scene: 'elder-stones', at: [10.8, 15.4] },
+  stones: { scene: 'elder-stones', at: [18, 9.5] },
+  owlbear: { scene: 'elder-stones', at: [25, 13.2] },
+  edge: { scene: 'web-ravine', at: [3.6, 8.4] },
+  bridges: { scene: 'web-ravine', at: [12.2, 6.7] },
+  sentry: { scene: 'web-ravine', at: [22.6, 6.8] },
+  pantry: { scene: 'web-ravine', at: [13.6, 17.6] },
+  nest: { scene: 'web-ravine', at: [28.8, 16.4] },
+  causeway: { scene: 'drowned-court', at: [6.6, 12.2] },
+  guests: { scene: 'drowned-court', at: [15, 11.5] },
+  vault: { scene: 'drowned-court', at: [15.5, 18.2] },
+  throne: { scene: 'drowned-court', at: [27, 11.5] },
+  table: { scene: 'drowned-court', at: [24.4, 4] },
+  garden: { scene: 'briar-house', at: [3, 12] },
+  beds: { scene: 'briar-house', at: [13.6, 12.2] },
+  heap: { scene: 'briar-house', at: [17.4, 17.6] },
+  supper: { scene: 'briar-house', at: [22, 11] },
+  jars: { scene: 'briar-house', at: [30.4, 8.4] },
+  bedroom: { scene: 'briar-house', at: [30.2, 15.8] },
+  roots: { scene: 'heart-tree', at: [4.4, 12.1] },
+  rings: { scene: 'heart-tree', at: [12.6, 12] },
+  amber: { scene: 'heart-tree', at: [12.6, 5.6] },
+  borers: { scene: 'heart-tree', at: [12.2, 17.6] },
+  heart: { scene: 'heart-tree', at: [20.4, 12] },
+} satisfies Record<string, ReadyPage['place']>;

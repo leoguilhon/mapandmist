@@ -16,6 +16,7 @@ import {
   type UnsavedCharacter,
 } from '@app/shared';
 import { z } from 'zod';
+import { knownTo, openTo, runBy } from '../campaigns/access.js';
 import { Prisma, type User } from '../generated/prisma/client.js';
 import { refuse } from '../http/errors.js';
 import { ImagesService, type ImageShape } from '../images/images.service.js';
@@ -33,9 +34,15 @@ const WITH_ORIGIN = {
 } satisfies Prisma.SavedCharacterInclude;
 type SavedRow = Prisma.SavedCharacterGetPayload<{ include: typeof WITH_ORIGIN }>;
 
+/** Those someone may keep: their own and, in the campaigns they run, those of nobody. */
+const keepableBy = (userId: string) =>
+  ({
+    OR: [{ ownerId: userId }, { ownerId: null, campaign: runBy(userId) }],
+  }) satisfies Prisma.CharacterWhereInput;
+
 /**
  * Who people are away from a table. Only the person and, if they allow it, the people
- * of their campaigns can open a profile; anybody else gets "not-found".
+ * of their tables, or who decides whether they join one, can open a profile; anybody else gets "not-found".
  */
 @Injectable()
 export class ProfilesService {
@@ -51,9 +58,14 @@ export class ProfilesService {
     await this.records.award(userId, stats);
     const user = await this.db.user.findUniqueOrThrow({ where: { id: userId } });
     const saved = await this.savedBy(userId);
+    const originals = await this.db.character.findMany({
+      where: { saved: { some: { userId } }, ...keepableBy(userId) },
+      select: { id: true },
+    });
+    const kept = new Set(originals.map(({ id }) => id));
     return {
       ...(await this.profileOf(user, stats)),
-      characters: saved.map((row) => savedCharacterOf(row, userId)),
+      characters: saved.map((row) => savedCharacterOf(row, kept)),
       chosenStyle: chosenStyleOf(user),
       profileShared: user.profileShared,
       unsaved: await this.unsavedOf(userId),
@@ -65,7 +77,7 @@ export class ProfilesService {
       where: {
         id: userId,
         profileShared: true,
-        memberships: { some: { campaign: { members: { some: { userId: viewerId } } } } },
+        ...knownTo(viewerId),
       },
     });
     if (!user) throw refuse('not-found');
@@ -96,10 +108,13 @@ export class ProfilesService {
     await this.showAvatar(userId, null);
   }
 
-  /** Copies a character of theirs to the profile, or copies it again. */
+  /**
+   * Copies a character of theirs to the profile, or copies it again. A game master can also
+   * keep one that nobody plays; it stays as it is in the campaign.
+   */
   async save(userId: string, characterId: string): Promise<void> {
     const character = await this.db.character.findFirst({
-      where: { id: characterId, ownerId: userId },
+      where: { id: characterId, ...keepableBy(userId) },
       include: { campaign: { select: { name: true } } },
     });
     if (!character) throw refuse('not-found');
@@ -213,8 +228,11 @@ export class ProfilesService {
 
   /** Whoever has a campaign of theirs open sees the new name and picture. */
   private async tellGroups(userId: string): Promise<void> {
-    const memberships = await this.db.campaignMember.findMany({ where: { userId } });
-    for (const { campaignId } of memberships) this.tables.announceChange(campaignId);
+    const campaigns = await this.db.campaign.findMany({
+      where: openTo(userId),
+      select: { id: true },
+    });
+    for (const { id } of campaigns) this.tables.announceChange(id);
   }
 }
 
@@ -242,17 +260,18 @@ function usualStyleOf({ campaignsAsGm, campaignsAsPlayer }: Stats): PlayStyle | 
   return campaignsAsPlayer > 0 ? 'player' : null;
 }
 
-/** `ownerId` is given only when the profile is for the person themself. */
-function savedCharacterOf(row: SavedRow, ownerId?: string): SavedCharacter {
+/** `kept` is given only to the person themself: the originals that are still theirs to copy. */
+function savedCharacterOf(row: SavedRow, kept?: ReadonlySet<string>): SavedCharacter {
   const { id, name, campaignName, portraitId, faceId, faceOriginId, sheet, character } = row;
   // The game master may have given the character to someone else.
-  const isOwner = ownerId !== undefined;
-  const origin = isOwner && character?.ownerId === ownerId ? character : null;
+  const isOwner = kept !== undefined;
+  const origin = character && kept?.has(character.id) ? character : null;
   const { items, coins } = Belongings.parse(row.belongings);
   return {
     id,
     name,
     campaignName,
+    inGallery: kept ? row.inGallery : null,
     ...Calling.parse(sheet),
     portrait: portraitId && faceId ? { imageId: portraitId, faceId } : null,
     savedAt: row.savedAt.toISOString(),

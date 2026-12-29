@@ -1,6 +1,6 @@
-import { LogOut, Map, Sparkles, UserRound } from 'lucide-react';
+import { LogOut, Map, Search, Sparkles, UserRound, UsersRound, VenetianMask } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
-import { Link, NavLink } from 'react-router';
+import { Link, NavLink, useLocation } from 'react-router';
 import { Logo } from '../brand/Logo.js';
 import { copy } from '../copy.js';
 import { Avatar } from '../profile/Avatar.js';
@@ -11,6 +11,7 @@ const text = copy.nav;
 
 /** The way around the site, on every page but the table. */
 export function TopBar({ onSignOut }: { readonly onSignOut: () => void }) {
+  const { pathname } = useLocation();
   return (
     <header className="topbar">
       <div className="topbar-inside">
@@ -19,6 +20,14 @@ export function TopBar({ onSignOut }: { readonly onSignOut: () => void }) {
         </Link>
         <nav className="topbar-links" aria-label={text.label}>
           <NavLink to="/">
+            <UsersRound aria-hidden />
+            <span>{text.tables}</span>
+          </NavLink>
+          <NavLink to="/find">
+            <Search aria-hidden />
+            <span>{text.find}</span>
+          </NavLink>
+          <NavLink to="/campaigns">
             <Map aria-hidden />
             <span>{text.campaigns}</span>
           </NavLink>
@@ -26,10 +35,13 @@ export function TopBar({ onSignOut }: { readonly onSignOut: () => void }) {
             <Sparkles aria-hidden />
             <span>{text.adventures}</span>
           </NavLink>
-          <NavLink to="/profile">
-            <UserRound aria-hidden />
-            <span>{text.profile}</span>
-          </NavLink>
+          <Link
+            to="/characters"
+            aria-current={/^\/(characters|gallery)/.test(pathname) ? 'page' : undefined}
+          >
+            <VenetianMask aria-hidden />
+            <span>{text.characters}</span>
+          </Link>
         </nav>
         <AccountMenu onSignOut={onSignOut} />
       </div>

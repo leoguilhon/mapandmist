@@ -30,6 +30,30 @@ export type StoryPlaceInput = z.infer<typeof StoryPlaceInput>;
 export const StoryOrderInput = z.strictObject({ pageIds: z.array(z.uuid()).max(PAGES_MAX) });
 export type StoryOrderInput = z.infer<typeof StoryOrderInput>;
 
+/** Gives a chapter another name, on every page that has it; the ones without one may get one. */
+export const ChapterNameInput = z.strictObject({
+  chapter: StoryPageInput.shape.chapter,
+  name: z.string().trim().min(1).max(CHAPTER_NAME_MAX),
+});
+export type ChapterNameInput = z.infer<typeof ChapterNameInput>;
+
+/** Without accents and capitals, so "dragao" finds "Dragão". */
+export function plain(text: string): string {
+  return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+}
+
+/** Whether a text can link to something by this name: [[name]] or [[name|other words]]. */
+export const isLinkable = (name: string) => name !== '' && !/[[\]|]/.test(name);
+
+/** The text with the links to a name leading to its new one, for whatever was renamed. */
+export function relink(text: string, before: string, now: string): string {
+  if (!isLinkable(before) || !isLinkable(now)) return text;
+  const old = plain(before);
+  return text.replace(/\[\[([^[\]|]+)(?=\||\]\])/g, (link, name: string) =>
+    plain(name.trim()) === old ? `[[${now}` : link,
+  );
+}
+
 export interface StoryPage extends StoryPageInput {
   readonly id: string;
   readonly place: StoryPlace | null;

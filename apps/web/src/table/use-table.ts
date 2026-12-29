@@ -1,18 +1,22 @@
-import type {
-  Board,
-  CampaignItem,
-  Character,
-  ChatMessage,
-  ChatPage,
-  Creature,
-  ErrorCode,
-  PartyMember,
-  Pictures,
-  SceneList,
-  StoryPage,
-  TableMessages,
-  TableRequests,
-  TokenMoved,
+import {
+  sideOf,
+  type Board,
+  type CampaignItem,
+  type Character,
+  type Chat,
+  type ChatMessage,
+  type ChatSide,
+  type Creature,
+  type ErrorCode,
+  type Hero,
+  type PartyMember,
+  type Pictures,
+  type SceneList,
+  type StoryPage,
+  type TableMessages,
+  type TableRequests,
+  type ThrownRoll,
+  type TokenMoved,
 } from '@app/shared';
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react';
 import { api } from '../api.js';
@@ -34,12 +38,18 @@ export interface Table extends TablePresence {
   readonly move: (move: TableRequests['move']) => void;
   readonly view: (sceneId: string) => void;
   /** Undefined until the first messages arrive. */
-  readonly chat: ChatPage | undefined;
-  readonly loadEarlier: () => Promise<void>;
+  readonly chat: Chat | undefined;
+  readonly loadEarlier: (side: ChatSide) => Promise<void>;
+  /** Rolls whose dice are still in the air; they are not in the chat yet, to give nothing away. */
+  readonly rolling: readonly ThrownRoll[];
+  /** The dice of such a message lie still: now it is said. */
+  readonly settle: (messageId: string) => void;
   /** The characters this person may open, by name; undefined until they arrive. */
   readonly characters: readonly Character[] | undefined;
   /** The characters of the players, by name. */
   readonly party: readonly PartyMember[];
+  /** The characters to choose from, taken or not; undefined until they arrive. */
+  readonly heroes: readonly Hero[] | undefined;
   /** The creatures made for the campaign, by name; only for the game master. */
   readonly creatures: readonly Creature[] | undefined;
   /** The items made for the campaign; only for the game master. */
@@ -65,19 +75,22 @@ interface TableEvents {
 
 const CONNECTING: TablePresence = { online: undefined, reconnecting: false };
 
-/** Sits at the campaign's live table while the component is on screen. */
-export function useTable(campaignId: string, events: TableEvents): Table {
+/** Sits at the campaign's live table while the component is on screen; without one, waits. */
+export function useTable(campaignId: string | null, events: TableEvents): Table {
   const [presence, setPresence] = useState(CONNECTING);
   const [board, setBoard] = useState<Board | null>();
   const [scenes, setScenes] = useState<SceneList>();
-  const [chat, setChat] = useState<ChatPage>();
+  const [chat, setChat] = useState<Chat>();
+  const [rolling, setRolling] = useState<readonly ThrownRoll[]>([]);
   const [characters, setCharacters] = useState<readonly Character[]>();
   const [party, setParty] = useState<readonly PartyMember[]>([]);
+  const [heroes, setHeroes] = useState<readonly Hero[]>();
   const [creatures, setCreatures] = useState<readonly Creature[]>();
   const [items, setItems] = useState<readonly CampaignItem[]>();
   const [pictures, setPictures] = useState<Pictures>();
   const [story, setStory] = useState<readonly StoryPage[]>();
   const connection = useRef<TableConnection>(undefined);
+  const settling = useRef<(messageId: string) => void>(undefined);
   const handleChanged = useEffectEvent(events.onChanged);
   const handleBoard = useEffectEvent((next: Board | null) => events.onBoard?.(next));
   const handleMoved = useEffectEvent((move: TokenMoved) => events.onMoved?.(move));
@@ -86,6 +99,25 @@ export function useTable(campaignId: string, events: TableEvents): Table {
   const handleRefused = useEffectEvent((code: ErrorCode) => events.onRefused?.(code));
 
   useEffect(() => {
+    if (!campaignId) return;
+    const hear = (message: ChatMessage) => {
+      const side = sideOf(message.to);
+      // After a new connection the history may have it already.
+      setChat((all) =>
+        !all || all[side].messages.some(({ id }) => id === message.id)
+          ? all
+          : { ...all, [side]: { ...all[side], messages: [...all[side].messages, message] } },
+      );
+      handleSaid(message);
+    };
+    const inTheAir = new Map<string, ChatMessage>();
+    settling.current = (id) => {
+      const message = inTheAir.get(id);
+      if (!message) return;
+      inTheAir.delete(id);
+      setRolling((rolls) => rolls.filter((roll) => roll.message.id !== id));
+      hear(message);
+    };
     const joined = joinTable(campaignId, {
       onOnline: (userIds) =>
         setPresence({
@@ -105,14 +137,16 @@ export function useTable(campaignId: string, events: TableEvents): Table {
       onCombat: (combat) => setBoard((current) => current && { ...current, combat }),
       onScenes: setScenes,
       onChat: setChat,
-      onSaid: (message) => {
-        setChat((page) => page && { ...page, messages: [...page.messages, message] });
-        handleSaid(message);
+      onSaid: hear,
+      onThrown: (roll) => {
+        inTheAir.set(roll.message.id, roll.message);
+        setRolling((rolls) => [...rolls, roll]);
       },
       onRefused: (code) => handleRefused(code),
       onCharacters: setCharacters,
       onCharacter: ({ id, character }) => setCharacters((list) => withChange(list, id, character)),
       onParty: (members) => setParty(members.toSorted(byName)),
+      onHeroes: setHeroes,
       onCreatures: setCreatures,
       onCreature: ({ id, creature }) => setCreatures((list) => withChange(list, id, creature)),
       onItems: setItems,
@@ -136,19 +170,22 @@ export function useTable(campaignId: string, events: TableEvents): Table {
     (type, message) => connection.current?.send(type, message) ?? false,
     [],
   );
-  const first = chat?.messages[0]?.id;
-  const loadEarlier = async () => {
-    if (!first) return;
-    const { messages, more } = await api.earlierMessages(campaignId, first);
-    setChat((page) =>
+  const settle = useCallback((messageId: string) => settling.current?.(messageId), []);
+  const loadEarlier = async (side: ChatSide) => {
+    const first = chat?.[side].messages[0]?.id;
+    if (!first || !campaignId) return;
+    const { messages, more } = await api.earlierMessages(campaignId, side, first);
+    setChat((all) =>
       // Unless a new connection brought other messages in the meantime.
-      page?.messages[0]?.id === first ? { messages: [...messages, ...page.messages], more } : page,
+      all?.[side].messages[0]?.id === first
+        ? { ...all, [side]: { messages: [...messages, ...all[side].messages], more } }
+        : all,
     );
   };
   return {
     ...presence,
-    ...{ board, scenes, move, view, chat, loadEarlier, characters, party },
-    ...{ creatures, items, pictures, story, send },
+    ...{ board, scenes, move, view, chat, loadEarlier, characters, party, heroes },
+    ...{ creatures, items, pictures, story, send, rolling, settle },
   };
 }
 

@@ -1,14 +1,7 @@
+import { carried, FIRST_SLOTS, NO_SLOTS, spells, worn } from './character-kit.js';
 import { inEachLanguage } from './in-each-language.js';
 import { prose } from './prose.js';
-import type { ReadyCharacter, ReadyItem, ReadySpell } from './ready-campaign.js';
-
-const worn = (...ids: string[]): ReadyItem[] => ids.map((id) => ({ id, equipped: true }));
-const carried = (...ids: string[]): ReadyItem[] => ids.map((id) => ({ id }));
-const spells = (prepared: boolean, ...ids: string[]): ReadySpell[] =>
-  ids.map((id) => ({ id, prepared }));
-/** Two slots of the first level, as every full spellcaster starts with. */
-const FIRST_SLOTS = [2, 0, 0, 0, 0, 0, 0, 0, 0];
-const NO_SLOTS = FIRST_SLOTS.map(() => 0);
+import type { ReadyCharacter } from './ready-campaign.js';
 
 /** Four first level characters for whoever wants to start right away, made with the SRD. */
 export const PARTY = inEachLanguage<readonly ReadyCharacter[]>((say) => [

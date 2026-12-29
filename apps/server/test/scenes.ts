@@ -63,7 +63,7 @@ export async function change(
 
 /** A campaign whose players see a scene, with everyone at the table. */
 export async function table(api: Api, ...names: string[]) {
-  const { gm, players, id } = await api.group(...names);
+  const { gm, players, id, tableId, code } = await api.group(...names);
   const sceneId = await addScene(api, gm, id);
   await change(api, gm, id, 'PUT', '/active-scene', { sceneId });
   const seats = await Promise.all([gm, ...players].map((person) => sit(api, person, id)));
@@ -84,5 +84,5 @@ export async function table(api: Api, ...names: string[]) {
       await vi.waitFor(() => expect(told.boards).toBeGreaterThan(before[index]!));
     }
   }
-  return { gm, players, id, sceneId, seats, act, addToken, drawFog };
+  return { gm, players, id, tableId, code, sceneId, seats, act, addToken, drawFog };
 }

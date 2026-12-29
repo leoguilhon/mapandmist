@@ -11,19 +11,14 @@ import {
 } from '@nestjs/common';
 import { Crop, SuggestedPortrait, type Character } from '@app/shared';
 import type { Request } from 'express';
-import { z } from 'zod';
 import { CurrentUser, SessionGuard } from '../auth/session.guard.js';
 import { CampaignsService } from '../campaigns/campaigns.service.js';
 import type { User } from '../generated/prisma/client.js';
 import { parseBody } from '../http/errors.js';
 import { IdParam } from '../http/params.js';
+import { CropInAddress } from '../images/crop-in-address.js';
 import { readUpload } from '../images/read-upload.js';
 import { PortraitsService } from './portraits.service.js';
-
-/** The body is the picture, so the square of it comes in the address. */
-const CropInAddress = z
-  .strictObject({ x: z.coerce.number(), y: z.coerce.number(), size: z.coerce.number() })
-  .pipe(Crop);
 
 /** What a character looks like; for its owner and the game master. */
 @Controller('campaigns/:id/characters/:characterId/portrait')

@@ -7,7 +7,7 @@ import { MIST_ART } from '../brand/art.js';
 import { Logo } from '../brand/Logo.js';
 import { copy } from '../copy.js';
 import { chooseBeforeSigningIn, chosenLanguage, inLanguageOf, language } from '../language.js';
-import { CoverMap } from '../map/CoverMap.js';
+import { TableCover } from '../groups/TableCover.js';
 import { Field } from '../ui/Field.js';
 import { useSubmit } from '../ui/use-submit.js';
 import { LanguageSelect } from './LanguageSelect.js';
@@ -54,8 +54,8 @@ export function AccountPage({ onSignedIn }: { readonly onSignedIn: (account: Acc
   return (
     <main className="account">
       <div className="account-map">
-        {invite ? (
-          <CoverMap biome={invite.coverBiome} seed={invite.coverSeed} />
+        {invite?.campaign ? (
+          <TableCover campaign={invite.campaign} />
         ) : (
           <img src={MIST_ART} alt="" />
         )}
@@ -63,7 +63,7 @@ export function AccountPage({ onSignedIn }: { readonly onSignedIn: (account: Acc
           {invite ? (
             <>
               <p className="account-tagline">{copy.invite.from(invite.gameMaster)}</p>
-              <p className="account-title">{invite.campaignName}</p>
+              <p className="account-title">{invite.tableName}</p>
             </>
           ) : (
             <p className="account-title">{text.pitch}</p>

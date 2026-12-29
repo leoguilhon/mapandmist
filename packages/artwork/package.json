@@ -8,6 +8,7 @@
     ".": "./src/index.ts",
     "./heroes": "./src/hero-artwork.ts",
     "./items": "./src/item-artwork.ts",
+    "./story-items": "./src/story-item-artwork.ts",
     "./site/*": "./site/*"
   },
   "scripts": {

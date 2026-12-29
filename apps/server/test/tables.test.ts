@@ -67,12 +67,12 @@ describe('live tables', () => {
   });
 
   it('disconnects a removed player and refuses to seat them again', async () => {
-    const { gm, players, id } = await api.group('Bia');
+    const { gm, players, id, tableId } = await api.group('Bia');
     const bia = players[0]!;
     const { told: gmTold } = await sit(api, gm, id);
     const { told } = await sit(api, bia, id);
     const spare = await reserve(api, bia, id);
-    await api.call('DELETE', `/campaigns/${id}/members/${bia.id}`, { cookie: gm.cookie });
+    await api.call('DELETE', `/tables/${tableId}/members/${bia.id}`, { cookie: gm.cookie });
     await vi.waitFor(() => expect(told.closed).toBe(TABLE_CLOSED));
     await vi.waitFor(() => expect(gmTold.online).toEqual([gm.id]));
 
